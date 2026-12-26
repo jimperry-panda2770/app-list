@@ -1,0 +1,13 @@
+:root { color-scheme: light dark; --page: light-dark(#f4f7fa, #0e1a26); --paper: light-dark(#ffffff, #182a3b); --ink: light-dark(#13263a, #edf4fa); --soft: light-dark(#4b6073, #b5c7d8); --rule: light-dark(#cfdbe6, #33506a); --go: light-dark(#1b5e8c, #ffd166); --on: light-dark(#ffffff, #2a1c00); --focus: light-dark(#0a4fd6, #9cc7ff); }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.45 Roboto, "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; } :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+header { background: #17324d; color: #fff; padding: calc(1.8rem + env(safe-area-inset-top)) 1.1rem 2.6rem; } header > div, main { max-width: 60rem; margin: 0 auto; } h1 { font-size: clamp(1.9rem, 7vw, 2.9rem); line-height: 1.08; font-weight: 800; } header p { margin: .6rem 0 1rem; max-width: 34rem; } header .btn { background: #ffd166; color: #2a1c00; border: 0; }
+main { padding: 0 1.1rem 2rem; } #find { display: block; width: 100%; margin-top: -1.5rem; min-height: 3.1rem; padding: .6rem 1rem; border: 2px solid var(--rule); border-radius: 14px; background: var(--paper); color: inherit; font: inherit; }
+section { margin-top: 1.6rem; } h2 { font-size: 1.3rem; margin-bottom: .6rem; } h3 { font-size: 1.12rem; }
+#list ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); gap: .7rem; } li[data-slug] { display: flex; align-items: center; gap: .9rem; padding: .8rem; background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; } li img { flex: none; border-radius: 16px; } li div { flex: 1; min-width: 0; } .ver { color: var(--soft); font-size: .9rem; }
+.btn { flex: none; display: inline-grid; place-items: center; min-height: 2.9rem; padding: .4rem 1.1rem; border-radius: 12px; background: var(--go); color: var(--on); border: 0; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+details { background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; margin-bottom: .5rem; } summary { padding: .8rem 1rem; font-weight: 700; cursor: pointer; } ol { margin: 0; padding: 0 1rem .9rem 2.3rem; }
+footer { margin-top: 2rem; color: var(--soft); display: grid; gap: .3rem; } #none { margin-top: 1.5rem; }
+@media (max-width: 24rem) { li[data-slug] { flex-wrap: wrap; } li[data-slug] .btn { width: 100%; } }

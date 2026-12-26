@@ -1,0 +1,13 @@
+// The public list. To add an app, copy a line and change it. "slug" is the repository name.
+// Icons and version numbers are read from each app, so they stay up to date by themselves.
+// Never list the private family apps here.
+self.APPS = [
+  { slug: 'food-roulette', name: 'Food Roulette', group: 'Everyday help', about: 'Can’t decide what to eat? Spin, and it picks a food you already have and shows you how to make it.' },
+  { slug: 'sb-timeline-mileage', name: 'Timeline Mileage', group: 'Everyday help', about: 'Turns your Google Maps Timeline into a mileage report. Your location history stays on your phone.' },
+  { slug: 'huzzah-sudoku', name: 'Huzzah Sudoku', group: 'Games', about: 'Unlimited Sudoku in easy, medium, hard and mini, with trumpets when you finish.' },
+  { slug: 'stardust-2048', name: 'Stardust 2048', group: 'Games', about: 'Swipe to merge matching worlds, from a speck of dust to a sun.' },
+  { slug: 'jam-jar-tumble', name: 'Jam Jar Tumble', group: 'Games', about: 'Match falling jelly drops before the jar fills up.' },
+  { slug: 'post10-bingo', name: 'Post 10 Bingo', group: 'Games', about: 'Bingo for watching drains get unclogged. Play along with a video, or be the caller.' },
+  { slug: 'my-happy-pet', name: 'My happy pet', group: 'For young children', about: 'Feed, brush and play with a cat or dog that never gets sick or sad.' },
+  { slug: 'vroom-the-vacuum', name: 'Vroom the vacuum', group: 'For young children', about: 'Clean each room with a smiling vacuum, and find letters, numbers and words along the way.' }
+];
