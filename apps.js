@@ -3,6 +3,7 @@
 // Never list the private family apps here.
 self.APPS = [
   { slug: 'food-roulette', name: 'Food Roulette', group: 'Everyday help', about: 'Can’t decide what to eat? Spin, and it picks a food you already have and shows you how to make it.' },
+  { slug: 'fun-roulette', name: 'Fun Roulette', group: 'Everyday help', about: 'Can’t decide what to do? Spin, and it picks something fun or relaxing and how long to do it. It can plan a whole hour too.' },
   { slug: 'sb-timeline-mileage', name: 'Timeline Mileage', group: 'Everyday help', about: 'Turns your Google Maps Timeline into a mileage report. Your location history stays on your phone.' },
   { slug: 'huzzah-sudoku', name: 'Huzzah Sudoku', group: 'Games', about: 'Unlimited Sudoku in easy, medium, hard and mini, with trumpets when you finish.' },
   { slug: 'stardust-2048', name: 'Stardust 2048', group: 'Games', about: 'Swipe to merge matching worlds, from a speck of dust to a sun.' },
