@@ -27,3 +27,4 @@ html[data-contrast=high] { --page: light-dark(#ffffff, #000000); --paper: light-
 html[data-contrast=high] :is(header) { background: #000; } html[data-contrast=high] :is(li[data-slug], details) { border-width: 2px; } html[data-contrast=high] li.fresh { background: var(--paper); border-width: 5px; } html[data-contrast=high] .up { color: light-dark(#00452a, #9dffcb); } html[data-contrast=high] #note { background: var(--paper); color: var(--ink); border: 2px solid var(--rule); } html[data-contrast=high] #reading label { border-color: #fff; }
 .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 26rem; } .acts .btn { justify-content: center; padding-inline: .6rem; }
 html[data-text=xxl] .acts svg { display: none; } html[data-text=xxl] .acts .btn { padding-inline: .3rem; }
+#invited > p { padding: 0 1rem .8rem; } #invited > ul { padding: 0 .6rem .6rem; } #invited summary { font-size: 1.12rem; }
