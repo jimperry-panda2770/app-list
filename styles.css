@@ -28,3 +28,5 @@ html[data-contrast=high] :is(header) { background: #000; } html[data-contrast=hi
 .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 26rem; } .acts .btn { justify-content: center; padding-inline: .6rem; }
 html[data-text=xxl] .acts svg { display: none; } html[data-text=xxl] .acts .btn { padding-inline: .3rem; }
 #invited > p { padding: 0 1rem .8rem; } #invited > ul { padding: 0 .6rem .6rem; } #invited summary { font-size: 1.12rem; }
+/* Apps early in development */
+.test { display: inline-block; margin-left: .3rem; padding: 0 .55rem; border: 2px solid currentColor; border-radius: .45rem; color: light-dark(#8a3a00, #ffb77a); font-size: .85rem; letter-spacing: .04em; vertical-align: .08em; } html[data-contrast=high] .test { color: var(--ink); }

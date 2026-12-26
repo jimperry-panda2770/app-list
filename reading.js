@@ -19,7 +19,7 @@
       if (word.textContent === 'Stop reading') return stop();
       const parts = [], add = (e, text) => { const shut = e.closest('details:not([open])'); if (e.offsetHeight && (!shut || e.tagName === 'SUMMARY')) parts.push([e, text || plain(e)]); };
       if (!$('#find').value.trim()) { add($('h1')); add($('header p')); }
-      $('#list').querySelectorAll('h2, summary, details > p, li').forEach(e => add(e, e.tagName === 'LI' ? `${plain(e.querySelector('h3')).replace(/ New$/, ', new this week')}. ${plain(e.querySelector('h3 + p'))}` : ''));
+      $('#list').querySelectorAll('h2, summary, details > p, li').forEach(e => add(e, e.tagName === 'LI' ? `${plain(e.querySelector('h3')).replace(/ New$/, ', new this week').replace(/ TESTING\b/, ', in testing')}. ${plain(e.querySelector('h3 + p'))}` : ''));
       add($('#none')); if (!$('#find').value.trim()) $('main').querySelectorAll('.how h2, .how summary, .how li, footer h2, footer p, footer li').forEach(e => add(e));
       voice.cancel(); const mine = ++run; let i = 0; word.textContent = 'Stop reading';
       const next = () => {
