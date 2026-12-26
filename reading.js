@@ -1,0 +1,33 @@
+/* Reading tools: text size, high contrast and read aloud. Choices stay on this device. */
+{
+  const KEY = 'app-list.reading', root = document.documentElement, SIZES = ['normal', 'large', 'xl', 'xxl'], voice = window.speechSynthesis;
+  let now = {}; try { now = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* starts plain */ }
+  now = { text: SIZES.includes(now.text) ? now.text : 'normal', contrast: now.contrast === true };
+  const show = () => { root.dataset.text = now.text; root.dataset.contrast = now.contrast ? 'high' : 'normal'; }; show();
+  addEventListener('DOMContentLoaded', () => {
+    const $ = q => document.querySelector(q), keep = () => { show(); try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { /* lasts until the page closes */ } };
+    const open = $('#ease'), panel = $('#reading'), say = $('#aloud'), word = say.querySelector('span');
+    open.onclick = () => { panel.hidden = !panel.hidden; open.setAttribute('aria-expanded', String(!panel.hidden)); };
+    panel.querySelectorAll('[name=text]').forEach(r => { r.checked = r.value === now.text; r.onchange = () => { now.text = r.value; keep(); }; });
+    const c = panel.querySelector('[name=contrast]'); c.checked = now.contrast; c.onchange = () => { now.contrast = c.checked; keep(); };
+    // Reads what is on the page now, so a search or an open set of steps is what you hear.
+    let run = 0; const plain = e => e.innerText.replace(/\s+/g, ' ').trim();
+    const mark = e => { document.querySelectorAll('.reading').forEach(x => x.classList.remove('reading')); e?.classList.add('reading'); };
+    const stop = () => { run++; voice?.cancel(); mark(); word.textContent = 'Read aloud'; };
+    if (!voice || !window.SpeechSynthesisUtterance) { say.hidden = true; return; }
+    say.onclick = () => {
+      if (word.textContent === 'Stop reading') return stop();
+      const parts = [], add = (e, text) => { if (e.offsetHeight) parts.push([e, text || plain(e)]); };
+      if (!$('#find').value.trim()) { add($('h1')); add($('header p')); }
+      $('#list').querySelectorAll('h2, li').forEach(e => add(e, e.tagName === 'LI' ? `${plain(e.querySelector('h3')).replace(/ New$/, ', new this week')}. ${plain(e.querySelector('h3 + p'))}` : ''));
+      add($('#none')); if (!$('#find').value.trim()) $('main').querySelectorAll('.how h2, summary, .how li, footer h2, footer p, footer li').forEach(e => add(e));
+      voice.cancel(); const mine = ++run; let i = 0; word.textContent = 'Stop reading';
+      const next = () => {
+        if (mine !== run) return; if (i >= parts.length) return stop();
+        const [e, text] = parts[i++], u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.onend = next; u.onerror = () => { if (mine === run) stop(); };
+        mark(e); e.scrollIntoView({ block: 'nearest' }); voice.speak(u);
+      }; next();
+    };
+    $('#find').addEventListener('input', () => { if (word.textContent === 'Stop reading') stop(); }); addEventListener('pagehide', stop);
+  });
+}

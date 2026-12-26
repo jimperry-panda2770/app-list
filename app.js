@@ -31,7 +31,7 @@ const again = document.querySelector('#refresh');
 async function refresh(asked) {
   if (again.disabled) return; again.disabled = true; again.classList.add('busy');
   try {
-    const got = await Promise.all(['./', 'apps.js', 'app.js', 'styles.css'].map(f => fetch(f, { cache: 'reload', signal: AbortSignal.timeout(15000) }))); if (!got.every(r => r.ok)) throw 0;
+    const got = await Promise.all(['./', 'apps.js', 'app.js', 'reading.js', 'styles.css'].map(f => fetch(f, { cache: 'reload', signal: AbortSignal.timeout(15000) }))); if (!got.every(r => r.ok)) throw 0;
     await Promise.allSettled(APPS.map(a => fetch(`/${a.slug}/icon-192.png`, { cache: 'no-cache' })));
     if (asked) try { sessionStorage.setItem(ASKED, '1'); } catch { /* fine */ }
     location.reload(); return;

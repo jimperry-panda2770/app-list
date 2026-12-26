@@ -14,9 +14,11 @@
 <meta property="og:image" content="https://jimperry-panda2770.github.io/app-list/icon.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="styles.css">
+<script src="reading.js"></script>
 </head>
 <body>
-<header><div><h1>Apps by Jim&nbsp;Perry and&nbsp;Claude</h1><p>Free to use. No accounts and no ads. Each one can live on your phone and work without a signal.</p><div class="acts"><button id="refresh" class="btn" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L3.5 10M3.5 4.5V10H9M4 13a8 8 0 0 0 14.5 3.5l2-2.5M20.5 19.5V14H15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button><button id="share" class="btn" type="button">Share this page</button></div></div></header>
+<header><div><h1>Apps by Jim&nbsp;Perry and&nbsp;Claude</h1><p>Free to use. No accounts and no ads. Each one can live on your phone and work without a signal.</p><div class="acts"><button id="refresh" class="btn" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-3.5L3.5 10M3.5 4.5V10H9M4 13a8 8 0 0 0 14.5 3.5l2-2.5M20.5 19.5V14H15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button><button id="share" class="btn" type="button">Share this page</button><button id="aloud" class="btn" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read aloud</span></button><button id="ease" class="btn" type="button" aria-expanded="false" aria-controls="reading">Text size</button></div>
+<div id="reading" hidden><fieldset><legend>Text size</legend><label><input type="radio" name="text" value="normal">Normal</label><label><input type="radio" name="text" value="large">Large</label><label><input type="radio" name="text" value="xl">Larger</label><label><input type="radio" name="text" value="xxl">Largest</label></fieldset><label><input type="checkbox" name="contrast">High contrast</label></div></div></header>
 <main>
 <label class="sr" for="find">Search the apps</label><input id="find" type="search" placeholder="Search the apps" autocomplete="off">
 <p id="note" role="status" hidden></p>
@@ -25,7 +27,7 @@
 <details id="android" name="how"><summary>Android phone</summary><ol><li>Tap Open beside the app, in Chrome.</li><li>Tap the three dots at the top right.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li></ol></details>
 <details id="ios" name="how"><summary>iPhone or iPad</summary><ol><li>Tap Open beside the app, in Safari.</li><li>Tap the Share button, the square with an arrow pointing up.</li><li>Tap <b>Add to Home Screen</b>.</li></ol></details>
 <details id="computer" name="how"><summary>Computer</summary><ol><li>Open the app in Chrome or Edge.</li><li>Click the install icon at the right end of the address bar.</li></ol></details></section>
-<footer><p><b>Made by Jim Perry and Claude.</b> Claude is an AI made by Anthropic.</p><p>What you do in these apps is saved on your own device. Each app’s Help says if it ever sends anything, such as a barcode to look up. This page doesn’t track you.</p></footer>
+<footer><p><b>Made by Jim Perry and Claude.</b> Claude is an AI made by Anthropic.</p><h2>Your privacy</h2><ul><li>What you do in these apps stays on your own device. There are no accounts, ads or tracking.</li><li>Feedback is sent only when you tap Send: your stars, your comment and the app’s version. Never your name or email.</li><li>In Food Roulette, a barcode you scan is looked up on Open Food Facts. In Fun Roulette, the weather check sends your general area to Open-Meteo, only if you turn it on.</li><li>This page keeps your text size and contrast on your device, and sends nothing about you.</li></ul><p>Each app’s Help has its own privacy note.</p></footer>
 </main>
 <noscript>This list needs JavaScript turned on.</noscript>
 <script src="apps.js"></script><script src="app.js"></script>
