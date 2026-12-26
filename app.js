@@ -29,19 +29,19 @@ for (const a of everyone) (async () => {
 const names = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1);
 const fresh = everyone.filter(isNew).map(a => a.name);
 let asked = ''; try { asked = sessionStorage.getItem(ASKED); sessionStorage.removeItem(ASKED); } catch { /* fine */ }
-note.textContent = [asked ? 'Checked just now.' : '', fresh.length ? `New this week: ${names(fresh)}.` : asked ? 'Nothing new this week.' : ''].filter(Boolean).join(' '); note.hidden = !note.textContent;
+note.textContent = [asked ? 'Checked just now.' : '', fresh.length ? `New this week: ${names(fresh)}.` : asked ? 'Nothing new this week.' : ''].filter(Boolean).join(' '); note.hidden = !note.textContent; if (asked) Working.done(note.textContent);
 
 /* Refresh: gets the newest copy of this page and its list, then opens it. */
 const again = document.querySelector('#refresh');
 async function refresh(asked) {
-  if (again.disabled) return; again.disabled = true; again.classList.add('busy');
+  if (again.disabled) return; again.disabled = true; if (asked) Working.show('Checking for new apps…');
   try {
-    const got = await Promise.all(['./', 'apps.js', 'app.js', 'reading.js', 'styles.css'].map(f => fetch(f, { cache: 'reload', signal: AbortSignal.timeout(15000) }))); if (!got.every(r => r.ok)) throw 0;
+    const got = await Promise.all(['./', 'apps.js', 'app.js', 'working.js', 'working.css', 'reading.js', 'styles.css'].map(f => fetch(f, { cache: 'reload', signal: AbortSignal.timeout(15000) }))); if (!got.every(r => r.ok)) throw 0;
     await Promise.allSettled(APPS.map(a => fetch(`/${a.slug}/icon-192.png`, { cache: 'no-cache' })));
     if (asked) try { sessionStorage.setItem(ASKED, '1'); } catch { /* fine */ }
     location.reload(); return;
-  } catch { if (asked) { note.textContent = 'Couldn’t check right now. Try again when you have a signal.'; note.hidden = false; } }
-  again.disabled = false; again.classList.remove('busy');
+  } catch { if (asked) Working.fail('Couldn’t check right now. Try again when you have a signal.'); }
+  again.disabled = false;
 }
 again.onclick = () => refresh(true);
 // Left open on a phone and came back later: check by itself, unless someone is searching.
