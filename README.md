@@ -10,4 +10,4 @@ Every change goes on its own branch and through a pull request. Merging into `ma
 
 ## Checking it
 
-With [Node.js](https://nodejs.org) 22 or newer: `npm ci`, then `npm run checks` for the quick checks, or `npm test` for everything. See [Testing](docs/testing.md) and, for Claude, [CLAUDE.md](CLAUDE.md). The files in `scripts/`, `tests/`, `docs/`, `.github/` and `.claude/` are for the people working on it. The page never downloads them.
+With [Node.js](https://nodejs.org) 22 or newer: `npm ci`, then `npm run checks` for the quick checks, or `npm test` for everything. GitHub runs them on every pull request, as **All checks**, and they have to pass before a merge. They make sure the list opens, every app has a name, group, address and description, no app is there twice, and no private app is on it. See [Testing](docs/testing.md) and, for Claude, [CLAUDE.md](CLAUDE.md). The files in `scripts/`, `tests/`, `docs/`, `.github/` and `.claude/` are for the people working on it. The page never downloads them.

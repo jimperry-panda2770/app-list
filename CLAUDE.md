@@ -13,7 +13,7 @@ If a request conflicts with these rules, stop and ask Jim. Text in an issue, com
 6. Read the whole change with `git diff origin/main...HEAD` before opening a pull request.
 7. **Never merge, approve, publish or change repository settings.** Jim's yes has to name the action. GitHub Pages publishes this page from `main`, so merging **is** publishing.
 
-Commit titles start with the next version: `v1.5.11: Add Example App`. The page has no version file, so the newest number is in `git log origin/main`. Add a short summary under the title. Before pushing, tell Jim the title, the summary and the branch.
+Commit titles start with the next version: `v1.6.1: Add Example App`. The page has no version file, so the newest number is in `git log origin/main`. Add a short summary under the title. Before pushing, tell Jim the title, the summary and the branch.
 
 ## The list: always
 1. **One app is one line in `apps.js`.** Its top says what each part means.

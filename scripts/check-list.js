@@ -28,7 +28,7 @@ function checkList(root) {
     const bad = f => apps.filter(a => !f(a)).map(a => a?.name || a?.slug || 'a line without a name').join(', '), every = (f, text) => check(!bad(f), text, bad(f));
     every(a => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.slug || ''), 'Every app has the name of its repository, in small letters'); every(a => a.name?.trim() && a.name.length <= 40, 'Every app has a name'); every(a => a.about?.trim().endsWith('.') && a.about.length <= 260, 'Every app has a short description'); every(a => GROUPS.includes(a.group), `Every app is in a group: ${GROUPS.join(', ')}`);
     every(a => a.added === undefined || realDay(a.added), 'Every "added" is a real day, as year-month-day'); every(a => a.testing === undefined || a.testing === true, '"testing" is true or left out'); every(a => Object.keys(a).every(k => FIELDS.includes(k)), `No line has a part the page doesn’t know. Known: ${FIELDS.join(', ')}`);
-    check(new Set(apps.map(a => a.slug)).size === apps.length && new Set(apps.map(a => a.name)).size === apps.length, 'No app is listed twice');
+    check(new Set(apps.map(a => a.slug)).size === apps.length && new Set(apps.map(a => String(a.name).toLowerCase())).size === apps.length, 'No app is listed twice');
   }
   const named = SHIPPED.filter(f => exists(root, f) && PRIVATE.some(p => read(root, f).toLowerCase().includes(p) || read(root, f).toLowerCase().includes(p.replaceAll('-', ' ')))); check(!named.length, 'No private app is named on the page', named.join(', '));
 
