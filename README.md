@@ -5,3 +5,9 @@ The list of the public apps at https://jimperry-panda2770.github.io/app-list/
 To add an app, add a line to `apps.js`, with the day it was added. It shows as New for 7 days. Add `testing: true` for an app that is early in development, and it gets a TESTING label until you take that off. Icons and version numbers come from each app by themselves. The private family and work apps are left off this page.
 
 The page has four text sizes, high contrast and read aloud (`reading.js`). It has no color themes on purpose.
+
+Every change goes on its own branch and through a pull request. Merging into `main` publishes the page.
+
+## Checking it
+
+With [Node.js](https://nodejs.org) 22 or newer: `npm ci`, then `npm run checks` for the quick checks, or `npm test` for everything. See [Testing](docs/testing.md) and, for Claude, [CLAUDE.md](CLAUDE.md). The files in `scripts/`, `tests/`, `docs/`, `.github/` and `.claude/` are for the people working on it. The page never downloads them.
