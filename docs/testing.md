@@ -1,0 +1,34 @@
+# Testing
+
+This page is small, so its checks are lighter than an app's. There is nothing to install, no offline copy and no saved information except the text size and contrast.
+
+| Command | What it checks | Time |
+| --- | --- | --- |
+| `npm run check:syntax` | Every JavaScript and JSON file can be read | Seconds |
+| `npm run lint` | Common code mistakes and unsafe habits (ESLint) | Seconds |
+| `npm run check:list` | Each app's line, no private apps, the security policy, secrets, and the shared files | Seconds |
+| `npm run test:unit` | That the check really notices each kind of mistake | Seconds |
+| `npm run checks` | All of the above | A few seconds |
+| `npm run test:browser` | The page in Chromium, at computer and phone sizes | About three minutes |
+| `npm test` | Everything | About three minutes |
+
+First run `npm ci`, with [Node.js](https://nodejs.org) 22 or newer. `npm start` opens the page on your computer. The other apps aren't there, so their icons and versions are missing.
+
+| File | Covers |
+| --- | --- |
+| `list.spec.js` | Names, labels, versions, New, search, Refresh, Share, reading tools, and harmful words |
+| `layout.spec.js` | Five screen sizes, the largest words, wide letters, accessibility, button size |
+
+The browser tests use four pretend apps with pretend versions. One test, and the screen sizes, open the real list. The clock is set to Wednesday, January 6, 2027. Nothing reaches the internet, so **the tests don't notice when a real app is gone or its address changed.**
+
+## Known and not fixed yet
+
+- On the smallest phones, 320 wide, the largest words in wide letters make the page scroll sideways by up to 44 pixels. `layout.spec.js` has the limit. When you fix it, take the limit out.
+
+## What automatic tests can't show
+
+- [ ] After publishing, open the live page and tap Refresh. Every app shows its icon and version, and Open works
+- [ ] Read aloud with a phone's own voice
+- [ ] Sharing from a phone
+
+The tests run in **Chromium**, the engine inside Chrome and Edge, and the only one our apps support. Firefox, Safari and iPhones aren't tested.

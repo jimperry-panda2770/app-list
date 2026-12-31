@@ -1,41 +1,57 @@
 'use strict';
-// Checks the app list before it is published: node scripts/check-list.js
-// It only reads files. GitHub runs it on every pull request, as "All checks".
-const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), { execFileSync } = require('node:child_process');
-const ROOT = path.join(__dirname, '..'), read = name => fs.readFileSync(path.join(ROOT, name), 'utf8');
-const PRIVATE = ['chore-pay', 'print-list', 'presence-billing'], KNOWN = ['slug', 'name', 'group', 'about', 'added', 'testing'];
+/* Checks the page and the list: every app's line is complete, no private app is on it, the security policy is strict,
+   nothing secret or unsafe is here, and the shared files weren't changed. Run with: npm run check:list */
+const path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto');
+const { allFiles, read, exists, report } = require('./project.js');
 
-function problems(text) {
-  const found = [], bad = words => found.push(words), box = { self: {} };
-  try { vm.runInNewContext(text, box, { timeout: 1000 }); } catch (e) { return [`apps.js doesn’t open: ${e.message}`]; }
-  const apps = box.self.APPS; if (!apps || typeof apps.length !== 'number' || !apps.length) return ['apps.js has no list of apps.'];
-  const seen = { slug: new Set(), name: new Set() };
-  for (const app of Array.from(apps)) {
-    const who = app?.name || app?.slug || 'An app with no name';
-    for (const part of ['slug', 'name', 'group', 'about']) if (typeof app?.[part] !== 'string' || !app[part].trim()) bad(`${who}: "${part}" is missing.`);
-    for (const part of Object.keys(app || {})) if (!KNOWN.includes(part)) bad(`${who}: "${part}" isn’t something the list uses.`);
-    if (!/^[a-z0-9-]+$/i.test(app?.slug || '')) bad(`${who}: the slug has to be the repository name.`);
-    if (PRIVATE.includes(String(app?.slug).toLowerCase())) bad(`${who}: this app is private, and can’t be on the public list.`);
-    if (app?.testing !== undefined && app.testing !== true) bad(`${who}: "testing" is true, or left out.`);
-    if (app?.added !== undefined && (!/^\d{4}-\d\d-\d\d$/.test(app.added) || Number.isNaN(Date.parse(app.added)))) bad(`${who}: "added" has to be a day, such as 2026-12-31.`);
-    for (const part of ['slug', 'name']) { const value = String(app?.[part]).toLowerCase(); if (seen[part].has(value)) bad(`${who}: the ${part} is in the list twice.`); seen[part].add(value); }
+// What the page downloads. The Refresh button has to ask for all of them again.
+const SHIPPED = ['index.html', 'apps.js', 'app.js', 'reading.js', 'styles.css', 'working.js', 'working.css'];
+const SHARED = ['working.js', 'working.css']; // the same in every app, from PWA-Template
+const PRIVATE = ['chore-pay', 'print-list', 'presence-billing']; // family and work apps. This page is public, so not even their names
+const GROUPS = ['Everyday help', 'Games', 'For young children'], FIELDS = ['slug', 'name', 'group', 'about', 'added', 'testing'];
+const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
+const SECRETS = [
+  ['a private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/], ['a GitHub token', /\b(gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{50,})/], ['a Google key', /\b(AIza[0-9A-Za-z_-]{35}|GOCSPX-[0-9A-Za-z_-]{20,}|ya29\.[0-9A-Za-z_-]{20,})/],
+  ['an Anthropic or OpenAI key', /\bsk-[A-Za-z0-9_-]{20,}/], ['an Amazon key', /\bAKIA[0-9A-Z]{16}\b/], ['the address of a private script', /script\.google\.com\/macros\/s\/[\w-]{20,}/], ['a password in code', /\b(password|passwd|secret|api_?key|access_?token)\s*[:=]\s*['"][^'"\s]{8,}['"]/i]
+];
+
+// Runs apps.js by itself, and returns its list.
+function readList(root) { const box = {}; box.self = box; vm.createContext(box); vm.runInContext(read(root, 'apps.js'), box, { filename: 'apps.js' }); return JSON.parse(JSON.stringify(box.APPS ?? null)); }
+const realDay = d => /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+
+function checkList(root) {
+  const passed = [], problems = [], check = (good, text, why) => { if (good) passed.push(text); else problems.push(why ? `${text}: ${why}` : text); return !!good; };
+
+  /* The list */
+  let apps = null; try { apps = readList(root); } catch (error) { problems.push(`apps.js can’t be read: ${error.message}`); }
+  if (check(Array.isArray(apps) && apps.length, 'apps.js has a list')) {
+    const bad = f => apps.filter(a => !f(a)).map(a => a?.name || a?.slug || 'a line without a name').join(', '), every = (f, text) => check(!bad(f), text, bad(f));
+    every(a => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(a.slug || ''), 'Every app has the name of its repository, in small letters'); every(a => a.name?.trim() && a.name.length <= 40, 'Every app has a name'); every(a => a.about?.trim().endsWith('.') && a.about.length <= 260, 'Every app has a short description'); every(a => GROUPS.includes(a.group), `Every app is in a group: ${GROUPS.join(', ')}`);
+    every(a => a.added === undefined || realDay(a.added), 'Every "added" is a real day, as year-month-day'); every(a => a.testing === undefined || a.testing === true, '"testing" is true or left out'); every(a => Object.keys(a).every(k => FIELDS.includes(k)), `No line has a part the page doesn’t know. Known: ${FIELDS.join(', ')}`);
+    check(new Set(apps.map(a => a.slug)).size === apps.length && new Set(apps.map(a => String(a.name).toLowerCase())).size === apps.length, 'No app is listed twice');
   }
-  return found;
-}
+  const named = SHIPPED.filter(f => exists(root, f) && PRIVATE.some(p => read(root, f).toLowerCase().includes(p) || read(root, f).toLowerCase().includes(p.replaceAll('-', ' ')))); check(!named.length, 'No private app is named on the page', named.join(', '));
 
-// The page itself: every file it opens is here, scripts open without mistakes, and nothing comes from another site.
-function page() {
-  const found = [], html = read('index.html');
-  for (const [, file] of html.matchAll(/(?:src|href)="([^"#:?]+\.(?:js|css|png))"/g)) if (!file.startsWith('/') && !fs.existsSync(path.join(ROOT, file))) found.push(`index.html needs ${file}, and it isn’t here.`);
-  if (!html.includes("script-src 'self'") || /unsafe-/.test(html)) found.push('The security policy in index.html was changed.');
-  if (/<script(?![^>]*\ssrc="(?!https?:|\/\/))/i.test(html)) found.push('Scripts have to be files in this repository.');
-  for (const file of fs.readdirSync(ROOT).filter(f => f.endsWith('.js'))) try { execFileSync(process.execPath, ['--check', path.join(ROOT, file)], { stdio: 'pipe' }); } catch { found.push(`${file} has a mistake in it, and won’t run.`); }
-  return found;
-}
+  /* The page */
+  const gone = SHIPPED.filter(f => !exists(root, f)); if (!check(!gone.length, 'Every file of the page is here', gone.join(', '))) return { passed, problems };
+  const html = read(root, 'index.html'), code = SHIPPED.filter(f => f.endsWith('.js')), meta = n => new RegExp(`<meta\\s+(?:name|property|http-equiv)="${n}"\\s+content="([^"]*)"`).exec(html)?.[1];
+  check(meta('Content-Security-Policy') === POLICY, 'The security policy is the strict one', 'only this website’s own files are allowed');
+  check(!/<script(?![^>]*\ssrc=)[^>]*>\s*\S/i.test(html) && !/<style\b/i.test(html) && !/\s(on\w+|style)\s*=\s*["']/i.test(html), 'The page has no code or styles written inside it');
+  check(/<html lang="en">/.test(html), 'The page says its language'); check(/width=device-width/.test(meta('viewport') || '') && !/user-scalable\s*=\s*(no|0)|maximum-scale/.test(meta('viewport') || ''), 'The page fits a phone, and people can zoom in');
+  for (const n of ['description', 'theme-color', 'og:title', 'og:image']) check(meta(n), `The page has ${n}`);
+  const used = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m => m[1]).filter(a => !/^https:/.test(a)), lost = used.filter(a => a.startsWith('/') || !exists(root, a)); check(!lost.length, 'Every file the page asks for exists, with an address that works in a folder', lost.join(', '));
+  const again = /Promise\.all\(\[([^\]]*)\]\.map/.exec(read(root, 'app.js'))?.[1] ?? '', left = SHIPPED.filter(f => !again.includes(f === 'index.html' ? "'./'" : `'${f}'`)); check(!left.length, 'Refresh gets every file again', left.join(', '));
 
-module.exports = { problems };
-if (require.main === module) {
-  const found = [...problems(read('apps.js')), ...page()];
-  for (const words of found) console.error(`✗ ${words}`);
-  if (found.length) process.exitCode = 1; else console.log('The list and the page are ready.');
+  /* Safety */
+  const look = (pattern, text) => { const hits = code.filter(f => pattern.test(read(root, f))); check(!hits.length, text, hits.join(', ')); };
+  look(/\beval\(|new Function\(|document\.write\(/, 'The page never runs text as code'); look(/localStorage\.clear\(|sessionStorage\.clear\(|indexedDB\.deleteDatabase\(/, 'The page never clears storage, which our apps share'); look(/\bdebugger\b|console\.(log|debug|dir|table)\(|\b(TODO|FIXME|XXX)\b/, 'No leftovers in the page'); look(/['"`]https?:\/\//, 'The page’s code has no outside address');
+  const files = allFiles(root), found = files.filter(f => !/\.(png|svg)$/.test(f) && f !== 'package-lock.json').flatMap(f => SECRETS.filter(([, p]) => p.test(read(root, f))).map(([what]) => `${f} may hold ${what}`)); check(!found.length, 'No passwords, keys or private addresses were found', found.join('; '));
+  const risky = files.filter(f => /(^|\/)(\.env(\..*)?|client_secret.*\.json|credentials.*\.json|.*\.(pem|p12|key|gs|csv|xlsx?))$/.test(f)); check(!risky.length, 'No private files are here', risky.join(', '));
+
+  /* The shared files */
+  const kits = JSON.parse(read(root, 'scripts/kit-versions.json')), print = f => crypto.createHash('sha256').update(read(root, f).replace(/\r\n/g, '\n')).digest('hex');
+  for (const f of SHARED) check(Object.values(kits).some(k => k[f] === print(f)), `${f} is the shared one`, 'it was changed here. Copy it again from PWA-Template');
+  return { passed, problems };
 }
+module.exports = { checkList, readList, SHIPPED, PRIVATE };
+if (require.main === module) report('App list', checkList(path.resolve(process.argv[2] || path.join(__dirname, '..'))));
