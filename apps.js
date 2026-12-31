@@ -12,6 +12,7 @@ self.APPS = [
   { slug: 'sb-timeline-mileage', name: 'Timeline Mileage', group: 'Everyday help', about: 'Turns your Google Maps Timeline into a mileage report. Your location history stays on your phone.' },
   { slug: 'nd-life', added: '2026-12-26', testing: true, name: 'ND Life', group: 'Games', about: 'A calm little street to live on, at your own pace. Garden, bake bread, chat, or sit by the pond.' },
   { slug: 'one-in-twelve', added: '2026-12-31', testing: true, name: 'One in Twelve', group: 'Games', about: 'One word is hiding among 12 lines of letters. Slide to find it, watch letters fall in Cascade, and learn what each word means.' },
+  { slug: 'eight-tile-huzzah', added: '2026-12-31', testing: true, name: 'Eight Tile Huzzah', group: 'Games', about: 'Make crossing words with eight tiles, on a different board every time. Play an easy, medium or hard computer player.' },
   { slug: 'huzzah-sudoku', name: 'Huzzah Sudoku', group: 'Games', about: 'Unlimited Sudoku in easy, medium, hard and mini, with trumpets when you finish.' },
   { slug: 'stardust-2048', name: 'Stardust 2048', group: 'Games', about: 'Swipe to merge matching worlds, from a speck of dust to a sun.' },
   { slug: 'jam-jar-tumble', name: 'Jam Jar Tumble', group: 'Games', about: 'Match falling jelly drops before the jar fills up.' },
