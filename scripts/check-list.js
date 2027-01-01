@@ -5,11 +5,12 @@ const path = require('node:path'), vm = require('node:vm'), crypto = require('no
 const { allFiles, read, exists, report } = require('./project.js');
 
 // What the page downloads. The Refresh button has to ask for all of them again.
-const SHIPPED = ['index.html', 'apps.js', 'app.js', 'reading.js', 'styles.css', 'working.js', 'working.css'];
-const SHARED = ['working.js', 'working.css']; // the same in every app, from PWA-Template
+const SHIPPED = ['index.html', 'apps.js', 'version.js', 'app.js', 'reading.js', 'styles.css', 'kit.js', 'kit.css', 'working.js', 'working.css', 'back.js', 'back.css', 'snapshot.js'];
+const SHARED = ['kit.js', 'kit.css', 'working.js', 'working.css', 'back.js', 'back.css', 'snapshot.js']; // the same in every app, from PWA-Template
 const PRIVATE = ['chore-pay', 'print-list', 'presence-billing']; // family and work apps. This page is public, so not even their names
 const GROUPS = ['Everyday help', 'Games', 'For young children'], FIELDS = ['slug', 'name', 'group', 'about', 'added', 'testing'];
-const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'";
+// Only feedback may leave this website. The two addresses are one Google script: it answers from the second one. data: is for the small picture in the feedback form.
+const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'";
 const SECRETS = [
   ['a private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/], ['a GitHub token', /\b(gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{50,})/], ['a Google key', /\b(AIza[0-9A-Za-z_-]{35}|GOCSPX-[0-9A-Za-z_-]{20,}|ya29\.[0-9A-Za-z_-]{20,})/],
   ['an Anthropic or OpenAI key', /\bsk-[A-Za-z0-9_-]{20,}/], ['an Amazon key', /\bAKIA[0-9A-Z]{16}\b/], ['the address of a private script', /script\.google\.com\/macros\/s\/[\w-]{20,}/], ['a password in code', /\b(password|passwd|secret|api_?key|access_?token)\s*[:=]\s*['"][^'"\s]{8,}['"]/i]
@@ -44,13 +45,18 @@ function checkList(root) {
 
   /* Safety */
   const look = (pattern, text) => { const hits = code.filter(f => pattern.test(read(root, f))); check(!hits.length, text, hits.join(', ')); };
-  look(/\beval\(|new Function\(|document\.write\(/, 'The page never runs text as code'); look(/localStorage\.clear\(|sessionStorage\.clear\(|indexedDB\.deleteDatabase\(/, 'The page never clears storage, which our apps share'); look(/\bdebugger\b|console\.(log|debug|dir|table)\(|\b(TODO|FIXME|XXX)\b/, 'No leftovers in the page'); look(/['"`]https?:\/\//, 'The page’s code has no outside address');
-  const files = allFiles(root), found = files.filter(f => !/\.(png|svg)$/.test(f) && f !== 'package-lock.json').flatMap(f => SECRETS.filter(([, p]) => p.test(read(root, f))).map(([what]) => `${f} may hold ${what}`)); check(!found.length, 'No passwords, keys or private addresses were found', found.join('; '));
+  look(/\beval\(|new Function\(|document\.write\(/, 'The page never runs text as code'); look(/localStorage\.clear\(|sessionStorage\.clear\(|indexedDB\.deleteDatabase\(/, 'The page never clears storage, which our apps share'); look(/\bdebugger\b|console\.(log|debug|dir|table)\(|\b(TODO|FIXME|XXX)\b/, 'No leftovers in the page'); for (const f of code.filter(f => f !== 'version.js')) check(!/['"`]https?:\/\//.test(read(root, f)), `${f} has no outside address`);
+  const files = allFiles(root), found = files.filter(f => !/\.(png|svg)$/.test(f) && f !== 'package-lock.json').flatMap(f => SECRETS.filter(([what, p]) => p.test(read(root, f)) && !(f === 'version.js' && /private script/.test(what))).map(([what]) => `${f} may hold ${what}`)); check(!found.length, 'No passwords, keys or private addresses were found', found.join('; '));
   const risky = files.filter(f => /(^|\/)(\.env(\..*)?|client_secret.*\.json|credentials.*\.json|.*\.(pem|p12|key|gs|csv|xlsx?))$/.test(f)); check(!risky.length, 'No private files are here', risky.join(', '));
 
   /* The shared files */
   const kits = JSON.parse(read(root, 'scripts/kit-versions.json')), print = f => crypto.createHash('sha256').update(read(root, f).replace(/\r\n/g, '\n')).digest('hex');
   for (const f of SHARED) check(Object.values(kits).some(k => k[f] === print(f)), `${f} is the shared one`, 'it was changed here. Copy it again from PWA-Template');
+
+  /* The version and the feedback address */
+  const box = {}; box.self = box; try { vm.createContext(box); vm.runInContext(read(root, 'version.js'), box, { filename: 'version.js' }); } catch { /* said below */ } const app = box.APP || {};
+  check(app.id === 'app-list' && /^\d+\.\d+\.\d+$/.test(app.version || ''), 'version.js has the page’s id and a version such as 1.6.1'); check(/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(app.inbox || ''), 'Feedback has an address the policy allows');
+  check([...read(root, 'version.js').matchAll(/https?:\/\/[^'"\s]+/g)].every(m => m[0] === app.inbox || m[0] === app.url), 'version.js has no other outside address');
   return { passed, problems };
 }
 module.exports = { checkList, readList, SHIPPED, PRIVATE };

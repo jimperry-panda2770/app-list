@@ -31,3 +31,12 @@ html[data-text=xxl] .acts svg { display: none; } html[data-text=xxl] .acts .btn 
 /* Apps early in development */
 .test { display: inline-block; margin-left: .3rem; padding: 0 .55rem; border: 2px solid currentColor; border-radius: .45rem; color: light-dark(#8a3a00, #ffb77a); font-size: .85rem; letter-spacing: .04em; vertical-align: .08em; } html[data-contrast=high] .test { color: var(--ink); }
 dialog.working { --p: var(--paper); --i: var(--ink); }
+
+/* Light or dark, when someone picks one. System follows the phone */
+html[data-mode=light] { color-scheme: light; } html[data-mode=dark] { color-scheme: dark; }
+/* The fifth button has a row to itself */
+#talk { display: inline-flex; align-items: center; gap: .5rem; grid-column: 1 / -1; } footer .btn { justify-self: start; margin-top: .6rem; }
+/* The colors the shared kit uses for Feedback and messages */
+:root { --kit-bg: var(--paper); --kit-ink: var(--ink); --kit-soft: var(--soft); --kit-line: var(--rule); --kit-edge: var(--soft); --kit-main: var(--go); --kit-on: var(--on); --kit-focus: var(--focus); --kit-warn: light-dark(#a11212, #ffb0a6); --kit-font: 400 1.0625rem/1.45 Roboto, "Segoe UI", system-ui, sans-serif; }
+#update:empty { display: none; } #kfeed .check small { font-weight: 400; }
+@media (max-width: 360px) { html[data-text=xxl] #kfeed .seg label { padding-inline: 0; font-size: .74em; } html[data-text=xxl] #kfeed .foot .btn { padding-inline: 0; font-size: .85em; } }

@@ -14,7 +14,7 @@ description: Start any change to this app safely on its own branch. Use before e
    - If a name is already taken, look at what is in it. Never reuse or replace it blindly.
 5. **If a merge conflicts,** settle it only when both sides' purpose is clear and both are kept. Otherwise run `git merge --abort` and report the files and what each side changed.
 6. **Know the starting point.** Run `npm ci` if `node_modules` is missing, then `npm run checks`. If something already fails, tell Jim before changing anything.
-7. **Is it shared?** `working.js` and `working.css` are the same in every app. If the change would touch one, stop and tell Jim, so it is changed everywhere.
+7. **Is it shared?** `kit.js`, `working.js`, `back.js`, `snapshot.js` and their styles are the same in every app. If the change would touch one, stop and tell Jim, so it is changed everywhere.
 8. **Agree on the plan.** Say what will change, in which files, whether saved information is affected, and the likely version number. For small, clear changes one sentence is enough.
 
 Nothing goes to GitHub in this skill.

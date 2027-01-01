@@ -1,6 +1,6 @@
 # Testing
 
-This page is small, so its checks are lighter than an app's. There is nothing to install, no offline copy and no saved information except the text size and contrast.
+This page is small, so its checks are lighter than an app's. There is nothing to install, no offline copy and no saved information except the reading choices, a star rating and feedback that is waiting to be sent.
 
 | Command | What it checks | Time |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ First run `npm ci`, with [Node.js](https://nodejs.org) 22 or newer. `npm start` 
 | File | Covers |
 | --- | --- |
 | `list.spec.js` | Names, labels, versions, New, search, Refresh, Share, reading tools, and harmful words |
+| `standards.spec.js` | Feedback with a pretend script, the Back button, and System, Light and Dark |
 | `layout.spec.js` | Five screen sizes, the largest words, wide letters, accessibility, button size |
 
 The browser tests use four pretend apps with pretend versions. One test, and the screen sizes, open the real list. The clock is set to Wednesday, January 6, 2027. Nothing reaches the internet, so **the tests don't notice when a real app is gone or its address changed.**
@@ -30,5 +31,6 @@ The browser tests use four pretend apps with pretend versions. One test, and the
 - [ ] After publishing, open the live page and tap Refresh. Every app shows its icon and version, and Open works
 - [ ] Read aloud with a phone's own voice
 - [ ] Sharing from a phone
+- [ ] The phone's own Back button, and sending feedback for real
 
 The tests run in **Chromium**, the engine inside Chrome and Edge, and the only one our apps support. Firefox, Safari and iPhones aren't tested.

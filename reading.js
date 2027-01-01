@@ -1,14 +1,15 @@
-/* Reading tools: text size, high contrast and read aloud. Choices stay on this device. */
+/* Reading tools: text size, light or dark, high contrast and read aloud. Choices stay on this device. */
 {
-  const KEY = 'app-list.reading', root = document.documentElement, SIZES = ['normal', 'large', 'xl', 'xxl'], voice = window.speechSynthesis;
+  const KEY = 'app-list.reading', root = document.documentElement, SIZES = ['normal', 'large', 'xl', 'xxl'], MODES = ['auto', 'light', 'dark'], voice = window.speechSynthesis;
   let now = {}; try { now = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* starts plain */ }
-  now = { text: SIZES.includes(now.text) ? now.text : 'normal', contrast: now.contrast === true };
-  const show = () => { root.dataset.text = now.text; root.dataset.contrast = now.contrast ? 'high' : 'normal'; }; show();
+  now = { text: SIZES.includes(now.text) ? now.text : 'normal', contrast: now.contrast === true, mode: MODES.includes(now.mode) ? now.mode : 'auto' };
+  const show = () => { root.dataset.text = now.text; root.dataset.contrast = now.contrast ? 'high' : 'normal'; root.dataset.mode = now.mode; }; show();
   addEventListener('DOMContentLoaded', () => {
     const $ = q => document.querySelector(q), keep = () => { show(); try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { /* lasts until the page closes */ } };
     const open = $('#ease'), panel = $('#reading'), say = $('#aloud'), word = say.querySelector('span');
     open.onclick = () => { panel.hidden = !panel.hidden; open.setAttribute('aria-expanded', String(!panel.hidden)); };
     panel.querySelectorAll('[name=text]').forEach(r => { r.checked = r.value === now.text; r.onchange = () => { now.text = r.value; keep(); }; });
+    panel.querySelectorAll('[name=mode]').forEach(r => { r.checked = r.value === now.mode; r.onchange = () => { now.mode = r.value; keep(); }; });
     const c = panel.querySelector('[name=contrast]'); c.checked = now.contrast; c.onchange = () => { now.contrast = c.checked; keep(); };
     // Reads what is on the page now, so a search or an open set of steps is what you hear.
     let run = 0; const plain = e => e.innerText.replace(/\s+/g, ' ').trim();

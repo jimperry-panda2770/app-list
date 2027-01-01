@@ -7,7 +7,7 @@ description: Get a finished branch ready for Jim to review, and open a pull requ
 
 1. **Commit what belongs.** `git status` should hold only this task's files.
 2. **Bring in main.** Run `git fetch origin`, then `git merge origin/main`. Follow `/start-change` for conflicts.
-3. **Version.** This page has no version file. When people will see something new, the title starts with the next number after the newest one in `git log origin/main`: a higher last number for a new or changed app, a higher middle number for something new on the page. If `main` already took that number, use the next one.
+3. **Version.** The version is in `version.js`. When people will see something new, raise it there, and the title starts with the same number: a higher last number for a new or changed app, a higher middle number for something new on the page. If `main` already took that number, use the next one.
 4. **The list.** Open each app that was added or changed, and check that its name and description are still true.
 5. **Read everything:** `git diff origin/main...HEAD`. Look for secrets, names, leftovers, unrelated changes, new outside addresses, and Help that no longer matches.
 6. **Test again** with `npm test`, because `main` was brought in. Fix problems, then repeat.
