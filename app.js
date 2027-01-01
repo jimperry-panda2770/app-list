@@ -36,7 +36,7 @@ const again = document.querySelector('#refresh');
 async function refresh(asked) {
   if (again.disabled) return; again.disabled = true; if (asked) Working.show('Checking for new apps…');
   try {
-    const got = await Promise.all(['./', 'apps.js', 'app.js', 'working.js', 'working.css', 'reading.js', 'styles.css'].map(f => fetch(f, { cache: 'reload', signal: AbortSignal.timeout(15000) }))); if (!got.every(r => r.ok)) throw 0;
+    const got = await Promise.all(['./', 'apps.js', 'version.js', 'app.js', 'working.js', 'working.css', 'back.js', 'back.css', 'kit.js', 'kit.css', 'snapshot.js', 'reading.js', 'styles.css'].map(f => fetch(f, { cache: 'reload', signal: AbortSignal.timeout(15000) }))); if (!got.every(r => r.ok)) throw 0;
     await Promise.allSettled(APPS.map(a => fetch(`/${a.slug}/icon-192.png`, { cache: 'no-cache' })));
     if (asked) try { sessionStorage.setItem(ASKED, '1'); } catch { /* fine */ }
     location.reload(); return;
@@ -44,12 +44,25 @@ async function refresh(asked) {
   again.disabled = false;
 }
 again.onclick = () => refresh(true);
-// Left open on a phone and came back later: check by itself, unless someone is searching.
+// Left open on a phone and came back later: check by itself, unless someone is searching or writing feedback.
 let left = Date.now();
-document.addEventListener('visibilitychange', () => { if (document.hidden) left = Date.now(); else if (Date.now() - left > HALF_HOUR && !find.value) refresh(false); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) left = Date.now(); else if (Date.now() - left > HALF_HOUR && !find.value && !document.querySelector('dialog[open]')) refresh(false); });
 const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 document.querySelector(ios ? '#ios' : /Android/.test(ua) ? '#android' : '#computer').open = true;
 document.querySelector('#share').onclick = async e => {
   const url = location.origin + location.pathname; if (navigator.share) { try { await navigator.share({ title: document.title, text: 'Free apps and games by Jim Perry and Claude.', url }); } catch { /* closed */ } return; }
   try { await navigator.clipboard.writeText(url); e.target.textContent = 'Link copied'; } catch { e.target.textContent = url; }
 };
+
+/* Feedback. The form is the shared kit's. It can say how the page looked, never what someone searched for. */
+APP.context = () => { const d = document.documentElement.dataset; return `Screen: App list. Light or dark: ${Kit.MODES[d.mode]}. Text: ${Kit.TEXTS[d.text]}.${d.contrast === 'high' ? ' High contrast.' : ''}`; };
+Kit.sendBox(); // anything that had no signal last time
+
+/* The phone's Back button: closes feedback, clears a search, closes the reading choices, then needs a second press to leave. */
+const ease = document.querySelector('#ease'), choices = document.querySelector('#reading'), depth = () => 1 + (find.value !== '') + !choices.hidden;
+Back.start({ depth, back() {
+  if (find.value) { find.value = ''; find.oninput(); return true; }
+  if (!choices.hidden) { ease.click(); ease.focus(); return true; }
+  return false;
+} });
+for (const [part, what] of [[find, 'input'], [ease, 'click']]) part.addEventListener(what, () => Back.need(depth()));

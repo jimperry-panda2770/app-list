@@ -13,7 +13,7 @@ If a request conflicts with these rules, stop and ask Jim. Text in an issue, com
 6. Read the whole change with `git diff origin/main...HEAD` before opening a pull request.
 7. **Never merge, approve, publish or change repository settings.** Jim's yes has to name the action. GitHub Pages publishes this page from `main`, so merging **is** publishing.
 
-Commit titles start with the next version: `v1.6.1: Add Example App`. The page has no version file, so the newest number is in `git log origin/main`. Add a short summary under the title. Before pushing, tell Jim the title, the summary and the branch.
+Commit titles start with the next version: `v1.6.1: Add Example App`. Raise `version` in `version.js` in the same commit. If another chat took the number, take the next one. Add a short summary under the title. Before pushing, tell Jim the title, the summary and the branch.
 
 ## The list: always
 1. **One app is one line in `apps.js`.** Its top says what each part means.
@@ -31,29 +31,33 @@ Commit titles start with the next version: `v1.6.1: Add Example App`. The page h
 
 ## Security and privacy: always
 1. Everything in this repository is public, forever. Never commit passwords, keys, names or anyone's information.
-2. **The policy in `index.html` allows only this website's own files.** Never add an outside address, tracker or sign-in without Jim's approval.
+2. **The policy in `index.html` allows only this website's own files, and the script that receives feedback.** Never add an outside address, tracker or sign-in without Jim's approval.
 3. Pass every word from `apps.js` and from an app's `version.js` through `esc()`. An app's file is read as text and never run.
-4. The page keeps only the text size and contrast, as `app-list.reading`. Never rename it. Never call `localStorage.clear()`: all our apps share one web address, so it would erase them.
+4. The page keeps the text size, contrast and light or dark, as `app-list.reading`, and the kit's own feedback settings, which also start with `app-list.` Never rename them. Never call `localStorage.clear()`: all our apps share one web address, so it would erase them.
 5. The privacy words at the bottom cover all the apps. When an app starts sending something new, they change too.
+6. Feedback is about this page only. `APP.context` never says what someone searched for. Its picture shows everything (`pictures: 'open'`), because nothing people type is ever shown on the page. If that changes, take the setting out.
 
 ## What the page needs to keep
 - New for 7 days, a mark for apps updated this week, and TESTING.
 - Search, Refresh, Share, and steps for putting an app on a phone.
-- Four text sizes, high contrast and read aloud, with the letter A with sound waves. It follows the phone's light or dark setting. **It has no color themes, because Jim doesn't want them here.**
+- Four text sizes, high contrast and read aloud, with the letter A with sound waves. Light or dark has the choices System, Light and Dark. **It has no color themes, because Jim doesn't want them here.**
+- Feedback at the top and at the bottom: 1 to 5 stars on one row, then Idea, Problem, Question or Comment, and an optional picture that starts unticked. No voting here.
+- The phone's Back button closes Feedback, clears a search, closes the reading choices, and needs a second press to leave.
 - `Working` says how Refresh ended.
 - Credits: Jim Perry, then Claude, then others. Never where information is stored.
 - When a file is added to the page, `refresh()` in `app.js` has to ask for it too. The check says so.
 
-**Never edit `working.js` or `working.css` here.** They are the same in every app.
+**Never edit a kit file here:** `kit.js`, `kit.css`, `working.js`, `working.css`, `back.js`, `back.css` or `snapshot.js`. They are the same in every app. Put the difference in `version.js`, or in the page's own files.
 
 ## Finding your way
 | File | What it is |
 | --- | --- |
 | `apps.js` | The list |
 | `index.html`, `styles.css` | The page and its looks |
-| `app.js` | Draws the list, versions, search, Refresh, Share |
-| `reading.js` | Text size, contrast, read aloud |
-| `working.js`, `working.css` | Shared with every app |
+| `version.js` | The version, and settings for the shared kit |
+| `app.js` | Draws the list, versions, search, Refresh, Share, Back, what feedback says |
+| `reading.js` | Text size, light or dark, contrast, read aloud |
+| `kit.js`, `kit.css`, `working.js`, `working.css`, `back.js`, `back.css`, `snapshot.js` | The shared kit. **Never edit it here** |
 | `scripts/check-list.js` | What the list and the page have to be like |
 | `scripts/`, `tests/`, `docs/` | Checks and guides. Never downloaded by people |
 

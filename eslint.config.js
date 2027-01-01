@@ -26,13 +26,16 @@ module.exports = [
   { files: ['*.js'], languageOptions: { ecmaVersion: 2024, sourceType: 'script', globals: { ...browser,  } }, rules: { ...rules, 'no-console': 'error' } },
   // The shared files are written as "const Working = …", so the app can use the name.
   { files: ['*.js'], ignores: ['working.js'], languageOptions: { globals: names('Working') } },
-  { files: ['working.js'], rules: { 'no-unused-vars': ['error', { varsIgnorePattern: '^Working$' }] } },
-  { files: ['app.js', 'apps.js', 'reading.js'], rules: { strict: 'off' } },
+  { files: ['*.js'], ignores: ['back.js', 'snapshot.js'], languageOptions: { globals: names('Back Snapshot') } },
+  { files: ['*.js'], ignores: ['kit.js'], languageOptions: { globals: names('Kit') } },
+  { files: ['*.js'], languageOptions: { globals: names('APP') } },
+  { files: ['working.js', 'back.js', 'snapshot.js'], rules: { 'no-unused-vars': ['error', { varsIgnorePattern: '^(Working|Back|Snapshot)$' }] } },
+  { files: ['app.js', 'apps.js', 'reading.js', 'version.js'], rules: { strict: 'off' } },
   { files: ['app.js'], languageOptions: { globals: names('APPS sessionStorage') } },
   { files: ['eslint.config.js', 'playwright.config.js', 'scripts/**/*.js', 'tests/**/*.js'], languageOptions: { ecmaVersion: 2024, sourceType: 'commonjs', globals: node }, rules },
   { files: ['eslint.config.js', 'playwright.config.js', 'scripts/**/*.js'], rules: { 'no-console': 'off' } },
   // Browser tests hand some code to the page, so they use page names too.
-  { files: ['tests/browser/**/*.js'], languageOptions: { globals: { ...browser, ...names('APPS Working sessionStorage') } } },
+  { files: ['tests/browser/**/*.js'], languageOptions: { globals: { ...browser, ...names('APPS APP Working Kit Back Snapshot sessionStorage') } } },
   // These tests use harmful addresses on purpose, to prove that they do nothing.
   { files: ['tests/browser/injection.spec.js'], rules: { 'no-script-url': 'off' } }
 ];
