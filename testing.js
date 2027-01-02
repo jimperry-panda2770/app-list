@@ -5,10 +5,20 @@
    with a random number used only for testing. So several answers can be seen as one tester's, in every app. */
 {
   const { esc, store, icon, ACTIONS, open, whenClosed, allSafe, say, toast } = Kit, $ = (q, from = document) => from.querySelector(q), list = $('#list');
+  // The way to Help in each app, because it isn't the same everywhere. Help starts with the version. Checked in the real apps with npm run check:steps
+  const TOP = 'Tap the <b>question mark</b> at the top of the screen.', SIGN = 'Sign in first, if it asks. Then tap the <b>question mark</b> at the top of the screen.', PAUSED = 'On the first screen, tap <b>Help</b>. During a game, tap the <b>question mark</b> at the top.';
+  const HELP = {
+    'food-roulette': TOP, 'fun-roulette': TOP, 'needs-list': TOP, 'family-chore-assignments': TOP, 'sb-timeline-mileage': TOP, '3d-print-requests': TOP, 'jam-jar-tumble': TOP, 'post10-bingo': TOP, 'aj-math-path': TOP, 'eight-tile-huzzah': TOP,
+    'huzzah-sudoku': PAUSED, 'stardust-2048': PAUSED,
+    'my-happy-pet': 'Tap the <b>pause button</b>, the two bars near the top right. Then tap <b>Help</b>. If you’re still choosing a pet, tap the <b>question mark</b> instead.',
+    'vroom-the-vacuum': 'On the first screen, tap <b>Help</b>. While you’re cleaning, tap <b>Rooms</b>, then <b>Help</b>.',
+    'nd-life': 'If it says welcome, tap <b>Go straight to the street</b>. On the street, tap the <b>question mark</b> at the top.',
+    'one-in-twelve': 'On the first screen, tap the <b>question mark</b> at the top. During a game, tap <b>Pause</b>, then <b>How to play</b>.'
+  };
   // Our family's own apps, here only while they're being tested. Jim asked for it on January 2, 2027. To take one off: delete its line here, its file in steps/, and its name in VISITING in scripts/check-list.js.
   const FAMILY = [
-    { slug: 'chore-pay', name: 'Chore Pay', family: true },
-    { slug: 'print-list', name: 'Print List', family: true }
+    { slug: 'chore-pay', name: 'Chore Pay', family: true, help: SIGN },
+    { slug: 'print-list', name: 'Print List', family: true, help: SIGN }
   ];
   const apps = [...APPS, ...FAMILY], steps = {}, live = {}, CHUNK = 100, names = { ...APP.names }; // live: the version people get today, read from the app itself
   // names: what an app calls itself in feedback, when that isn't its address. The known ones are in version.js, and askApp() reads it from the app too
@@ -27,24 +37,29 @@
   const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
   /* ---------- Marks ---------- */
+  const DEVICES = ['Android phone', 'iPhone or iPad', 'Computer'], number = v => (typeof v === 'string' && /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(v) ? v : '');
   const isMap = x => !!x && typeof x === 'object' && !Array.isArray(x), all = () => { const m = store.get('tests'); return isMap(m) ? m : {}; }, marksOf = slug => { const m = all()[slug]; return isMap(m) ? m : {}; };
+  // ver is the version the tester had, and on what they had it on, when they answered.
   // One answer: s is good, issue, changed or nothing. said is what they wrote: [kind, words, its own number, 1 once it was sent]. sent is true once all of it has arrived
-  const read = m => (isMap(m) ? { s: Object.hasOwn(STATE, m.s) ? m.s : '', said: Array.isArray(m.said) ? m.said.filter(x => Array.isArray(x) && Object.hasOwn(SAID, x[0])) : [], sent: m.sent === true } : { s: '', said: [], sent: true });
+  const read = m => (isMap(m) ? { s: Object.hasOwn(STATE, m.s) ? m.s : '', said: Array.isArray(m.said) ? m.said.filter(x => Array.isArray(x) && Object.hasOwn(SAID, x[0])) : [], sent: m.sent === true, ver: number(m.ver), on: DEVICES.includes(m.on) ? m.on : '' } : { s: '', said: [], sent: true, ver: '', on: '' });
   const mark = (slug, v, id) => read(marksOf(slug)[`${v}/${id}`]);
-  function keep(slug, v, id, m) { if (store.set('tests', { ...all(), [slug]: { ...marksOf(slug), [`${v}/${id}`]: { s: m.s, said: m.said, in: live[slug] || '', sent: false } } })) return true; toast(Kit.CANT_SAVE); return false; }
+  function keep(slug, v, id, m) { if (store.set('tests', { ...all(), [slug]: { ...marksOf(slug), [`${v}/${id}`]: { s: m.s, said: m.said, ver: using(slug)?.v || '', on: device(), sent: false } } })) return true; toast(Kit.CANT_SAVE); return false; }
   // The answers that haven't arrived yet, in the order of the tests
   const unsent = slug => (steps[slug]?.versions || []).flatMap(v => v.tests.map(t => ({ v: v.version, t, m: mark(slug, v.version, t.id) })).filter(x => !x.m.sent));
-  const DEVICES = ['Android phone', 'iPhone or iPad', 'Computer'], device = () => (DEVICES.includes(store.get('device')) ? store.get('device') : '');
+  const device = () => (DEVICES.includes(store.get('device')) ? store.get('device') : '');
+  // What the tester says their app's Help shows. v is that version, now the newest one on that day, and on what they were testing on. This page can't see it by itself: the app may be on another device, or not updated yet
+  const latest = slug => live[slug] || newest(slug), using = slug => { const all = store.get('using'), u = isMap(all) ? all[slug] : null; return isMap(u) && number(u.v) && (!u.on || u.on === device()) ? { v: u.v, now: number(u.now) } : null; }; // said about another device: it doesn't count here
+  const skipped = new Set(), mustAsk = slug => { const u = using(slug); return !u || (Kit.newer(latest(slug), u.now) && Kit.newer(latest(slug), u.v)); };
   const testerId = () => { let id = store.get('tester'); if (typeof id !== 'string' || !/^[\w-]{8,40}$/.test(id)) store.set('tester', id = Kit.newId()); return id; }, tester = () => testerId().replace(/-/g, '').slice(0, 5).toUpperCase(); // the Sheet shows the same five
 
   // Sends every answer for one app that hasn't arrived. Gives back how many are still waiting. Sending one twice does no harm: the newest answer replaces the one before.
   let sending = Promise.resolve();
   const sendAnswers = slug => (sending = sending.then(async () => {
     for (let waiting = unsent(slug); waiting.length; waiting = unsent(slug)) {
-      const some = waiting.slice(0, CHUNK);
+      const had = m => [m.ver || using(slug)?.v || 'Not said', m.on || device() || 'Not said'], [version, on] = had(waiting[0].m), some = waiting.filter(({ m }) => had(m).join() === `${version},${on}`).slice(0, CHUNK); // one message is about one version on one kind of device
       try {
         const marks = some.map(({ v, t, m }) => ({ v, i: t.id, label: plain(t.do).slice(0, 200), s: m.s, said: m.said.filter(x => x[2] && !x[3]).map(([kind, text, id]) => ({ kind, text, id })) }));
-        const answer = await fetch(APP.inbox, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ app: names[slug] || slug, act: 'tests', phone: testerId(), device: device() || 'Not said', version: live[slug] || newest(slug), marks }), signal: AbortSignal.timeout(30000) });
+        const answer = await fetch(APP.inbox, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ app: names[slug] || slug, act: 'tests', phone: testerId(), device: on, version, marks }), signal: AbortSignal.timeout(30000) });
         const reply = await answer.json(); if (reply.ok !== true || !('saved' in reply)) return waiting.length;
       } catch { return waiting.length; } // no signal: they stay here
       const mine = { ...marksOf(slug) };
@@ -79,11 +94,13 @@
   const behind = slug => (live[slug] && Kit.newer(live[slug], newest(slug)) ? `The steps go up to version ${newest(slug)}, so the newest ones aren’t here yet. ` : '');
   // The bar that stays at the top: the app and its version, how far you are, and four buttons
   const tool = (act, pic, name) => `<button class="tool" type="button" data-do="${act}" aria-label="${name}">${icon(pic)}</button>`;
-  const bar = slug => `<div class="bar2" id="top"><div class="row1"><h2 tabindex="-1">${esc(nameOf(slug))}</h2><span id="live">Version ${esc(live[slug] || newest(slug))}</span></div>
+  const bar = slug => `<div class="bar2" id="top"><div class="row1"><h2 tabindex="-1">${esc(nameOf(slug))}</h2><button id="live" type="button" data-do="version">${have(slug)}</button></div>
     <div class="row2"><p id="sum">${sum(slug)}</p><label class="hide"><input type="checkbox" id="hide" ${hide ? 'checked' : ''}>Hide what I’ve tried</label><span class="tools">${tool('how', 'help', 'Testing help')}<a class="tool" href="/${esc(slug)}/" target="_blank" rel="noopener" aria-label="Open ${esc(nameOf(slug))}"><img src="/${esc(slug)}/icon-192.png" alt="" width="34" height="34"></a>${tool('send', 'share', 'Share these steps')}${tool('pickapp', 'apps', 'Pick another app')}</span></div>
     ${folded ? '' : `<div class="tip"><p id="tip">${tip(slug)}</p><button class="tool" type="button" data-do="fold" aria-label="Close this note">${icon('x')}</button></div>`}</div>`;
+  // The version the tester has, or the newest one until they say
+  const have = slug => { const u = using(slug), top = latest(slug); return !u || mustAsk(slug) ? `Version ${esc(top)}. <u>Which one do you have?</u>` : `<u>Testing ${esc(u.v)}${device() ? ` on ${esc(device())}` : ''}</u>${Kit.newer(top, u.v) ? `. ${esc(top)} is out` : ''}`; };
   const sum = slug => { const c = count(slug); return `<b>${c.tried}/${c.of}</b> Tests`; };
-  const tip = slug => `<b>Before you start:</b> ${apps.find(a => a.slug === slug).family ? 'this app has our family’s real records. Take out anything you add for a test, and don’t approve or pay something made up.' : 'if you already use this app, save a backup first. Use made-up names and things for the tests.'} The app’s Help shows which version you have. Update to the latest version for testing. ${esc(behind(slug))}`;
+  const tip = slug => `<b>Before you start:</b> ${apps.find(a => a.slug === slug).family ? 'this app has our family’s real records. Take out anything you add for a test, and don’t approve or pay something made up.' : 'if you already use this app, save a backup first. Use made-up names and things for the tests.'} Update to the latest version for testing. ${esc(behind(slug))}`;
   function app(slug) {
     if (!steps[slug]) return `<h2 tabindex="-1">${esc(nameOf(slug))}</h2><p>The steps couldn’t be loaded. Check your signal, then open this page again.</p><p><button class="btn second" type="button" data-do="apps">Pick another app</button></p>`;
     return `${bar(slug)}<div class="waits">${waitingText(slug)}</div><div class="vers">${steps[slug].versions.map((v, i) => block(slug, v, i)).join('')}</div><div class="waits">${waitingText(slug)}</div><div class="end"><button class="btn second" type="button" data-do="clear">Clear my answers for this app</button></div>`;
@@ -115,7 +132,7 @@
   }
   async function go(slug, focus = true) {
     at = slug; shown = slug && steps[slug] ? (steps[slug].versions.find(v => left(slug, v).length) || steps[slug].versions.at(-1)).version : ''; draw(focus);
-    if (slug && !live[slug]) { await askApp(slug); if (at === slug && $('#live') && live[slug]) { $('#live').textContent = `Version ${live[slug]}`; if ($('#tip')) $('#tip').innerHTML = tip(slug); measure(); } }
+    if (slug && !live[slug]) { await askApp(slug); if (at === slug && $('#live') && live[slug]) { $('#live').innerHTML = have(slug); if ($('#tip')) $('#tip').innerHTML = tip(slug); measure(); } }
   }
   const find = button => { const { v, i } = button.dataset, version = steps[at].versions.find(x => x.version === v); return { v, version, t: version.tests.find(x => x.id === i) }; };
   // Everything on the screen that says whether something still has to be sent
@@ -131,11 +148,11 @@
   ACTIONS.pickapp = () => { open('Pick an app', everyApp(), 'Close'); allSafe(); };
   ACTIONS.fold = () => { folded = true; $('.tip', list).remove(); measure(); $('[data-do=how]', list).focus({ preventScroll: true }); };
   ACTIONS.how = () => {
-    open('Testing help', `<p>${at ? tip(at) : ''}</p><ul class="helps"><li><b>On a laptop and a phone:</b> keep this page open on one, and the app on the other.</li><li><b>Issue:</b> something went wrong. Say what happened, and it’s sent right away.</li><li><b>Comment:</b> anything else you noticed. It’s sent right away too.</li><li><b>Steps changed:</b> the app is fine, but it doesn’t work that way anymore.</li><li><b>Looks good:</b> it works as it says. These are sent together, when you go to the next version or tap <b>Send now</b>.</li><li><b>Superseded:</b> a later version changed this. The button goes there.</li></ul><p>The buttons at the top open the app, share these steps and list the other apps. The letter A beside a test reads it aloud.</p><p><b>Your tester number is ${tester()}.</b> It’s random, and only for testing. We see it with your answers, in every app you test on this device. It’s never your name.</p><p><b>You’re testing on:</b> ${device() || 'not said yet'}.</p><button class="btn" type="button" data-do="device">Change what you’re testing on</button>`, 'Back to the tests'); allSafe();
+    open('Testing help', `<p>${at ? tip(at) : ''}</p><ul class="helps"><li><b>On a laptop and a phone:</b> keep this page open on one, and the app on the other.</li><li><b>Issue:</b> something went wrong. Say what happened, and it’s sent right away.</li><li><b>Comment:</b> anything else you noticed. It’s sent right away too.</li><li><b>Steps changed:</b> the app is fine, but it doesn’t work that way anymore.</li><li><b>Looks good:</b> it works as it says. These are sent together, when you go to the next version or tap <b>Send now</b>.</li><li><b>Superseded:</b> a later version changed this. The button goes there.</li></ul><p>The buttons at the top open the app, share these steps and list the other apps. The letter A beside a test reads it aloud.</p><p><b>Your tester number is ${tester()}.</b> It’s random, and only for testing. We see it with your answers, in every app you test on this device. It’s never your name.</p>${at && steps[at] ? `<p><b>Where to find the version:</b> ${nice(helpIn(at))} It’s at the top of Help.</p><p><b>Your version:</b> ${using(at)?.v || 'not said yet'}.</p><button class="btn" type="button" data-do="version">Change your version</button>` : ''}<p><b>You’re testing on:</b> ${device() || 'not said yet'}.</p><button class="btn" type="button" data-do="device">Change what you’re testing on</button>`, 'Back to the tests'); allSafe();
   };
   // Reads one test: who it's for, what to do, what should happen, and what a later version changed
   ACTIONS.hear = button => { const was = button.getAttribute('aria-pressed') === 'true'; Kit.hush(); for (const b of list.querySelectorAll('[data-do=hear][aria-pressed]')) b.removeAttribute('aria-pressed'); if (was) return; button.setAttribute('aria-pressed', 'true'); const started = Kit.speak([...button.closest('.one').querySelectorAll('p:not(.state, [data-private])')].map(p => p.textContent.trim()).join(' '), () => button.removeAttribute('aria-pressed')); if (!started) { button.removeAttribute('aria-pressed'); toast('This device has no voice of its own to read with.'); } };
-  ACTIONS.app = button => { const slug = button.dataset.app; Kit.close(); if (slug === at) return; const then = () => { go(slug); Back.need(depth()); if (!device()) ACTIONS.device(); }; if (at) leaving(then); else then(); };
+  ACTIONS.app = button => { const slug = button.dataset.app; Kit.close(); if (slug === at) return; const then = async () => { const ready = go(slug); Back.need(depth()); if (!device() && steps[slug]) ACTIONS.device(); else { await ready; askVersion(slug); } }; if (at) leaving(then); else then(); };
   ACTIONS.apps = () => go('');
   ACTIONS.next = button => openVersion(button.dataset.v);
   function openVersion(v) { const d = $(`details[data-v="${CSS.escape(v)}"]`, list); if (!d) return; d.open = true; shown = v; const s = $('summary', d); s.focus({ preventScroll: true }); requestAnimationFrame(() => s.scrollIntoView({ block: 'start' })); }
@@ -143,7 +160,32 @@
   ACTIONS.device = () => {
     open('What are you testing on?', `<p>Pick where you have the app open. This page can be on something else. It helps us find out why something works for one person and not for another.</p>${DEVICES.map(d => `<button class="btn${d === device() ? ' main' : ''}" type="button" data-do="pickdevice" data-d="${d}" aria-pressed="${d === device()}">${d}</button>`).join('')}`, 'Not now'); allSafe();
   };
-  ACTIONS.pickdevice = button => { if (store.set('device', button.dataset.d)) say(`Testing on: ${button.dataset.d}`); Kit.close(); };
+  ACTIONS.pickdevice = button => { if (!store.set('device', button.dataset.d)) { toast(Kit.CANT_SAVE); return; } say(`Testing on: ${button.dataset.d}`); if (at && steps[at] && mustAsk(at)) ACTIONS.version(); else Kit.close(); showHave(); };
+  // Asked when an app is opened: once for each new version, and again when someone tests on something else
+  function askVersion(slug) { if (at === slug && steps[slug] && mustAsk(slug) && !skipped.has(slug) && !document.querySelector('dialog[open]')) ACTIONS.version(); }
+  const showHave = () => { const b = $('#live'); if (b) { b.innerHTML = have(at); measure(); } };
+  const helpIn = slug => apps.find(a => a.slug === slug)?.help || (Object.hasOwn(HELP, slug) ? HELP[slug] : 'Open <b>Help</b>. It’s often a question mark at the top of the screen.');
+  // The example is never the real newest number: then people could copy it without looking
+  ACTIONS.version = () => {
+    const slug = at, known = [latest(slug), ...steps[slug].versions.map(v => v.version)]; let odd = '';
+    open('Which version do you have?', `<form id="ver" data-saved><p>Look in the app you’re testing${device() ? `, on your ${device() === 'Android phone' ? 'Android phone' : device() === 'Computer' ? 'computer' : 'iPhone or iPad'}` : ''}:</p><ol class="helps"><li>Open <b>${esc(nameOf(slug))}</b>.</li><li>${nice(helpIn(slug))}${helpIn(slug).includes('question mark') ? ` ${icon('help')}` : ''}</li><li>The version is at the top of Help, such as <b>Version 1.2.3</b>.</li></ol><label class="field">Type the version you see<input name="v" inputmode="decimal" autocomplete="off" maxlength="20" placeholder="Such as 1.2.3"></label><p class="err" role="alert"></p><button class="btn main" type="submit">Continue</button></form>`, 'Not now'); allSafe(); skipped.add(slug);
+    const form = $('#ver'), box = form.elements.v, problem = $('.err', form); box.focus({ preventScroll: true });
+    form.addEventListener('submit', event => {
+      event.preventDefault(); const v = number(box.value.trim().replace(/^v(ersion)?\.?\s*/i, '').replace(/[\s,.]+/g, '.').replace(/\.$/, ''));
+      if (!v) { problem.textContent = 'Type all three numbers, such as 1.2.3.'; box.focus(); return; }
+      if (!known.includes(v) && odd !== v) { odd = v; problem.textContent = `We don’t know version ${v}. Look again, please. If that’s really what it says, tap Continue again.`; box.focus(); return; }
+      if (Kit.newer(latest(slug), v)) update(slug, v); else keepVersion(slug, v);
+    });
+  };
+  function keepVersion(slug, v) {
+    const all = store.get('using'); if (!store.set('using', { ...(isMap(all) ? all : {}), [slug]: { v, now: latest(slug), on: device() } })) { toast(Kit.CANT_SAVE); return; }
+    skipped.delete(slug); Kit.close(); showHave(); toast(`Thank you. Your answers will say version ${v}.`);
+  }
+  // Someone has an older version: how to update, or carry on with the one they have
+  function update(slug, v) {
+    open('A newer version is out', `<p>You have version <b>${esc(v)}</b>. The newest is <b>${esc(latest(slug))}</b>. Please update before you test:</p><ol class="helps"><li>Open <b>${esc(nameOf(slug))}</b>, with a signal.</li><li>When it says <b>Update ready</b>, tap <b>Update now</b>.</li><li>If it doesn’t say that, close the app completely. Then open it again.</li><li>Look in Help again.</li></ol><button class="btn main" type="button" data-do="version">I updated it</button><button class="btn" type="button" id="stay">Test with ${esc(v)} anyway</button>`, 'Not now'); allSafe();
+    $('#stay').onclick = () => keepVersion(slug, v);
+  }
   ACTIONS.good = button => { const { v, t } = find(button), m = mark(at, v, t.id), off = m.s === 'good'; if (keep(at, v, t.id, { ...m, s: off ? '' : 'good' })) { again(v, t.id, 'good'); say(off ? 'Not tried yet' : 'Marked good'); } };
   ACTIONS.issue = button => write('issue', button);
   ACTIONS.changed = button => { const { v, t } = find(button), m = mark(at, v, t.id); if (m.s !== 'changed') { write('changed', button); return; } if (keep(at, v, t.id, { ...m, s: '' })) { again(v, t.id, 'changed'); say('Not tried yet'); } };
@@ -190,7 +232,8 @@
   (async () => {
     list.innerHTML = '<h2 tabindex="-1">Getting the steps…</h2>';
     await Promise.all(apps.map(async a => { try { const got = await getSteps(a); if (Array.isArray(got?.versions) && got.versions.length) steps[a.slug] = got; } catch { /* said on the page */ } }));
-    const want = new URLSearchParams(location.search).get('app'); go(apps.some(a => a.slug === want) ? want : '', false); if (at && steps[at] && !device()) ACTIONS.device();
+    const want = new URLSearchParams(location.search).get('app'); // only compared: the words in the address never reach the page
+    go(apps.find(a => a.slug === want)?.slug ?? '', false).then(() => { if (at && steps[at] && !device()) ACTIONS.device(); else askVersion(at); });
     fixWaiting(); Kit.sendBox();
   })();
 }
