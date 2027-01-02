@@ -232,7 +232,8 @@
   (async () => {
     list.innerHTML = '<h2 tabindex="-1">Getting the steps…</h2>';
     await Promise.all(apps.map(async a => { try { const got = await getSteps(a); if (Array.isArray(got?.versions) && got.versions.length) steps[a.slug] = got; } catch { /* said on the page */ } }));
-    const want = new URLSearchParams(location.search).get('app'); go(apps.some(a => a.slug === want) ? want : '', false).then(() => { if (at && steps[at] && !device()) ACTIONS.device(); else askVersion(at); });
+    const want = new URLSearchParams(location.search).get('app'); // only compared: the words in the address never reach the page
+    go(apps.find(a => a.slug === want)?.slug ?? '', false).then(() => { if (at && steps[at] && !device()) ACTIONS.device(); else askVersion(at); });
     fixWaiting(); Kit.sendBox();
   })();
 }
