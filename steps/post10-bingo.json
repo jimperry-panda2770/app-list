@@ -2,9 +2,9 @@
   "app": "post10-bingo",
   "versions": [
     { "version": "1.0.0", "date": "August 22, 2026", "about": "The first version.", "tests": [
-      {"id":"look-at-card","do":"Look at your card.","see":"It has words on it, and a tap marks a word."}
+      {"id":"look-at-card","do":"Look at your card.","see":"It has words on it, and a tap marks a word.","old":{"by":"1.1.0","what":"The list grew from 50 words to 100."}}
     ] },
-    { "version": "1.1.0", "date": "December 26, 2026", "about": "100 words, a separate caller screen and offline play.", "tests": [
+    { "version": "1.1.0", "date": "December 26, 2026", "about": "100 words, a separate caller screen and offline play.", "old": [{"by":"1.5.2","what":"Credits is now called About this app."}], "tests": [
       {"id":"swipe-left-card","do":"Swipe left on your card, or tap <b>Caller</b>.","see":"The caller’s screen opens, with its own list of words."},
       {"id":"call-few-words","do":"Call a few words, and choose In order in the word list.","see":"Called words are crossed off, and show in the order they were called."},
       {"id":"more-settings-try","do":"Open <b>More</b>, then <b>Settings</b>, and try the themes, text sizes and high contrast.","see":"They change at once, and Fantastic is one of them."},
@@ -14,15 +14,15 @@
       {"id":"as-caller-call","do":"As the caller, call words until one is on your own card.","see":"It’s marked for you, and the caller’s screen says so."},
       {"id":"undo","do":"Tap <b>Undo</b>.","see":"The word is taken back, and so is its mark."}
     ] },
-    { "version": "1.3.0", "date": "December 26, 2026", "about": "Spoken words, a bingo celebration, and phones that listen.", "tests": [
-      {"id":"callers-screen-megaphone","do":"On the caller’s screen, tap the megaphone at the top, then call a word.","see":"Your phone says it aloud.","needs":"voice"},
-      {"id":"get-bingo-sound","do":"Get a bingo with sound turned on.","see":"You hear a huzzah, and the line flashes."},
+    { "version": "1.3.0", "date": "December 26, 2026", "about": "Spoken words, a bingo celebration, and phones that listen.", "old": [{"by":"1.5.1","what":"The sound button at the top was a speaker. Now it is a music note."}], "tests": [
+      {"id":"callers-screen-megaphone","do":"On the caller’s screen, tap the megaphone at the top, then call a word.","see":"Your phone says it aloud.","needs":"voice","old":{"by":"1.4.0","what":"The megaphone now also spells the word, and says it again slowly."}},
+      {"id":"get-bingo-sound","do":"Get a bingo with sound turned on.","see":"You hear a huzzah, and the line flashes.","old":{"by":"1.4.0","what":"When a called word makes the bingo, the huzzah waits until the word has been said."}},
       {"id":"after-bingo-use","do":"After a bingo, use <b>Read back my bingo</b>, under <b>More</b>.","see":"It says the words of your line.","needs":"voice"},
-      {"id":"ear-at-top","do":"Tap the ear at the top.","see":"A screen explains listening first. Nothing listens until you tap <b>Start listening</b>."}
+      {"id":"ear-at-top","do":"Tap the ear at the top.","see":"A screen explains listening first. Nothing listens until you tap <b>Start listening</b>.","old":{"by":"1.5.0","what":"With a room code, called words show up on your card without listening."}}
     ] },
     { "version": "1.4.0", "date": "December 26, 2026", "about": "Clearer calling, and New game asks how you’re playing.", "tests": [
       {"id":"call-word-megaphone","do":"Call a word with the megaphone on, and try to call another right away.","see":"You have to wait until the word has been said.","needs":"voice"},
-      {"id":"more-new-game","do":"Open <b>More</b>, then <b>New game</b>.","see":"It asks how you’re playing: as the caller, with someone else calling, or with a video."}
+      {"id":"more-new-game","do":"Open <b>More</b>, then <b>New game</b>.","see":"It asks how you’re playing: as the caller, with someone else calling, or with a video.","old":{"by":"1.5.0","what":"New game now also asks which kind of bingo, and offers a room code."}}
     ] },
     { "version": "1.5.0", "date": "December 26, 2026", "about": "Room codes connect your phones, and six kinds of bingo.", "tests": [
       {"id":"start-new-game","do":"Start a new game with a room code, and join it on a second phone. Call a word.","see":"The word blinks on the other phone’s card.","needs":"phones"},

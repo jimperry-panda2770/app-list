@@ -2,11 +2,11 @@
   "app": "sb-timeline-mileage",
   "versions": [
     { "version": "17.0.0", "date": "December 23, 2026", "about": "Help on every screen and a setup wizard.", "tests": [
-      {"id":"more-help","do":"Open <b>More</b>, then <b>Help</b>.","see":"There’s help for each screen."},
+      {"id":"more-help","do":"Open <b>More</b>, then <b>Help</b>.","see":"There’s help for each screen.","old":{"by":"18.0.0","what":"Help moved to the new More menu, and got a search box."}},
       {"id":"help-run-setup","do":"In Help, tap <b>Run setup again</b>.","see":"The setup goes one question at a time, and you can choose <b>Finish later</b>."},
       {"id":"go-through-steps","do":"Go through the steps for getting your Timeline file, and import it.","see":"Your places and trips show, and nothing counts until you approve it. The file stays on your phone."}
     ] },
-    { "version": "18.0.0", "date": "December 26, 2026", "about": "Shorter screens, six themes, search and star ratings.", "tests": [
+    { "version": "18.0.0", "date": "December 26, 2026", "about": "Shorter screens, six themes, search and star ratings.", "old": [{"by":"18.0.1","what":"The read aloud button was a speaker. Now it is a letter A with sound waves."},{"by":"18.0.2","what":"Credits is now called About this app."}], "tests": [
       {"id":"more-settings","do":"Open <b>More</b>, then <b>Settings</b>.","see":"It’s a short list, and each setting opens on its own screen."},
       {"id":"places-or-reports","do":"Open <b>Places</b> or <b>Reports</b> and type in the search box.","see":"The list follows along as you type."},
       {"id":"colors-text-try","do":"In <b>Settings</b>, open <b>Colors and text</b> and try the themes.","see":"The colors change at once, and <b>Fantastic</b> is one of them."},

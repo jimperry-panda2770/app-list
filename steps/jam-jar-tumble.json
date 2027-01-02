@@ -2,12 +2,12 @@
   "app": "jam-jar-tumble",
   "versions": [
     { "version": "1.0.0", "date": "December 25, 2026", "about": "", "tests": [
-      {"id":"play-move-piece","do":"Tap <b>Play</b>. Move a piece with <b>Left</b> and <b>Right</b>, and turn it.","see":"The piece does what you ask, and lands in the jar."},
+      {"id":"play-move-piece","do":"Tap <b>Play</b>. Move a piece with <b>Left</b> and <b>Right</b>, and turn it.","see":"The piece does what you ask, and lands in the jar.","old":{"by":"1.3.0","what":"There are now two speeds, Relaxed and Normal."}},
       {"id":"put-jelly-drops","do":"Put jelly drops of the same color together.","see":"They clear, and your score goes up."},
       {"id":"turn-airplane-mode","do":"Turn on airplane mode, and play.","see":"The game works without a signal. Turn airplane mode off again."}
     ] },
     { "version": "1.1.0", "date": "December 25, 2026", "about": "", "none": "Moving in from the old Claude version. It was only for people who played it there.", "tests": [] },
-    { "version": "1.2.0", "date": "December 26, 2026", "about": "Six kitchen themes, sharing, backups and star ratings.", "tests": [
+    { "version": "1.2.0", "date": "December 26, 2026", "about": "Six kitchen themes, sharing, backups and star ratings.", "old": [{"by":"1.3.0","what":"Credits is now called About this app."}], "tests": [
       {"id":"more-settings-colors","do":"Open <b>More</b>, then <b>Settings</b>, then <b>Colors</b>. Try the six themes.","see":"The kitchen changes, and the jelly colors stay the same."},
       {"id":"settings-backup-save","do":"In <b>Settings</b>, open <b>Backup</b> and save one.","see":"A file is saved on your phone, or a message says how it ended."},
       {"id":"help-type-word","do":"In Help, type a word, such as bomb, in the search box.","see":"It finds the answers about it."}
@@ -44,7 +44,7 @@
       {"id":"set-specials-back","do":"Set <b>Specials</b> back to Tap.","see":"One tap works again."}
     ] },
     { "version": "1.8.0", "date": "January 1, 2027", "about": "The walkthrough is easier to follow, and short messages close with a tap.", "tests": [
-      {"id":"help-show-me","do":"In Help, tap <b>Show me around</b>.","see":"It shows which step you’re on, such as 3 of 6. The last button is Finish."},
+      {"id":"help-show-me","do":"In Help, tap <b>Show me around</b>.","see":"It shows which step you’re on, such as 3 of 6. The last button is Finish.","old":{"by":"1.9.0","what":"The walkthrough now works the same way as in our other apps, and slides up like the menus."}},
       {"id":"letter-step","do":"Tap the letter A on a step.","see":"You hear that step.","needs":"voice"}
     ] },
     { "version": "1.9.0", "date": "January 1, 2027", "about": "The walkthrough now works the same way as in our other apps.", "tests": [

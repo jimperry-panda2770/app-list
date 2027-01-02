@@ -1,7 +1,7 @@
 {
   "app": "needs-list",
   "versions": [
-    { "version": "1.0.0", "date": "December 26, 2026", "about": "The first version.", "tests": [
+    { "version": "1.0.0", "date": "December 26, 2026", "about": "The first version.", "old": [{"by":"1.0.2","what":"The controls for sharing one phone are gone, because each person has the app on their own phone."}], "tests": [
       {"id":"look-at-today","do":"Look at Today.","see":"It shows only the lists for today, each with a switch."},
       {"id":"slide-red-switch","do":"Slide the red switch on a card.","see":"It turns green, and everything on that card is done. Slide it again to undo it."},
       {"id":"card-check-off","do":"Tap a card, and check off one thing.","see":"The card counts it, such as 1 of 3 done."},
@@ -16,7 +16,7 @@
       {"id":"letter-sound-waves","do":"Tap the letter A with sound waves on Today.","see":"The screen is read aloud. The button looks like a letter A, not a speaker.","needs":"voice"}
     ] },
     { "version": "1.0.2", "date": "December 26, 2026", "about": "Set up every place you go inside the app, with examples to start from.", "tests": [
-      {"id":"settings-examples","do":"In <b>Settings</b>, open <b>Examples</b>.","see":"You can clear the example lists and places, take off one, or put them back."},
+      {"id":"settings-examples","do":"In <b>Settings</b>, open <b>Examples</b>.","see":"You can clear the example lists and places, take off one, or put them back.","old":{"by":"1.0.3","what":"The example places got simpler names."}},
       {"id":"lists-add-place","do":"Open <b>Lists</b>, then add a place with a made-up name, a day and a time.","see":"It’s under <b>Places you go</b>, and shows on that day in <b>Week</b>."}
     ] },
     { "version": "1.0.3", "date": "December 26, 2026", "about": "Simpler example names, and clearer names for the two cups.", "tests": [

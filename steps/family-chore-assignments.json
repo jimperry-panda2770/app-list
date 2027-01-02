@@ -1,7 +1,7 @@
 {
   "app": "family-chore-assignments",
   "versions": [
-    { "version": "1.0.0", "date": "December 26, 2026", "about": "The first version.", "tests": [
+    { "version": "1.0.0", "date": "December 26, 2026", "about": "The first version.", "old": [{"by":"1.0.1","what":"The app was called Chore Jar. Now it is Family Chore Assignments."},{"by":"1.0.2","what":"The jar became a house with windows that light up."}], "tests": [
       {"id":"set-up-made","do":"Set up a made-up family: one child, one chore and a PIN. Write down the recovery code.","see":"The child shows on the first screen, and the parent area asks for the PIN."},
       {"id":"childs-picture-mark","do":"Tap the child’s picture and mark the chore done.","see":"It waits for a parent. Nothing is earned yet."},
       {"id":"parent-area-review","do":"Open the parent area, then <b>Review</b>, and approve it.","see":"It’s approved, and the pay or stars are counted."},
@@ -50,7 +50,7 @@
       {"id":"edit-chore-steps","do":"Edit a chore, open <b>Steps</b>, then <b>Paste a list</b>. Type three short lines and tap <b>Make steps</b>.","see":"They turn into three steps. Nothing is saved until you save the chore."}
     ] },
     { "version": "1.7.1", "date": "December 31, 2026", "about": "Short messages no longer cover the buttons at the bottom.", "tests": [
-      {"id":"save-change-under","do":"Save a change under <b>Set up</b>.","see":"A short message shows above the buttons at the bottom. A tap closes it."}
+      {"id":"save-change-under","do":"Save a change under <b>Set up</b>.","see":"A short message shows above the buttons at the bottom. A tap closes it.","old":{"by":"1.8.1","what":"Short messages now also stay above the buttons when the screen turns."}}
     ] },
     { "version": "1.8.0", "date": "January 1, 2027", "about": "A child can check off chores on a phone of their own.", "tests": [
       {"id":"under-set-up","do":"Under <b>Set up</b>, then <b>Children</b>, open a child and tap <b>Link their phone</b>. Follow the steps on both phones.","see":"The second phone shows only that child’s chores.","needs":"phones"},

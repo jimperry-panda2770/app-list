@@ -25,7 +25,7 @@ Commit titles start with the next version: `v1.6.1: Add Example App`. Raise `ver
 
 ## What to test: always
 1. `what-to-test.html` lists small things to try in each app that isn't in testing, for every version, oldest first. The steps are in `steps/<app>.json`. **A new version of an app adds its own steps here**, and a new public app gets its own file. Apps marked TESTING keep their list inside the app.
-2. A step says what to do and what should happen, in plain words that are true in the version people have now. Names of buttons go in `<b>`, just as the app writes them. When an old step no longer works that way, correct it, and say what changed in `now`.
+2. A step says what to do and what should happen, in plain words that are true in the version people have now. Names of buttons go in `<b>`, just as the app writes them. When a new version changes something an older step is about, correct the old step so it fits the app now, and add `old` to it: `{ "by": "2.2.0", "what": "What changed." }`. It shows as **Superseded by version 2.2.0**. For something without a step of its own, put it in the version's own `old` list.
 3. **Never change a version or an `id` in these files.** People's marks are kept under them.
 4. Run `npm run check:steps` with the newest copy of the apps beside this folder. It finds missing versions and names that are gone. GitHub can't run it.
 5. Marks stay on the device, as `app-list.tests`. Only what someone sends leaves it: an issue, changed steps, a comment or results. It goes out under the app it is about. Family Chore Assignments and 3D Print Requests get a new random number each time, because they promise that.

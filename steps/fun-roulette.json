@@ -6,10 +6,10 @@
       {"id":"activities-count-them","do":"Open <b>Activities</b> and count them. Then look at the wheel on the Spin screen.","see":"The wheel has one color slice for each activity that can come up."},
       {"id":"activities-add-something","do":"In <b>Activities</b>, add something made up, and give it a time.","see":"It’s in your list, and the wheel has one more slice."},
       {"id":"spin-lets-do","do":"Tap <b>Spin</b>, then <b>Let’s do it</b>, and start the countdown.","see":"A big countdown runs. Near the end it gives a heads-up, and then it rings."},
-      {"id":"spin-screen-choice","do":"On the Spin screen, tap the choice under <b>Spin</b>. Pick how much time you have, where, and what kind.","see":"The next spin only picks something that fits."},
+      {"id":"spin-screen-choice","do":"On the Spin screen, tap the choice under <b>Spin</b>. Pick how much time you have, where, and what kind.","see":"The next spin only picks something that fits.","old":{"by":"1.5.0","what":"Something calm was added to these choices."}},
       {"id":"plan-my-hour","do":"Tap <b>Plan my hour</b>.","see":"A few activities are lined up to fill the time. <b>Swap</b> changes one of them."},
       {"id":"finish-one-activity","do":"Finish one activity, then open <b>My fun</b>.","see":"It shows what you did, and your little goals for the week."},
-      {"id":"settings-try-color","do":"Open <b>Settings</b> and try the color themes, with <b>Light</b> and <b>Dark</b>.","see":"The colors change at once, and <b>Fantastic</b> is one of them."}
+      {"id":"settings-try-color","do":"Open <b>Settings</b> and try the color themes, with <b>Light</b> and <b>Dark</b>.","see":"The colors change at once, and <b>Fantastic</b> is one of them.","old":{"by":"1.4.0","what":"The light and dark choices are now System, Light and Dark."}}
     ] },
     { "version": "1.0.1", "date": "December 26, 2026", "about": "A picture shows when you share the app.", "tests": [
       {"id":"send-yourself-link","do":"Send yourself a link to the app: open <b>More</b>, then <b>Share this app</b>.","see":"The message shows a picture, the app’s name and what it does. Some message apps don’t show pictures."}

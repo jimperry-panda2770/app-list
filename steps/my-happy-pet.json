@@ -7,7 +7,7 @@
       {"id":"press-button-didnt","do":"Press a button it didn’t ask for.","see":"Nothing goes wrong, and it’s never sad."},
       {"id":"turn-airplane-mode","do":"Turn on airplane mode, and play.","see":"The game works without a signal. Turn airplane mode off again."}
     ] },
-    { "version": "1.1.0", "date": "December 26, 2026", "about": "Six rooms to choose from, backups and star ratings.", "tests": [
+    { "version": "1.1.0", "date": "December 26, 2026", "about": "Six rooms to choose from, backups and star ratings.", "old": [{"by":"1.1.2","what":"Credits is now called About this app."},{"by":"1.4.0","what":"Feedback doesn’t need the math question anymore."}], "tests": [
       {"id":"gear-pick-each","do":"Tap the gear, and pick each of the six rooms.","see":"The room changes, and <b>Fantastic</b> is one of them."},
       {"id":"help-for-grown","do":"In Help, open <b>For grown-ups</b>.","see":"It asks a math question first."},
       {"id":"grown-ups-part","do":"In the grown-ups part, open <b>Text size and backup</b>, and save a backup.","see":"A file is saved on your phone, or a message says how it ended."}
@@ -32,7 +32,7 @@
     { "version": "1.4.0", "date": "December 30, 2026", "about": "Your phone’s Back button works, and Feedback is easy to reach.", "tests": [
       {"id":"room-press-back","do":"In the room, press your phone’s Back button.","see":"The game pauses. From Pause, a second press within a few seconds leaves."},
       {"id":"feedback-from-pause","do":"Open <b>Feedback</b> from Pause.","see":"It opens without a math question."},
-      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Your pet’s name is covered. Nothing is sent until you tap <b>Send</b>."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Your pet’s name is covered. Nothing is sent until you tap <b>Send</b>.","old":{"by":"1.4.2","what":"From Pause, the picture now shows your pet’s room instead of the Pause screen."}},
       {"id":"rooms-sound-look","do":"In <b>Rooms and sound</b>, look at <b>Light or dark</b>.","see":"The choices are System, Light and Dark. They change the menus, not the room."}
     ] },
     { "version": "1.4.1", "date": "December 31, 2026", "about": "Presents no longer cover buttons, and damaged pets are repaired.", "tests": [

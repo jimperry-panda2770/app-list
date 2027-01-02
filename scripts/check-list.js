@@ -27,11 +27,14 @@ function stepProblems(root, f) {
   let data; try { data = JSON.parse(read(root, f)); } catch (error) { return [`it can’t be read: ${error.message}`]; }
   const out = [], versions = data.versions, words = t => typeof t === 'string' && t.trim().length > 4 && t.length <= 260 && !/[<>]/.test(t.replace(/<b>[^<>]+<\/b>/g, ''));
   if (`steps/${data.app}.json` !== f) out.push('"app" isn’t the name of the file'); if (!Array.isArray(versions) || !versions.length) return [...out, 'it has no versions'];
+  const all = versions.map(v => v.version), noted = (v, o, where) => { if (!words(o?.what) || !all.includes(o.by) || !later(o.by, v.version)) out.push(`${where} says it was superseded, but not by a later version and how`); };
   versions.forEach((v, i) => {
     if (!/^\d+\.\d+\.\d+$/.test(v.version || '')) { out.push('a version has no number'); return; }
     if (i && !later(v.version, versions[i - 1].version)) out.push(`${v.version} isn’t after ${versions[i - 1].version}`); if (!Array.isArray(v.tests) || (!v.tests.length && !v.none)) out.push(`${v.version} has no tests, and doesn’t say why`);
+    for (const o of v.old || []) noted(v, o, v.version);
+    for (const t of v.tests || []) if (t.old) noted(v, t.old, `${v.version}/${t.id}`);
     const ids = (v.tests || []).map(t => t.id); if (new Set(ids).size !== ids.length || ids.some(id => !/^[a-z0-9-]+$/.test(id || ''))) out.push(`${v.version} has an id that is missing or used twice`);
-    for (const t of v.tests || []) { if (!words(t.do) || !words(t.see) || (t.now !== undefined && !words(t.now))) out.push(`${v.version}/${t.id} has words that are missing, too long, or more than bold`); if (t.needs !== undefined && !NEEDS.includes(t.needs)) out.push(`${v.version}/${t.id} needs something the page doesn’t know`); }
+    for (const t of v.tests || []) { if (!words(t.do) || !words(t.see)) out.push(`${v.version}/${t.id} has words that are missing, too long, or more than bold`); if (t.needs !== undefined && !NEEDS.includes(t.needs)) out.push(`${v.version}/${t.id} needs something the page doesn’t know`); }
   });
   return out;
 }

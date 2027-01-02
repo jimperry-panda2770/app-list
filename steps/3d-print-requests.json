@@ -1,10 +1,10 @@
 {
   "app": "3d-print-requests",
   "versions": [
-    { "version": "1.0.0", "date": "December 26, 2026", "about": "The first version.", "tests": [
+    { "version": "1.0.0", "date": "December 26, 2026", "about": "The first version.", "old": [{"by":"1.10.0","what":"With a PIN, the lists locked as soon as you left the app. Now they lock after 4 minutes."}], "tests": [
       {"id":"set-up-app","do":"Set up the app as someone with a printer, with a made-up printer.","see":"It asks only for a nickname, and your printer shows under <b>Printers</b>."},
       {"id":"add-request-enter","do":"Tap <b>Add a request</b> and enter a made-up print.","see":"It waits for your yes in <b>Review</b>."},
-      {"id":"approve-pick-printer","do":"Approve it, then pick a printer.","see":"It’s in that printer’s list."},
+      {"id":"approve-pick-printer","do":"Approve it, then pick a printer.","see":"It’s in that printer’s list.","old":{"by":"1.4.0","what":"Waiting prints now have numbers. Number 1 is next."}},
       {"id":"start-mark-printed","do":"Start it, then tap <b>Mark printed</b>.","see":"It asks how many came out well. Failed copies go back to wait for a printer."},
       {"id":"printer-under-set","do":"Open a printer under <b>Set up</b> and tap <b>Mark unavailable</b>.","see":"It shows as unavailable, and you can change or end that."},
       {"id":"share-my-request","do":"Tap <b>Share my request form</b>, and open the link on another phone.","see":"A short form opens, and sends the request as an ordinary message.","needs":"phones"}
@@ -41,7 +41,7 @@
       {"id":"when-you-ask","do":"When you ask for a print, choose <b>Another color</b> and type one.","see":"It’s marked in <b>Review</b>, and <b>Add to my colors</b> puts it on your list."}
     ] },
     { "version": "1.9.0", "date": "January 1, 2027", "about": "A picture guide shows how to queue a print in Bambu Handy.", "tests": [
-      {"id":"help-print-guide","do":"In Help, open <b>Print guide</b>.","see":"It shows each screen of Bambu Handy as a drawing, with numbers on what to tap."}
+      {"id":"help-print-guide","do":"In Help, open <b>Print guide</b>.","see":"It shows each screen of Bambu Handy as a drawing, with numbers on what to tap.","old":{"by":"1.9.2","what":"It was called Print Manager guide. Now it is Print guide."}}
     ] },
     { "version": "1.9.1", "date": "January 1, 2027", "about": "The Print Manager guide has more room for each step.", "tests": [
       {"id":"print-guide-sections","do":"In the <b>Print guide</b>, tap a section’s name.","see":"You can jump to another section. The small list button shows all of it on one page."}

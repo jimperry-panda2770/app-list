@@ -8,10 +8,10 @@
       {"id":"turn-airplane-mode","do":"Turn on airplane mode, and play.","see":"The game works without a signal. Turn airplane mode off again."}
     ] },
     { "version": "1.1.0", "date": "December 25, 2026", "about": "", "tests": [
-      {"id":"pause-screen-colors","do":"On the pause screen, open <b>Colors and text</b>. Try the themes, number sizes and fonts.","see":"The board changes at once."},
+      {"id":"pause-screen-colors","do":"On the pause screen, open <b>Colors and text</b>. Try the themes, number sizes and fonts.","see":"The board changes at once.","old":{"by":"1.2.0","what":"There were six themes. Fantastic is the seventh."}},
       {"id":"pause-screen-stats","do":"On the pause screen, open <b>Stats</b>.","see":"It shows games, best score and top world for each mode."}
     ] },
-    { "version": "1.2.0", "date": "December 26, 2026", "about": "A Fantastic theme, sharing, backups and star ratings.", "tests": [
+    { "version": "1.2.0", "date": "December 26, 2026", "about": "A Fantastic theme, sharing, backups and star ratings.", "old": [{"by":"1.4.0","what":"Credits is now called About this app."}], "tests": [
       {"id":"pick-fantastic-colors","do":"Pick <b>Fantastic</b> in <b>Colors and text</b>.","see":"It has a rainbow stripe."},
       {"id":"pause-screen-backup","do":"On the pause screen, open <b>Backup</b>, then <b>Save a backup</b>.","see":"A file is saved on your phone, or a message says how it ended."},
       {"id":"help-type-word","do":"In Help, type a word, such as zap, in the search box.","see":"It finds the answers about it."}
@@ -43,7 +43,7 @@
       {"id":"colors-text-choose","do":"In <b>Colors and text</b>, choose Light, then Dark.","see":"Menus change, and the board keeps its own colors."}
     ] },
     { "version": "1.9.0", "date": "December 30, 2026", "about": "Add a picture of the screen to your feedback.", "tests": [
-      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Names and room codes are covered. Nothing is sent until you tap <b>Send</b>."}
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Names and room codes are covered. Nothing is sent until you tap <b>Send</b>.","old":{"by":"1.9.2","what":"From Pause, the picture now shows your game instead of the pause screen."}}
     ] },
     { "version": "1.9.1", "date": "December 30, 2026", "about": "Back closes a room’s screen the first time.", "tests": [
       {"id":"rooms-link-from","do":"Open a room’s link from a message, then press your phone’s Back button.","see":"The room’s screen closes the first time, and doesn’t open again.","needs":"phones"}

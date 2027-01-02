@@ -14,3 +14,6 @@ main { padding-top: 1.4rem; } #list:focus, h2:focus { outline: none; }
 html[data-text=xxl] .four { grid-template-columns: minmax(0, 1fr); } html[data-text=xxl] :is(.top .pair, .end) .btn { width: 100%; }
 html[data-contrast=high] .tip { background: var(--paper); color: var(--ink); border: 2px solid var(--rule); } html[data-contrast=high] :is(.one, .pick button) { border-width: 3px; }
 .end .btn, .top .pair .btn { flex: 0 1 auto; max-width: 100%; text-align: center; }
+.past { display: grid; gap: .5rem; padding: .6rem .8rem; border-left: 5px solid light-dark(#8a3a00, #ffb77a); border-radius: 8px; background: light-dark(#fdf1e7, #33291f); } .past .btn { justify-self: start; } html[data-contrast=high] .past { background: var(--paper); border: 2px solid var(--rule); border-left-width: 8px; }
+/* The largest words on the smallest phones: less space at the sides, so no word is split */
+@media (max-width: 400px) { html[data-text=xxl] .vers :is(.in, .one, .past) { padding-inline: .35rem; } html[data-text=xxl] .vers .btn { padding-inline: .2rem; } html[data-text=xxl] .past .btn { justify-self: stretch; } }

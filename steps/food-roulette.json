@@ -2,9 +2,9 @@
   "app": "food-roulette",
   "versions": [
     { "version": "1.0.0", "date": "December 25, 2026", "about": "", "tests": [
-      {"id":"spin","do":"Tap <b>Spin</b>.","see":"The wheel turns, then shows one food.","now":"The first wheel had 12 numbered slices. Since 2.2.0 it has one plain slice for each food."},
-      {"id":"pick-food-that","do":"Pick a food that has to be cooked, and tap <b>See how to make it</b>.","see":"It shows cooking steps, with times and timers."},
-      {"id":"settings-try-color","do":"Open <b>Settings</b> and try the color themes, with <b>Light</b> and <b>Dark</b>.","see":"The colors change at once, and <b>Fantastic</b> is one of them."}
+      {"id":"spin","do":"Tap <b>Spin</b>.","see":"The wheel turns, then shows one food.","old":{"by":"2.2.0","what":"The wheel had 12 numbered slices. Now it has one plain slice for each food."}},
+      {"id":"pick-food-that","do":"Pick a food that has to be cooked, and tap <b>See how to make it</b>.","see":"It shows cooking steps, with times and timers.","old":{"by":"2.0.0","what":"Cooking steps now show one at a time. All steps shows the whole list."}},
+      {"id":"settings-try-color","do":"Open <b>Settings</b> and try the color themes, with <b>Light</b> and <b>Dark</b>.","see":"The colors change at once, and <b>Fantastic</b> is one of them.","old":{"by":"2.10.0","what":"The light and dark choices are now System, Light and Dark."}}
     ] },
     { "version": "1.1.0", "date": "December 25, 2026", "about": "", "tests": [
       {"id":"wheel-itself","do":"Tap the wheel itself.","see":"It spins, the same as the <b>Spin</b> button."},
@@ -17,9 +17,9 @@
     { "version": "1.2.0", "date": "December 25, 2026", "about": "", "tests": [
       {"id":"foods-add-made","do":"In <b>Foods</b>, add a made-up leftover with a date five days ago.","see":"<b>Foods</b> turns a sickly green, and that leftover is at the top as one to throw out. It never comes up on the wheel."}
     ] },
-    { "version": "1.3.0", "date": "December 25, 2026", "about": "", "tests": [
+    { "version": "1.3.0", "date": "December 25, 2026", "about": "", "old": [{"by":"2.4.0","what":"The Credits screen is now called About this app."}], "tests": [
       {"id":"made-up-foods","do":"Tap a made-up food’s three dots, then <b>Snap the directions</b>, and take a photo of any package with cooking directions.","see":"It turns the words into steps, and lets you check them before you save.","needs":"camera"},
-      {"id":"add-scan-barcode","do":"Tap <b>Add</b>, then <b>Scan a barcode</b>, and scan any food package.","see":"It finds the name, or says it isn’t on file. Nutrition shows when it’s on file.","needs":"camera"}
+      {"id":"add-scan-barcode","do":"Tap <b>Add</b>, then <b>Scan a barcode</b>, and scan any food package.","see":"It finds the name, or says it isn’t on file. Nutrition shows when it’s on file.","needs":"camera","old":{"by":"2.1.0","what":"The app now also says when a food has no cooking directions on file."}}
     ] },
     { "version": "1.3.1", "date": "December 25, 2026", "about": "", "tests": [
       {"id":"take-photo-package","do":"Take a photo of a package, and watch the app while you do it.","see":"The camera opens inside the app, and you don’t leave it.","needs":"camera"}
@@ -37,7 +37,7 @@
     { "version": "2.2.0", "date": "December 26, 2026", "about": "", "tests": [
       {"id":"count-foods-that","do":"Count the foods that can come up, then look at the wheel.","see":"It has one plain slice for each, and two slices side by side never have the same color."}
     ] },
-    { "version": "2.3.0", "date": "December 26, 2026", "about": "Star ratings, searchable Help, and any screen can read itself aloud.", "tests": [
+    { "version": "2.3.0", "date": "December 26, 2026", "about": "Star ratings, searchable Help, and any screen can read itself aloud.", "old": [{"by":"2.3.2","what":"The read aloud button was a speaker. Now it is a letter A with sound waves."}], "tests": [
       {"id":"help-type-word","do":"Open Help and type a word, such as timer, in the search box.","see":"Only the answers about it show, and the version is at the top."},
       {"id":"more-share-this","do":"Open <b>More</b>, then <b>Share this app</b>.","see":"It shows a link and a code to scan."}
     ] },
