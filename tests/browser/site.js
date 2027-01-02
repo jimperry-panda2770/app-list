@@ -19,6 +19,9 @@ const STEPS = {
 const CHECKS = `'use strict';\n// A made-up list\nAPP.tests = {\n  '0.2.0': [ // the newest\n    ['hop', 'Tap <b>Hop</b>.', 'It doesn\\'t stop.'],\n  ],\n  "0.1.0": [["look", "Look, [at] {it}.", "You\\u2019ll see a rock."]]\n};`;
 const versionFile = ([v, d]) => `self.APP = {\n  id: 'x',\n  version: '${v}',\n  notes: [\n    { version: '${v}', date: '${d}', items: [] }\n  ]\n};`;
 
+// What the tester said before: which version they have. So most tests start with the question already answered.
+const USING = JSON.stringify(Object.fromEntries([...Object.entries(VERSIONS).map(([slug, [v]]) => [slug, v]), ...['chore-pay', 'print-list', 'many-things', 'odd-one'].map(slug => [slug, '1.0.0']), ...['sb-timeline-mileage', 'family-chore-assignments'].map(slug => [slug, '3.2.1'])].map(([slug, v]) => [slug, { v, now: v, on: 'Computer' }])));
+
 const test = base.test.extend({
   // Every page is watched for errors and blocked content. A test that expects some can empty the list.
   errors: [async ({ context }, use) => { const errors = [], watch = page => { page.on('pageerror', e => errors.push(e.message)); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); }); }; context.on('page', watch); await use(errors); expect(errors, 'errors in the page').toEqual([]); }, { auto: true }],
@@ -29,7 +32,7 @@ const test = base.test.extend({
       url: server.url, top, outside, asked, checks: {}, answers: {}, // answers: what a pretend app gives back, instead of its version
       steps(all) { for (const [slug, versions] of Object.entries(all)) fs.writeFileSync(path.join(root, 'steps', `${slug}.json`), JSON.stringify({ app: slug, versions })); },
       // The page with things to test, with pretend apps. ask: what comes after the address, such as ?app=soup-maker
-      async tests(page, { ask = '', apps = LIST, more = {}, ...rest } = {}) { site.steps(STEPS); await site.open(page, apps, { ...rest, more: { 'app-list.device': '"Computer"', ...more } }); await page.goto(`${server.url}what-to-test.html${ask}`); await expect(page.locator('#list h2').first()).not.toHaveText(/Getting/); await page.waitForLoadState('networkidle'); },
+      async tests(page, { ask = '', apps = LIST, more = {}, ...rest } = {}) { site.steps(STEPS); await site.open(page, apps, { ...rest, more: { 'app-list.device': '"Computer"', 'app-list.using': USING, ...more } }); await page.goto(`${server.url}what-to-test.html${ask}`); await expect(page.locator('#list h2').first()).not.toHaveText(/Getting/); await page.waitForLoadState('networkidle'); },
       list(apps) { fs.writeFileSync(path.join(root, 'apps.js'), `self.APPS = ${JSON.stringify(apps)};`); },
       async open(page, apps = LIST, { at = NOON, more = {} } = {}) {
         if (apps) site.list(apps); await page.context().route(url => url.href.startsWith(top) && !url.href.startsWith(server.url), route => { const [, slug, file] = new URL(route.request().url()).pathname.split('/'); asked.push(`${slug}/${file}`); const own = site.answers[slug]; if (file === 'icon-192.png') return route.fulfill({ path: path.join(ROOT, 'icon.png') }); if (own === 'offline') return route.abort(); return route.fulfill({ contentType: 'text/javascript', body: file === 'checks.js' ? site.checks[slug] ?? CHECKS : own ?? versionFile(VERSIONS[slug] ?? ['1.0.0', 'January 1, 2026']).replace("id: 'x'", `id: '${slug}'`) }); });

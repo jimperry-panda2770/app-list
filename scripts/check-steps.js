@@ -18,7 +18,18 @@ function checkSteps(root, beside) {
     if (missing.length) problems.push(`${app} has no tests for ${missing.join(', ')}`); if (odd.length) problems.push(`${app} never had ${odd.join(', ')}`); if (lost.length) problems.push(`${app} doesn’t have these names anymore: ${lost.join(', ')}`);
     if (!wrongName && !missing.length && !odd.length && !lost.length) passed.push(`${app}: ${have.length} versions, and every name in bold is in the app`);
   }
+  // The way to Help: every name in bold there has to be in the app too. An app without its own line gets general words
+  for (const [slug, text] of Object.entries(helpLines(root))) {
+    const home = [path.join(beside, slug), path.join(beside, 'jimperry-panda2770', slug)].find(d => fs.existsSync(path.join(d, 'version.js'))); if (!home) continue;
+    const words = wordsOf(home), lost = [...text.matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]).filter(n => !['question mark', 'pause button'].includes(n) && !words.includes(n.toLowerCase()));
+    if (lost.length) problems.push(`The way to Help in ${slug} names ${lost.join(', ')}, which the app doesn’t have`); else passed.push(`${slug}: the way to Help names only what is in the app`);
+  }
   return { passed, problems };
 }
-module.exports = { checkSteps };
+// The HELP list in testing.js, with the lines that several apps share filled in
+function helpLines(root) {
+  const text = read(root, 'testing.js'), shared = Object.fromEntries([...text.matchAll(/\b(TOP|SIGN|PAUSED) = '([^']+)'/g)].map(m => [m[1], m[2]])), list = /const HELP = \{([\s\S]*?)\n {2}\};/.exec(text)?.[1] ?? '';
+  return Object.fromEntries([...list.matchAll(/'([a-z0-9-]+)': (?:'([^']+)'|(\w+))/g)].map(m => [m[1], m[2] ?? shared[m[3]] ?? '']));
+}
+module.exports = { checkSteps, helpLines };
 if (require.main === module) report('What to test', checkSteps(ROOT, path.resolve(process.argv[2] || path.join(ROOT, '..'))));

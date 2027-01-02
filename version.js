@@ -2,7 +2,7 @@
 self.APP = {
   id: 'app-list',
   name: 'App list',
-  version: '1.9.0',
+  version: '1.10.0',
   url: 'https://jimperry-panda2770.github.io/app-list/',
   // The address that receives feedback. It only adds messages, and gives nothing back.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
