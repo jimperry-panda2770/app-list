@@ -1,0 +1,95 @@
+{
+  "app": "food-roulette",
+  "versions": [
+    { "version": "1.0.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"spin","do":"Tap <b>Spin</b>.","see":"The wheel turns, then shows one food.","now":"The first wheel had 12 numbered slices. Since 2.2.0 it has one plain slice for each food."},
+      {"id":"pick-food-that","do":"Pick a food that has to be cooked, and tap <b>See how to make it</b>.","see":"It shows cooking steps, with times and timers."},
+      {"id":"settings-try-color","do":"Open <b>Settings</b> and try the color themes, with <b>Light</b> and <b>Dark</b>.","see":"The colors change at once, and <b>Fantastic</b> is one of them."}
+    ] },
+    { "version": "1.1.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"wheel-itself","do":"Tap the wheel itself.","see":"It spins, the same as the <b>Spin</b> button."},
+      {"id":"spin-twice-quickly","do":"Tap <b>Spin</b> twice, quickly.","see":"The wheel still spins all the way to the end."},
+      {"id":"settings-look-at","do":"Open <b>Settings</b> and look at <b>Wheel motion</b>.","see":"You can choose how much the wheel moves."}
+    ] },
+    { "version": "1.1.1", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"music-note-turn","do":"Tap the music note to turn sound on, then <b>Spin</b>.","see":"You hear clicks while it turns, and a ding when it lands."}
+    ] },
+    { "version": "1.2.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"foods-add-made","do":"In <b>Foods</b>, add a made-up leftover with a date five days ago.","see":"<b>Foods</b> turns a sickly green, and that leftover is at the top as one to throw out. It never comes up on the wheel."}
+    ] },
+    { "version": "1.3.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"made-up-foods","do":"Tap a made-up food’s three dots, then <b>Snap the directions</b>, and take a photo of any package with cooking directions.","see":"It turns the words into steps, and lets you check them before you save.","needs":"camera"},
+      {"id":"add-scan-barcode","do":"Tap <b>Add</b>, then <b>Scan a barcode</b>, and scan any food package.","see":"It finds the name, or says it isn’t on file. Nutrition shows when it’s on file.","needs":"camera"}
+    ] },
+    { "version": "1.3.1", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"take-photo-package","do":"Take a photo of a package, and watch the app while you do it.","see":"The camera opens inside the app, and you don’t leave it.","needs":"camera"}
+    ] },
+    { "version": "2.0.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"look-at-bottom","do":"Look at the bottom of the screen.","see":"The menu has icons for <b>Spin</b>, <b>Foods</b>, <b>Add</b>, <b>Shopping</b> and <b>More</b>."},
+      {"id":"add-from-shopping","do":"Tap <b>Add</b> from the Shopping screen.","see":"You can type a food, scan one or add leftovers."},
+      {"id":"foods-cooking-steps","do":"Open a food’s cooking steps.","see":"They show one at a time in large print. <b>All steps</b> shows the whole list."},
+      {"id":"more-my-picks","do":"Open <b>More</b>, then <b>My picks</b>.","see":"It shows what you’ve picked most."}
+    ] },
+    { "version": "2.1.0", "date": "December 26, 2026", "about": "", "tests": [
+      {"id":"scan-food-that","do":"Scan a food that has no cooking directions on file.","see":"The app says so, and offers to snap the package or search the web.","needs":"camera"},
+      {"id":"foods-search-for","do":"In <b>Foods</b>, search for part of a food’s name.","see":"Only the foods that match show."}
+    ] },
+    { "version": "2.2.0", "date": "December 26, 2026", "about": "", "tests": [
+      {"id":"count-foods-that","do":"Count the foods that can come up, then look at the wheel.","see":"It has one plain slice for each, and two slices side by side never have the same color."}
+    ] },
+    { "version": "2.3.0", "date": "December 26, 2026", "about": "Star ratings, searchable Help, and any screen can read itself aloud.", "tests": [
+      {"id":"help-type-word","do":"Open Help and type a word, such as timer, in the search box.","see":"Only the answers about it show, and the version is at the top."},
+      {"id":"more-share-this","do":"Open <b>More</b>, then <b>Share this app</b>.","see":"It shows a link and a code to scan."}
+    ] },
+    { "version": "2.3.1", "date": "December 26, 2026", "about": "Search your shopping list.", "tests": [
+      {"id":"put-more-than","do":"Put more than five made-up things on your shopping list.","see":"A search box shows, and it finds them."}
+    ] },
+    { "version": "2.3.2", "date": "December 26, 2026", "about": "A clearer read aloud button.", "tests": [
+      {"id":"letter-sound-waves","do":"Tap the letter A with sound waves on the Spin screen.","see":"The screen is read aloud. The button looks like a letter A, not a speaker.","needs":"voice"}
+    ] },
+    { "version": "2.4.0", "date": "December 26, 2026", "about": "Never run out: the app asks, and the whole list goes back at once.", "tests": [
+      {"id":"use-up-last","do":"Use up the last of a made-up food.","see":"The app asks if you want it on your shopping list."},
+      {"id":"shopping-bought-everything","do":"Open <b>Shopping</b> and tap <b>Bought everything</b>.","see":"You can set how many you got of each, and all of them go back on the wheel."},
+      {"id":"more-more-our","do":"Open <b>More</b>, then <b>More of our apps</b>.","see":"The list of all our apps opens."},
+      {"id":"more-about-this","do":"Open <b>More</b>, then <b>About this app</b>.","see":"It names Jim Perry first, then Claude. The choice isn’t called Credits anymore."}
+    ] },
+    { "version": "2.5.0", "date": "December 26, 2026", "about": "Kitchen timers are much harder to miss.", "tests": [
+      {"id":"foods-steps-start","do":"Open a food’s steps and start a timer.","see":"It shows when it will ring. When time is up, a full screen says so, until you tap <b>OK, I heard it</b>."},
+      {"id":"start-second-timer","do":"Start a second timer while one is running.","see":"The app asks first, so the one you count on isn’t replaced."}
+    ] },
+    { "version": "2.6.0", "date": "December 26, 2026", "about": "Paste cooking directions you find on the web.", "tests": [
+      {"id":"foods-three-dots","do":"Tap a food’s three dots, then <b>Paste or type directions</b>. Type: Heat oven to 400. Bake 20 minutes. Let it stand 5 minutes.","see":"It’s split into steps, and each time has its own timer. You check them before you save."}
+    ] },
+    { "version": "2.7.0", "date": "December 26, 2026", "about": "A clear message shows while the app is working.", "tests": [
+      {"id":"settings-save-backup","do":"Open <b>Settings</b>, then <b>Backup and erase</b>, and tap <b>Save a backup file</b>.","see":"A message says how it ended, and a file is saved on your phone."}
+    ] },
+    { "version": "2.7.1", "date": "December 29, 2026", "about": "Clearer about what feedback sends.", "tests": [
+      {"id":"feedback-read-small","do":"Open <b>Feedback</b> and read the small words near <b>Send</b>.","see":"They say that a random number for your phone goes along, and never your name or email."}
+    ] },
+    { "version": "2.8.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-speech-bubble","do":"Open Feedback: the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "2.9.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"more-vote-ideas","do":"Open <b>More</b>, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any."}
+    ] },
+    { "version": "2.9.1", "date": "December 30, 2026", "about": "A damaged backup can’t lock you out of the app.", "none": "Damaged backup files. Our automatic tests check them, because they can’t be tried safely by hand.", "tests": [
+      {"id":"pick-largest-text","do":"Pick the largest text in <b>Settings</b>, and go through the screens.","see":"Words stay inside their buttons. Then set your text size back."}
+    ] },
+    { "version": "2.10.0", "date": "December 30, 2026", "about": "Your phone’s Back button works, and Feedback is on every screen.", "tests": [
+      {"id":"more-settings-press","do":"Open <b>More</b>, then <b>Settings</b>, and press your phone’s Back button.","see":"It goes back one screen, and the app stays open."},
+      {"id":"spin-screen-press","do":"On the Spin screen, press your phone’s Back button once, and wait.","see":"A short message says to press it again to leave. The app stays open."},
+      {"id":"start-adding-food","do":"Start adding a food, type a few letters, then press Back.","see":"It asks before what you typed is lost."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Words and photos are covered. Nothing is sent until you tap <b>Send</b>."},
+      {"id":"settings-look-at","do":"In <b>Settings</b>, look at <b>Light or dark</b>.","see":"The choices are <b>System</b>, <b>Light</b> and <b>Dark</b>."}
+    ] },
+    { "version": "2.11.0", "date": "December 30, 2026", "about": "Pick your usual in one tap, and hear just one cooking step.", "tests": [
+      {"id":"spin-screen-my","do":"On the Spin screen, tap <b>My usual</b>.","see":"It skips the wheel and goes straight to that food."},
+      {"id":"foods-foods-three","do":"In <b>Foods</b>, tap a food’s three dots, then <b>Make this my usual</b>.","see":"The Spin screen now names it after <b>My usual</b>."},
+      {"id":"all-steps-food","do":"Open all the steps of a food, and tap the letter A beside one step.","see":"You hear only that step.","needs":"voice"}
+    ] },
+    { "version": "2.12.0", "date": "January 1, 2027", "about": "Short messages stay off the buttons, and the walkthrough is easier to follow.", "tests": [
+      {"id":"music-note-at","do":"Tap the music note at the top.","see":"A short message shows, and it covers no main button. A tap on it closes it."},
+      {"id":"more-walkthrough-go","do":"Open <b>More</b>, then <b>Walkthrough</b>. Go through all the steps.","see":"<b>Back</b> and <b>Next</b> stay in the same place in the box, and the X closes it."}
+    ] }
+  ]
+}

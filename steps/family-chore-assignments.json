@@ -1,0 +1,63 @@
+{
+  "app": "family-chore-assignments",
+  "versions": [
+    { "version": "1.0.0", "date": "December 26, 2026", "about": "The first version.", "tests": [
+      {"id":"set-up-made","do":"Set up a made-up family: one child, one chore and a PIN. Write down the recovery code.","see":"The child shows on the first screen, and the parent area asks for the PIN."},
+      {"id":"childs-picture-mark","do":"Tap the child’s picture and mark the chore done.","see":"It waits for a parent. Nothing is earned yet."},
+      {"id":"parent-area-review","do":"Open the parent area, then <b>Review</b>, and approve it.","see":"It’s approved, and the pay or stars are counted."},
+      {"id":"calendar-parent-area","do":"Open <b>Calendar</b> in the parent area.","see":"The chores show on their days."},
+      {"id":"under-set-up","do":"Under <b>Set up</b>, open <b>Rewards</b>.","see":"You can choose money, stars or neither."},
+      {"id":"under-set-up-2","do":"Under <b>Set up</b>, open <b>Backup</b>, and save one with a password.","see":"A locked file is saved on your phone."}
+    ] },
+    { "version": "1.0.1", "date": "December 26, 2026", "about": "A new name: Family Chore Assignments.", "tests": [
+      {"id":"more-parent-area","do":"Open <b>More</b> in the parent area, then <b>About this app</b>.","see":"The app is called Family Chore Assignments."}
+    ] },
+    { "version": "1.0.2", "date": "December 26, 2026", "about": "A family house that lights up.", "tests": [
+      {"id":"approve-one-chore","do":"Approve one chore, then look at the house on the child’s screen.","see":"A house shows in place of a jar, and its windows light up as chores are approved."}
+    ] },
+    { "version": "1.0.3", "date": "December 26, 2026", "about": "Our other apps are easier to find.", "tests": [
+      {"id":"more-parent-area","do":"Open <b>More</b> in the parent area, then <b>More of our apps</b>.","see":"The list of all our apps opens."},
+      {"id":"more-parent-area-2","do":"Open <b>More</b> in the parent area, then <b>About this app</b>.","see":"It names Jim Perry first, then Claude. The choice isn’t called Credits anymore."}
+    ] },
+    { "version": "1.1.0", "date": "December 26, 2026", "about": "Chores can have steps to check off.", "tests": [
+      {"id":"under-set-up","do":"Under <b>Set up</b>, then <b>Chores</b>, open a chore and tap <b>Suggest steps</b>.","see":"A starter list fills in, and you can change any step."},
+      {"id":"as-child-check","do":"As the child, check off one step, leave, and come back.","see":"The step is still checked."}
+    ] },
+    { "version": "1.2.0", "date": "December 26, 2026", "about": "One payment can be split, such as part cash and part deposited.", "tests": [
+      {"id":"when-you-mark","do":"When you mark a child paid, choose <b>More than one way</b> and enter two amounts that don’t add up.","see":"The app says so. Once they add up, it saves one payment that shows both parts."}
+    ] },
+    { "version": "1.3.0", "date": "December 26, 2026", "about": "A clear message shows while the app is working.", "tests": [
+      {"id":"change-pin-under","do":"Change the PIN under <b>PIN and recovery code</b>.","see":"A message covers the screen while it works, then says it’s done. Remember the new PIN."}
+    ] },
+    { "version": "1.4.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-speech-bubble","do":"Open Feedback: the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "1.5.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"more-parent-area","do":"Open <b>More</b> in the parent area, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any."}
+    ] },
+    { "version": "1.5.1", "date": "December 31, 2026", "about": "Large words fit better, and a damaged PIN no longer hides your family.", "none": "A damaged PIN. Our automatic tests check it, because it can’t be shown safely by hand.", "tests": [
+      {"id":"more-appearance-pick","do":"Open <b>More</b>, then <b>Appearance</b>, and pick the largest text.","see":"All the words on the buttons show. Then set it back."}
+    ] },
+    { "version": "1.6.0", "date": "December 31, 2026", "about": "Your phone’s Back button works, and Feedback is on every screen.", "tests": [
+      {"id":"from-childs-first","do":"From a child’s first screen, press your phone’s Back button.","see":"It goes to Who’s here."},
+      {"id":"whos-here-press","do":"On Who’s here, press your phone’s Back button once, and wait.","see":"A short message says to press it again to leave. The app stays open."},
+      {"id":"start-adding-chore","do":"Start adding a chore, type a few letters, then press Back.","see":"It asks before what you typed is lost."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Names, chores and amounts are covered. Nothing is sent until you tap <b>Send</b>."},
+      {"id":"childs-screen-look","do":"On a child’s screen, look for voting, sharing and links to other sites.","see":"There are none. They’re only in the parent area."}
+    ] },
+    { "version": "1.6.1", "date": "December 31, 2026", "about": "A warning about damaged data stays until you choose.", "none": "The warning about damaged data. Our automatic tests check it, because it can’t be shown safely by hand.", "tests": [] },
+    { "version": "1.7.0", "date": "December 31, 2026", "about": "Paste a list, and it turns into chore steps.", "tests": [
+      {"id":"edit-chore-steps","do":"Edit a chore, open <b>Steps</b>, then <b>Paste a list</b>. Type three short lines and tap <b>Make steps</b>.","see":"They turn into three steps. Nothing is saved until you save the chore."}
+    ] },
+    { "version": "1.7.1", "date": "December 31, 2026", "about": "Short messages no longer cover the buttons at the bottom.", "tests": [
+      {"id":"save-change-under","do":"Save a change under <b>Set up</b>.","see":"A short message shows above the buttons at the bottom. A tap closes it."}
+    ] },
+    { "version": "1.8.0", "date": "January 1, 2027", "about": "A child can check off chores on a phone of their own.", "tests": [
+      {"id":"under-set-up","do":"Under <b>Set up</b>, then <b>Children</b>, open a child and tap <b>Link their phone</b>. Follow the steps on both phones.","see":"The second phone shows only that child’s chores.","needs":"phones"},
+      {"id":"childs-phone-mark","do":"On the child’s phone, mark a chore done and tap <b>Show my parent</b>. Scan the code with the parent’s phone.","see":"The chore is in <b>Review</b>. Scanning the same code again doesn’t count it twice.","needs":"phones"}
+    ] },
+    { "version": "1.8.1", "date": "January 1, 2027", "about": "A clearer walkthrough for parents and children.", "tests": [
+      {"id":"more-walkthrough","do":"Open <b>More</b>, then <b>Walkthrough</b>.","see":"It has one step on each screen. <b>Back</b> and <b>Next</b> stay in the same place, and an X closes it."}
+    ] }
+  ]
+}

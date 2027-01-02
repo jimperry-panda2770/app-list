@@ -1,0 +1,16 @@
+/* What to test: the looks that the list of apps doesn't have. */
+main { padding-top: 1.4rem; } #list:focus, h2:focus { outline: none; }
+#list .pick { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: .7rem; margin: .8rem 0; }
+.pick button { display: flex; align-items: center; gap: .9rem; width: 100%; min-height: 5rem; padding: .7rem .8rem; background: var(--paper); color: inherit; border: 1px solid var(--rule); border-radius: 18px; font: inherit; text-align: left; cursor: pointer; } .pick img { flex: none; border-radius: 12px; } .pick span { min-width: 0; } .pick b { display: block; font-size: 1.12rem; }
+.soft { color: var(--soft); } .soft.small, .pick small { font-size: .95rem; } .pick small { color: var(--soft); }
+.top { display: grid; gap: .6rem; } .top .pair, .end { display: flex; flex-wrap: wrap; gap: .6rem; } .second { background: var(--paper); color: var(--ink); border: 2px solid var(--soft); }
+.tip { padding: .7rem 1rem; border-radius: 12px; background: light-dark(#fff0c2, #4a3a10); color: light-dark(#3a2800, #ffeebf); }
+.hide { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.9rem; font-weight: 700; cursor: pointer; justify-self: start; } .hide input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--go); }
+.vers { margin-top: 1rem; } .vers summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; min-height: 2.9rem; } .vers summary::before { content: ""; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); } .vers [open] > summary::before { transform: rotate(45deg); } .vers summary small { margin-left: auto; font-weight: 400; color: var(--soft); font-size: .95rem; } .vers .in { padding: 0 .8rem .8rem; display: grid; gap: .7rem; }
+.all { list-style: none; display: grid; gap: .7rem; padding: 0; } .one { display: grid; gap: .45rem; padding: .8rem; border: 2px solid var(--rule); border-radius: 14px; overflow-wrap: anywhere; } .one.is-good { border-color: light-dark(#0f6b3f, #7fe0ac); } .one.is-issue { border-color: light-dark(#a11212, #ffb0a6); } .one.is-changed { border-color: light-dark(#8a3a00, #ffb77a); }
+.state { font-weight: 700; } .state svg { width: 1.2em; height: 1.2em; vertical-align: -.25em; margin-right: .3rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; } .four .btn { padding-inline: .5rem; text-align: center; } .four .btn:not([aria-pressed=true]) { background: var(--paper); color: var(--ink); border: 2px solid var(--soft); }
+.end { margin-top: 1rem; } .gone { display: none; }
+html[data-text=xxl] .four { grid-template-columns: minmax(0, 1fr); } html[data-text=xxl] :is(.top .pair, .end) .btn { width: 100%; }
+html[data-contrast=high] .tip { background: var(--paper); color: var(--ink); border: 2px solid var(--rule); } html[data-contrast=high] :is(.one, .pick button) { border-width: 3px; }
+.end .btn, .top .pair .btn { flex: 0 1 auto; max-width: 100%; text-align: center; }

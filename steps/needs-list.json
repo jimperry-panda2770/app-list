@@ -1,0 +1,58 @@
+{
+  "app": "needs-list",
+  "versions": [
+    { "version": "1.0.0", "date": "December 26, 2026", "about": "The first version.", "tests": [
+      {"id":"look-at-today","do":"Look at Today.","see":"It shows only the lists for today, each with a switch."},
+      {"id":"slide-red-switch","do":"Slide the red switch on a card.","see":"It turns green, and everything on that card is done. Slide it again to undo it."},
+      {"id":"card-check-off","do":"Tap a card, and check off one thing.","see":"The card counts it, such as 1 of 3 done."},
+      {"id":"one-thing-at","do":"Tap <b>One thing at a time</b>.","see":"It shows a single thing, then the next one."},
+      {"id":"week-day-add","do":"Open <b>Week</b>, tap a day, then <b>Add an outing</b>. Use a made-up place.","see":"The outing shows on that day, with its own lists."},
+      {"id":"today-tomorrow","do":"On Today, tap <b>Tomorrow</b>.","see":"It shows what you can pack the night before."},
+      {"id":"bring-home-at","do":"Tap <b>Bring home</b> at the bottom.","see":"It lists what has to come back, and <b>Running low</b> lists what to restock."},
+      {"id":"check-something-off","do":"Check something off today, and look again tomorrow morning.","see":"All the checks are gone by themselves."},
+      {"id":"settings-try-color","do":"In <b>Settings</b>, try the color themes.","see":"The colors change at once, and <b>Fantastic</b> is one of them."}
+    ] },
+    { "version": "1.0.1", "date": "December 26, 2026", "about": "A clearer read aloud button.", "tests": [
+      {"id":"letter-sound-waves","do":"Tap the letter A with sound waves on Today.","see":"The screen is read aloud. The button looks like a letter A, not a speaker.","needs":"voice"}
+    ] },
+    { "version": "1.0.2", "date": "December 26, 2026", "about": "Set up every place you go inside the app, with examples to start from.", "tests": [
+      {"id":"settings-examples","do":"In <b>Settings</b>, open <b>Examples</b>.","see":"You can clear the example lists and places, take off one, or put them back."},
+      {"id":"lists-add-place","do":"Open <b>Lists</b>, then add a place with a made-up name, a day and a time.","see":"It’s under <b>Places you go</b>, and shows on that day in <b>Week</b>."}
+    ] },
+    { "version": "1.0.3", "date": "December 26, 2026", "about": "Simpler example names, and clearer names for the two cups.", "tests": [
+      {"id":"settings-examples-look","do":"In <b>Settings</b>, open <b>Examples</b> and look at the example places.","see":"They’re called Grandma, Day program and Social club. Places you already had keep their own names."}
+    ] },
+    { "version": "1.0.4", "date": "December 26, 2026", "about": "Our other apps are easier to find.", "tests": [
+      {"id":"more-more-our","do":"Open <b>More</b>, then <b>More of our apps</b>.","see":"The list of all our apps opens."},
+      {"id":"more-about-this","do":"Open <b>More</b>, then <b>About this app</b>.","see":"It names Jim Perry first, then Claude. The choice isn’t called Credits anymore."}
+    ] },
+    { "version": "1.1.0", "date": "December 26, 2026", "about": "A clear message shows while the app is working.", "tests": [
+      {"id":"settings-save-backup","do":"Open <b>Settings</b>, then <b>Backup and erase</b>, and tap <b>Save a backup file</b>.","see":"A message says how it ended, and a file is saved on your phone."}
+    ] },
+    { "version": "1.1.1", "date": "December 29, 2026", "about": "A damaged save is no longer lost without a word.", "none": "The warning about a damaged save. Our automatic tests check it, because it can’t be shown safely by hand.", "tests": [
+      {"id":"feedback-read-small","do":"Open <b>Feedback</b> and read the small words near <b>Send</b>.","see":"They say that a random number for your phone goes along, and never your name or email."}
+    ] },
+    { "version": "1.2.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-speech-bubble","do":"Open Feedback: the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "1.3.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"more-vote-ideas","do":"Open <b>More</b>, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any."}
+    ] },
+    { "version": "1.4.0", "date": "December 30, 2026", "about": "Your phone’s Back button works, and Feedback is on every screen.", "tests": [
+      {"id":"more-settings-press","do":"Open <b>More</b>, then <b>Settings</b>, and press your phone’s Back button.","see":"It goes back one screen, and the app stays open."},
+      {"id":"today-press-back","do":"On Today, press your phone’s Back button once, and wait.","see":"A short message says to press it again to leave. The app stays open."},
+      {"id":"start-adding-something","do":"Start adding something to a list, type a few letters, then press Back.","see":"It asks before what you typed is lost."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Words and photos are covered. Nothing is sent until you tap <b>Send</b>."},
+      {"id":"settings-look-at","do":"In <b>Settings</b>, look at <b>Light or dark</b>.","see":"The choices are <b>System</b>, <b>Light</b> and <b>Dark</b>."},
+      {"id":"pick-largest-text","do":"Pick the largest text, then open <b>Feedback</b>.","see":"The five stars stay on one row. Then set your text size back."}
+    ] },
+    { "version": "1.5.0", "date": "December 30, 2026", "about": "Move an outing to another day, just this once.", "tests": [
+      {"id":"week-day-outing","do":"Open <b>Week</b>, tap a day with an outing, then <b>Move to another day</b>, and pick a day.","see":"The outing is on the new day, with its time and extra things. Your usual week stays the same."},
+      {"id":"right-after-move","do":"Right after the move, tap <b>Undo</b>.","see":"The outing is back where it was."}
+    ] },
+    { "version": "1.6.0", "date": "January 1, 2027", "about": "Short messages stay off the buttons, and the walkthrough is easier to follow.", "tests": [
+      {"id":"music-note-at","do":"Tap the music note at the top.","see":"A short message shows, and it doesn’t cover <b>One thing at a time</b> or the menu. A tap on it closes it."},
+      {"id":"more-walkthrough-go","do":"Open <b>More</b>, then <b>Walkthrough</b>. Go through all the steps.","see":"<b>Back</b> and <b>Next</b> stay in the same place in the box, and the X closes it."}
+    ] }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "app": "fun-roulette",
+  "versions": [
+    { "version": "1.0.0", "date": "December 26, 2026", "about": "The first version.", "tests": [
+      {"id":"spin","do":"Tap <b>Spin</b>.","see":"The wheel turns, then shows one activity and how long to do it."},
+      {"id":"activities-count-them","do":"Open <b>Activities</b> and count them. Then look at the wheel on the Spin screen.","see":"The wheel has one color slice for each activity that can come up."},
+      {"id":"activities-add-something","do":"In <b>Activities</b>, add something made up, and give it a time.","see":"It’s in your list, and the wheel has one more slice."},
+      {"id":"spin-lets-do","do":"Tap <b>Spin</b>, then <b>Let’s do it</b>, and start the countdown.","see":"A big countdown runs. Near the end it gives a heads-up, and then it rings."},
+      {"id":"spin-screen-choice","do":"On the Spin screen, tap the choice under <b>Spin</b>. Pick how much time you have, where, and what kind.","see":"The next spin only picks something that fits."},
+      {"id":"plan-my-hour","do":"Tap <b>Plan my hour</b>.","see":"A few activities are lined up to fill the time. <b>Swap</b> changes one of them."},
+      {"id":"finish-one-activity","do":"Finish one activity, then open <b>My fun</b>.","see":"It shows what you did, and your little goals for the week."},
+      {"id":"settings-try-color","do":"Open <b>Settings</b> and try the color themes, with <b>Light</b> and <b>Dark</b>.","see":"The colors change at once, and <b>Fantastic</b> is one of them."}
+    ] },
+    { "version": "1.0.1", "date": "December 26, 2026", "about": "A picture shows when you share the app.", "tests": [
+      {"id":"send-yourself-link","do":"Send yourself a link to the app: open <b>More</b>, then <b>Share this app</b>.","see":"The message shows a picture, the app’s name and what it does. Some message apps don’t show pictures."}
+    ] },
+    { "version": "1.0.2", "date": "December 26, 2026", "about": "A clearer read aloud button.", "tests": [
+      {"id":"letter-sound-waves","do":"Tap the letter A with sound waves on the Spin screen.","see":"The screen is read aloud. The button looks like a letter A, not a speaker.","needs":"voice"}
+    ] },
+    { "version": "1.0.3", "date": "December 26, 2026", "about": "Our other apps are easier to find.", "tests": [
+      {"id":"more-more-our","do":"Open <b>More</b>, then <b>More of our apps</b>.","see":"The list of all our apps opens."},
+      {"id":"more-about-this","do":"Open <b>More</b>, then <b>About this app</b>.","see":"It names Jim Perry first, then Claude. The choice isn’t called Credits anymore."}
+    ] },
+    { "version": "1.1.0", "date": "December 26, 2026", "about": "A clear message shows while the app is working.", "tests": [
+      {"id":"settings-save-backup","do":"Open <b>Settings</b>, then <b>Backup and erase</b>, and tap <b>Save a backup file</b>.","see":"A message covers the screen while it works, then says how it ended. A file is saved on your phone."}
+    ] },
+    { "version": "1.1.1", "date": "December 29, 2026", "about": "A damaged save is no longer lost without a word.", "none": "The warning about a damaged save. Our automatic tests check it, because it can’t be shown safely by hand.", "tests": [
+      {"id":"feedback-read-small","do":"Open <b>Feedback</b> and read the small words near <b>Send</b>.","see":"They say that a random number for your phone goes along, and never your name or email."}
+    ] },
+    { "version": "1.2.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-speech-bubble","do":"Open Feedback: the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "1.3.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"more-vote-ideas","do":"Open <b>More</b>, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any."}
+    ] },
+    { "version": "1.4.0", "date": "December 30, 2026", "about": "Your phone’s Back button works, and Feedback is on every screen.", "tests": [
+      {"id":"more-settings-press","do":"Open <b>More</b>, then <b>Settings</b>, and press your phone’s Back button.","see":"It goes back one screen, and the app stays open."},
+      {"id":"spin-screen-press","do":"On the Spin screen, press your phone’s Back button once, and wait.","see":"A short message says to press it again to leave. The app stays open."},
+      {"id":"start-adding-activity","do":"Start adding an activity, type a few letters, then press Back.","see":"It asks before what you typed is lost."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Words and photos are covered. Nothing is sent until you tap <b>Send</b>."},
+      {"id":"settings-look-at","do":"In <b>Settings</b>, look at <b>Light or dark</b>.","see":"The choices are <b>System</b>, <b>Light</b> and <b>Dark</b>."},
+      {"id":"settings-pick-largest","do":"In <b>Settings</b>, pick the largest text. Then open <b>Feedback</b>.","see":"The five stars stay on one row. Then set your text size back."}
+    ] },
+    { "version": "1.5.0", "date": "December 30, 2026", "about": "Pick your usual in one tap, and find calmer things for a hard day.", "tests": [
+      {"id":"spin-screen-my","do":"On the Spin screen, tap <b>My usual</b>.","see":"It skips the wheel and goes straight to that activity. It shows once you’ve done something, or picked one yourself."},
+      {"id":"activities-three-dots","do":"In <b>Activities</b>, tap the three dots beside one, then <b>Make this my usual</b>.","see":"The Spin screen now names it after <b>My usual</b>."},
+      {"id":"choice-under-spin","do":"Tap the choice under <b>Spin</b> and pick <b>Something calm</b>. Then spin.","see":"It picks something restful."}
+    ] },
+    { "version": "1.5.1", "date": "December 31, 2026", "about": "Bringing back a backup is safer, and the largest words fit on small phones.", "tests": [
+      {"id":"pick-largest-text","do":"Pick the largest text, and go through the screens in the menu at the bottom.","see":"Words stay inside their buttons, and the menu always works."},
+      {"id":"start-countdown-largest","do":"Start a countdown with the largest text.","see":"The time left stays inside its ring."}
+    ] },
+    { "version": "1.6.0", "date": "January 1, 2027", "about": "Short messages stay off the buttons, and the walkthrough is easier to follow.", "tests": [
+      {"id":"music-note-at","do":"Tap the music note at the top.","see":"A short message shows, and it covers no main button. A tap on it closes it."},
+      {"id":"more-walkthrough-go","do":"Open <b>More</b>, then <b>Walkthrough</b>. Go through all the steps.","see":"<b>Back</b> and <b>Next</b> stay in the same place in the box, and the X closes it."}
+    ] }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "app": "jam-jar-tumble",
+  "versions": [
+    { "version": "1.0.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"play-move-piece","do":"Tap <b>Play</b>. Move a piece with <b>Left</b> and <b>Right</b>, and turn it.","see":"The piece does what you ask, and lands in the jar."},
+      {"id":"put-jelly-drops","do":"Put jelly drops of the same color together.","see":"They clear, and your score goes up."},
+      {"id":"turn-airplane-mode","do":"Turn on airplane mode, and play.","see":"The game works without a signal. Turn airplane mode off again."}
+    ] },
+    { "version": "1.1.0", "date": "December 25, 2026", "about": "", "none": "Moving in from the old Claude version. It was only for people who played it there.", "tests": [] },
+    { "version": "1.2.0", "date": "December 26, 2026", "about": "Six kitchen themes, sharing, backups and star ratings.", "tests": [
+      {"id":"more-settings-colors","do":"Open <b>More</b>, then <b>Settings</b>, then <b>Colors</b>. Try the six themes.","see":"The kitchen changes, and the jelly colors stay the same."},
+      {"id":"settings-backup-save","do":"In <b>Settings</b>, open <b>Backup</b> and save one.","see":"A file is saved on your phone, or a message says how it ended."},
+      {"id":"help-type-word","do":"In Help, type a word, such as bomb, in the search box.","see":"It finds the answers about it."}
+    ] },
+    { "version": "1.2.1", "date": "December 26, 2026", "about": "A clearer read aloud button.", "tests": [
+      {"id":"letter-sound-waves","do":"Tap the letter A with sound waves on Settings.","see":"The screen is read aloud. The button looks like a letter A, not a speaker.","needs":"voice"}
+    ] },
+    { "version": "1.3.0", "date": "December 26, 2026", "about": "A Relaxed speed for a calmer game.", "tests": [
+      {"id":"start-screen-choose","do":"On the start screen, choose <b>Relaxed</b>, then play.","see":"Pieces fall more slowly than at <b>Normal</b>."},
+      {"id":"pause-middle-jar","do":"Pause in the middle of a jar and change the speed.","see":"The game goes on at the new speed. A jar that was ever Relaxed counts for the Relaxed best score."},
+      {"id":"swipe-down-while","do":"Swipe down while a piece falls.","see":"It lands right away."},
+      {"id":"more-more-our","do":"Open <b>More</b>, then <b>More of our apps</b>.","see":"The list of all our apps opens."},
+      {"id":"more-about-this","do":"Open <b>More</b>, then <b>About this app</b>.","see":"It names Jim Perry first, then Claude. The choice isn’t called Credits anymore."}
+    ] },
+    { "version": "1.3.1", "date": "December 26, 2026", "about": "A clear message shows while the app is working.", "tests": [
+      {"id":"whats-new-check","do":"Open <b>What’s new</b>, then tap <b>Check for an update</b>.","see":"A message shows until it’s finished, then tells you what happened."}
+    ] },
+    { "version": "1.3.2", "date": "December 29, 2026", "about": "Easier on your battery, and a warning if your phone can’t save.", "tests": [
+      {"id":"pause-middle-jar","do":"Pause in the middle of a jar, close the game, and open it again.","see":"Your jar is still there."}
+    ] },
+    { "version": "1.4.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-speech-bubble","do":"Open Feedback: the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "1.5.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"more-vote-ideas","do":"Open <b>More</b>, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any."}
+    ] },
+    { "version": "1.6.0", "date": "December 30, 2026", "about": "Your phone’s Back button works, and Feedback can show what you were playing.", "tests": [
+      {"id":"while-you-play","do":"While you play, press your phone’s Back button.","see":"The game pauses. When it’s paused, a second press within a few seconds leaves."},
+      {"id":"settings-under-colors","do":"In <b>Settings</b>, under <b>Colors</b>, choose Light, then Dark.","see":"Menus change, and the jar keeps its own colors."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. It shows the jar. Nothing is sent until you tap <b>Send</b>."}
+    ] },
+    { "version": "1.7.0", "date": "December 30, 2026", "about": "You can hold to use a special, so it doesn’t happen by accident.", "tests": [
+      {"id":"settings-specials-choose","do":"In <b>Settings</b>, open <b>Specials</b> and choose Hold. In a game, hold your finger on a bomb, zigzag or paint.","see":"A ring fills, and then the special works. If you let go early, nothing happens."},
+      {"id":"set-specials-back","do":"Set <b>Specials</b> back to Tap.","see":"One tap works again."}
+    ] },
+    { "version": "1.8.0", "date": "January 1, 2027", "about": "The walkthrough is easier to follow, and short messages close with a tap.", "tests": [
+      {"id":"help-show-me","do":"In Help, tap <b>Show me around</b>.","see":"It shows which step you’re on, such as 3 of 6. The last button is Finish."},
+      {"id":"letter-step","do":"Tap the letter A on a step.","see":"You hear that step.","needs":"voice"}
+    ] },
+    { "version": "1.9.0", "date": "January 1, 2027", "about": "The walkthrough now works the same way as in our other apps.", "tests": [
+      {"id":"go-through-walkthrough","do":"Go through the walkthrough again.","see":"It slides up like the other menus, and some steps show a picture of the buttons."},
+      {"id":"press-back-button","do":"Press your phone’s Back button on the third step.","see":"The walkthrough closes."}
+    ] }
+  ]
+}

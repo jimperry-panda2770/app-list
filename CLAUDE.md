@@ -23,6 +23,14 @@ Commit titles start with the next version: `v1.6.1: Add Example App`. Raise `ver
 5. Descriptions say what the app does, in plain words, and are true of the version people have now.
 6. Icons, versions and dates come from each app by themselves. Never copy them here. The page looks for `version: '…'` and the first `date: '…'` in an app's `version.js`, so that file keeps this form in every app.
 
+## What to test: always
+1. `what-to-test.html` lists small things to try in each app that isn't in testing, for every version, oldest first. The steps are in `steps/<app>.json`. **A new version of an app adds its own steps here**, and a new public app gets its own file. Apps marked TESTING keep their list inside the app.
+2. A step says what to do and what should happen, in plain words that are true in the version people have now. Names of buttons go in `<b>`, just as the app writes them. When an old step no longer works that way, correct it, and say what changed in `now`.
+3. **Never change a version or an `id` in these files.** People's marks are kept under them.
+4. Run `npm run check:steps` with the newest copy of the apps beside this folder. It finds missing versions and names that are gone. GitHub can't run it.
+5. Marks stay on the device, as `app-list.tests`. Only what someone sends leaves it: an issue, changed steps, a comment or results. It goes out under the app it is about. Family Chore Assignments and 3D Print Requests get a new random number each time, because they promise that.
+6. What a tester wrote is marked `data-private`, so the picture for feedback covers it. Keep that.
+
 ## Testing: always
 1. Run `npm run checks` after every change, also for one line in the list. Run `npm test` before a pull request, and again after bringing in `main`.
 2. Say a test passed only if you ran it and saw it pass. Give the real numbers, and list what you couldn't run.
@@ -35,7 +43,7 @@ Commit titles start with the next version: `v1.6.1: Add Example App`. Raise `ver
 3. Pass every word from `apps.js` and from an app's `version.js` through `esc()`. An app's file is read as text and never run.
 4. The page keeps the text size, contrast and light or dark, as `app-list.reading`, and the kit's own feedback settings, which also start with `app-list.` Never rename them. Never call `localStorage.clear()`: all our apps share one web address, so it would erase them.
 5. The privacy words at the bottom cover all the apps. When an app starts sending something new, they change too.
-6. Feedback is about this page only. `APP.context` never says what someone searched for. Its picture shows everything (`pictures: 'open'`), because nothing people type is ever shown on the page. If that changes, take the setting out.
+6. Feedback is about this page only. `APP.context` never says what someone searched for. Its picture shows everything (`pictures: 'open'`), because nothing people type is shown, except a tester's own words on What to test, which are `data-private`.
 
 ## What the page needs to keep
 - New for 7 days, a mark for apps updated this week, and TESTING.
@@ -56,9 +64,12 @@ Commit titles start with the next version: `v1.6.1: Add Example App`. Raise `ver
 | `index.html`, `styles.css` | The page and its looks |
 | `version.js` | The version, and settings for the shared kit |
 | `app.js` | Draws the list, versions, search, Refresh, Share, Back, what feedback says |
-| `reading.js` | Text size, light or dark, contrast, read aloud |
+| `reading.js` | Text size, light or dark, contrast, read aloud, on both pages |
+| `what-to-test.html`, `testing.js`, `testing.css` | What to test |
+| `steps/` | The things to try, one file for each app |
 | `kit.js`, `kit.css`, `working.js`, `working.css`, `back.js`, `back.css`, `snapshot.js` | The shared kit. **Never edit it here** |
-| `scripts/check-list.js` | What the list and the page have to be like |
+| `scripts/check-list.js` | What the list, the pages and the steps have to be like |
+| `scripts/check-steps.js` | Compares the steps with the apps beside this folder |
 | `scripts/`, `tests/`, `docs/` | Checks and guides. Never downloaded by people |
 
 Guide: [docs/testing.md](docs/testing.md). The rest are in [PWA-Template](https://github.com/jimperry-panda2770/PWA-Template/tree/main/docs).
