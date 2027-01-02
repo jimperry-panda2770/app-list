@@ -1,0 +1,76 @@
+{
+  "app": "chore-pay",
+  "versions": [
+    { "version": "4.0.0", "date": "December 23, 2026", "about": "", "tests": [
+      {"id":"calendar","do":"Open <b>Calendar</b>.","see":"Assigned, finished and paid work have different colors, and each has its own mark."},
+      {"id":"calendar-use-filter","do":"Open <b>Calendar</b>, and use <b>Filter</b>.","see":"Only what you picked shows. <b>Clear filters</b> brings everything back.","who":"parent"}
+    ] },
+    { "version": "5.0.0", "date": "December 23, 2026", "about": "", "old": [{"by":"7.7.2","what":"The walkthrough now has one step on each screen."}], "tests": [
+      {"id":"help-run-setup","do":"In Help, tap <b>Run setup</b>.","see":"It goes one step at a time, and you can choose <b>Finish later</b>. What you already set up is still there.","who":"parent"},
+      {"id":"colors-text-size","do":"In <b>Colors and text size</b>, choose <b>Dark</b>, then <b>System</b>.","see":"The app turns dark, then follows your phone again."}
+    ] },
+    { "version": "6.0.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"speech-bubble-send","do":"Tap the speech bubble, and send a made-up idea.","see":"It says it was sent. The parent sees it with the child’s name.","who":"child"},
+      {"id":"more-app-requests","do":"Open <b>More</b>, then <b>App requests</b>, and answer the made-up idea.","see":"The child sees the answer in the app.","who":"parent","needs":"phones"},
+      {"id":"more-whats-new","do":"Open <b>More</b>, then <b>What’s new</b>.","see":"It lists what changed in each version, and has a button to check for an update."}
+    ] },
+    { "version": "6.1.0", "date": "December 26, 2026", "about": "Star ratings, search, color themes and read aloud.", "old": [{"by":"7.0.1","what":"The read aloud button was a speaker. Now it is a letter A with sound waves."},{"by":"7.6.0","what":"Appearance is now called Colors and text size."}], "tests": [
+      {"id":"search-for-date","do":"Search for a date or a kind of work.","see":"Only the work and payments that match show.","who":"parent"},
+      {"id":"colors-text-size","do":"In <b>Colors and text size</b>, try the six themes, the text sizes and <b>High contrast</b>.","see":"They change at once, and Fantastic is one of them. The colors for the progress of work stay the same."},
+      {"id":"help-type-word","do":"In Help, type a word, such as payment, in the search box.","see":"It finds the answers about it, and the version is at the top."},
+      {"id":"more-payments","do":"Open <b>More</b>, then <b>Payments</b>.","see":"It shows this child’s own payments, and nobody else’s.","who":"child"}
+    ] },
+    { "version": "7.0.0", "date": "December 26, 2026", "about": "Sign in with Google.", "tests": [
+      {"id":"sign-out-under","do":"Sign out under <b>More</b>, then sign in again with your name and code.","see":"You’re back on <b>Home</b>, and only your own work shows.","who":"child"},
+      {"id":"sign-out-sign","do":"Sign out, then sign in with Google, if your address was added.","see":"You’re in without a code."}
+    ] },
+    { "version": "7.0.1", "date": "December 26, 2026", "about": "A clearer read aloud button.", "tests": [
+      {"id":"letter-sound-waves","do":"Tap the letter A with sound waves on the first screen.","see":"The screen is read aloud. The button looks like a letter A, not a speaker.","needs":"voice"}
+    ] },
+    { "version": "7.0.2", "date": "December 26, 2026", "about": "Our other apps are easier to find.", "tests": [
+      {"id":"more-more-our","do":"Open <b>More</b>, then <b>More of our apps</b>.","see":"The list of all our apps opens."},
+      {"id":"more-about-this","do":"Open <b>More</b>, then <b>About this app</b>.","see":"It names Jim Perry first, then Claude. The choice isn’t called Credits anymore."}
+    ] },
+    { "version": "7.1.0", "date": "December 26, 2026", "about": "Work can have steps to check off.", "tests": [
+      {"id":"under-set-up","do":"Under <b>Set up</b>, edit a kind of work, open <b>Steps</b>, and tap <b>Suggest steps</b>. Then close it without saving.","see":"A starter list fills in, and nothing changes until you save.","who":"parent"},
+      {"id":"work-that-has","do":"On work that has steps, check off one step, leave, and come back.","see":"The step is still checked.","who":"child"},
+      {"id":"review-look-at","do":"In <b>Review</b>, look at finished work that has steps.","see":"It shows which steps were done.","who":"parent"}
+    ] },
+    { "version": "7.2.0", "date": "December 26, 2026", "about": "One payment can be part cash and part check.", "tests": [
+      {"id":"pay-start-payment","do":"On <b>Pay</b>, start a payment, choose <b>More than one way</b>, and enter amounts that don’t add up. Then close it without saving.","see":"The app says that they don’t add up. Nothing is recorded.","who":"parent"}
+    ] },
+    { "version": "7.3.0", "date": "December 26, 2026", "about": "A clear message shows until everything is saved.", "tests": [
+      {"id":"add-work-save","do":"Tap <b>Add work</b>, and save something made up.","see":"A message covers the screen while it saves, then a tick says what happened.","who":"child"},
+      {"id":"review-deny-made","do":"In <b>Review</b>, tap <b>Deny</b> on the made-up work.","see":"It leaves the list, and nothing is owed for it.","who":"parent"}
+    ] },
+    { "version": "7.4.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-speech-bubble","do":"Open Feedback: the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "7.5.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"more-vote-ideas","do":"Open <b>More</b>, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any."}
+    ] },
+    { "version": "7.5.1", "date": "December 31, 2026", "about": "Large words fit better, and read aloud stays on your phone.", "tests": [
+      {"id":"colors-text-size","do":"In <b>Colors and text size</b>, pick the largest text, and go through the screens.","see":"Words stay inside their buttons, and the row at the bottom fits. Then set it back."},
+      {"id":"letter-sound-waves","do":"Tap the letter A with sound waves.","see":"A voice on your phone reads the screen. If your phone has none, the button doesn’t show.","needs":"voice"}
+    ] },
+    { "version": "7.6.0", "date": "December 31, 2026", "about": "Your phone’s Back button works, and Feedback is on every screen.", "tests": [
+      {"id":"calendar-press-back","do":"Open <b>Calendar</b>, and press your phone’s Back button.","see":"It goes to the first screen."},
+      {"id":"first-screen-press","do":"On the first screen, press your phone’s Back button once, and wait.","see":"A short message says to press it again to leave. The app stays open."},
+      {"id":"start-adding-work","do":"Start adding work, type a few letters, then press Back.","see":"It asks before what you typed is lost."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Names, work and pay are covered. Nothing is sent until you tap <b>Send</b>."},
+      {"id":"sign-out-look","do":"Sign out, and look for the speech bubble on the sign-in screen.","see":"Feedback opens there too."}
+    ] },
+    { "version": "7.7.0", "date": "December 31, 2026", "about": "See one chore at a time, hear just one, and paste a list of steps.", "tests": [
+      {"id":"home-show-one","do":"On <b>Home</b>, tap <b>Show one at a time</b>.","see":"One big chore shows. <b>Later</b> goes to the next one, and doesn’t skip any.","who":"child"},
+      {"id":"letter-beside-chore","do":"Tap the letter A beside a chore.","see":"Only that chore and its steps are read.","who":"child","needs":"voice"},
+      {"id":"under-set-up","do":"Under <b>Set up</b>, edit a kind of work, open <b>Steps</b>, then <b>Paste a list</b>. Type three short lines and tap <b>Make steps</b>. Then close it without saving.","see":"They turn into three steps. Nothing changes until you save.","who":"parent"}
+    ] },
+    { "version": "7.7.1", "date": "December 31, 2026", "about": "Short messages no longer cover the buttons at the bottom.", "tests": [
+      {"id":"save-change-such","do":"Save a change, such as your own colors, or a made-up savings goal.","see":"A short message shows above the buttons at the bottom. A tap closes it."}
+    ] },
+    { "version": "7.7.2", "date": "January 1, 2027", "about": "A clearer walkthrough for parents and children.", "tests": [
+      {"id":"more-walkthrough","do":"Open <b>More</b>, then <b>Walkthrough</b>.","see":"It has one step on each screen. <b>Back</b> and <b>Next</b> stay in the same place, and an X closes it."},
+      {"id":"speech-bubble-step","do":"Tap the speech bubble on a step, then close it.","see":"Feedback opens, and you come back to the same step."}
+    ] }
+  ]
+}

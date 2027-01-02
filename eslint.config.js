@@ -31,7 +31,7 @@ module.exports = [
   { files: ['*.js'], languageOptions: { globals: names('APP') } },
   { files: ['working.js', 'back.js', 'snapshot.js'], rules: { 'no-unused-vars': ['error', { varsIgnorePattern: '^(Working|Back|Snapshot)$' }] } },
   { files: ['app.js', 'apps.js', 'reading.js', 'version.js'], rules: { strict: 'off' } },
-  { files: ['app.js', 'testing.js'], languageOptions: { globals: names('APPS sessionStorage') } },
+  { files: ['app.js', 'testing.js'], languageOptions: { globals: names('APPS sessionStorage readChecks fixWaiting') } },
   { files: ['eslint.config.js', 'playwright.config.js', 'scripts/**/*.js', 'tests/**/*.js'], languageOptions: { ecmaVersion: 2024, sourceType: 'commonjs', globals: node }, rules },
   { files: ['eslint.config.js', 'playwright.config.js', 'scripts/**/*.js'], rules: { 'no-console': 'off' } },
   // Browser tests hand some code to the page, so they use page names too.

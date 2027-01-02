@@ -12,10 +12,11 @@ function checkSteps(root, beside) {
   for (const file of fs.readdirSync(path.join(root, 'steps')).filter(f => f.endsWith('.json'))) {
     const { app, versions } = JSON.parse(read(root, `steps/${file}`)), home = path.join(beside, app);
     if (!fs.existsSync(path.join(home, 'version.js'))) { passed.push(`Note: ${app} isn’t beside this folder, so it wasn’t compared`); continue; }
-    const have = versions.map(v => v.version), real = readApp(home).notes.map(n => n.version), missing = real.filter(v => !have.includes(v)), odd = have.filter(v => !real.includes(v)), words = wordsOf(home);
+    const page = read(root, 'version.js'), id = readApp(home).id, have = versions.map(v => v.version), real = readApp(home).notes.map(n => n.version), missing = real.filter(v => !have.includes(v)), odd = have.filter(v => !real.includes(v)), words = wordsOf(home);
     const lost = versions.flatMap(v => v.tests.flatMap(t => [...`${t.do} ${t.see} ${t.old?.what || ''}`.matchAll(/<b>([^<]+)<\/b>/g)].filter(m => !words.includes(m[1].toLowerCase())).map(m => `${m[1]} (${v.version})`)));
+    const wrongName = id !== app && !page.includes(`'${app}': '${id}'`); if (wrongName) problems.push(`${app} calls itself ${id} in feedback. Add that to names in version.js`);
     if (missing.length) problems.push(`${app} has no tests for ${missing.join(', ')}`); if (odd.length) problems.push(`${app} never had ${odd.join(', ')}`); if (lost.length) problems.push(`${app} doesn’t have these names anymore: ${lost.join(', ')}`);
-    if (!missing.length && !odd.length && !lost.length) passed.push(`${app}: ${have.length} versions, and every name in bold is in the app`);
+    if (!wrongName && !missing.length && !odd.length && !lost.length) passed.push(`${app}: ${have.length} versions, and every name in bold is in the app`);
   }
   return { passed, problems };
 }

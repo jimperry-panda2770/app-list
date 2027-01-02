@@ -34,3 +34,7 @@
     ($('#find') || $('#list')).addEventListener($('#find') ? 'input' : 'moved', () => { if (word.textContent === 'Stop reading') stop(); }); addEventListener('pagehide', stop);
   });
 }
+/* Version 1.7.0 sent two apps' messages under the wrong name, so they got stuck, with everything after them. This corrects them, and both pages call it before anything is sent. */
+self.fixWaiting = () => {
+  try { const KEY = 'app-list.outbox', box = JSON.parse(localStorage.getItem(KEY)), names = self.APP.names; if (Array.isArray(box) && box.some(m => names[m?.app])) localStorage.setItem(KEY, JSON.stringify(box.map(m => (names[m?.app] ? { ...m, app: names[m.app] } : m)))); } catch { /* nothing is waiting */ }
+};

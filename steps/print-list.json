@@ -1,0 +1,81 @@
+{
+  "app": "print-list",
+  "versions": [
+    { "version": "9.0.0", "date": "December 24, 2026", "about": "", "none": "Fixes and smaller improvements.", "tests": [] },
+    { "version": "10.0.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"speech-bubble-send","do":"Tap the speech bubble, and send a made-up question.","see":"It says it was sent."},
+      {"id":"more-all-feedback","do":"Open <b>More</b>, then <b>All feedback</b>, and reply to it.","see":"The person sees the reply under <b>My feedback</b>.","who":"owner","needs":"phones"},
+      {"id":"my-requests-search","do":"On <b>My requests</b>, search for a name or number.","see":"Only the requests that match show.","who":"client"}
+    ] },
+    { "version": "10.1.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"more-whats-new","do":"Open <b>More</b>, then <b>What’s new</b>.","see":"It lists what changed in each version, and has a button to check for an update."}
+    ] },
+    { "version": "10.2.0", "date": "December 25, 2026", "about": "", "old": [{"by":"12.2.0","what":"Every save now ends with a tick, in the same place as the Saving message."}], "tests": [
+      {"id":"add-request-for","do":"Add a request for any MakerWorld model, with a made-up note.","see":"A message covers the screen while it saves, then a green one says it was saved.","who":"client"},
+      {"id":"turn-airplane-mode","do":"Turn on airplane mode, and try to save something.","see":"A message says what went wrong, and what you typed is kept. Turn airplane mode off again."}
+    ] },
+    { "version": "10.3.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"three-dots-made","do":"Tap the three dots on your made-up request, then <b>Cancel request</b>.","see":"It asks first. Then the request is gone, or is marked Canceled if it was already approved.","who":"client"}
+    ] },
+    { "version": "11.0.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"look-at-bottom","do":"Look at the bottom of the screen.","see":"The menu is there, in reach of your thumb, and <b>More</b> has the rest."},
+      {"id":"name-print","do":"Tap the name of a print.","see":"Its details open."}
+    ] },
+    { "version": "11.1.0", "date": "December 25, 2026", "about": "", "none": "The Credits button. It moved in 12.0.3.", "old": [{"by":"12.0.3","what":"Credits is now called About this app, and it is under More."}], "tests": [] },
+    { "version": "11.2.0", "date": "December 26, 2026", "about": "", "old": [{"by":"12.7.0","what":"Appearance is now called Colors and text size, and the choices are System, Light and Dark."}], "tests": [
+      {"id":"more-colors-text","do":"Open <b>More</b>, then <b>Colors and text size</b>, and try the six themes.","see":"The colors change at once, and only for you. The colors for a print’s progress stay the same."}
+    ] },
+    { "version": "11.3.0", "date": "December 26, 2026", "about": "Star ratings, searchable Help and read aloud.", "old": [{"by":"12.0.2","what":"The read aloud button was a speaker. Now it is a letter A with sound waves."}], "tests": [
+      {"id":"help-type-word","do":"In Help, type a word, such as cancel, in the search box.","see":"It finds the answers about it, and the version is at the top."},
+      {"id":"colors-text-size","do":"In <b>Colors and text size</b>, try the four text sizes and <b>High contrast</b>.","see":"They change at once."}
+    ] },
+    { "version": "12.0.0", "date": "December 26, 2026", "about": "Sign in with Google.", "tests": [
+      {"id":"sign-out-sign","do":"Sign out, then sign in with Google, if your address was added.","see":"You’re in without a code."},
+      {"id":"sign-out-sign-2","do":"Sign out, then sign in with your code.","see":"Codes still work."}
+    ] },
+    { "version": "12.0.1", "date": "December 26, 2026", "about": "Google’s logo shows on its sign-in button.", "tests": [
+      {"id":"look-at-google","do":"Look at the Google button on the sign-in screen.","see":"It shows Google’s colored logo."}
+    ] },
+    { "version": "12.0.2", "date": "December 26, 2026", "about": "A clearer read aloud button.", "tests": [
+      {"id":"letter-sound-waves","do":"Tap the letter A with sound waves on the first screen.","see":"The screen is read aloud. The button looks like a letter A, not a speaker.","needs":"voice"}
+    ] },
+    { "version": "12.0.3", "date": "December 26, 2026", "about": "Our other apps are easier to find.", "tests": [
+      {"id":"more-more-our","do":"Open <b>More</b>, then <b>More of our apps</b>.","see":"The list of all our apps opens."},
+      {"id":"more-about-this","do":"Open <b>More</b>, then <b>About this app</b>.","see":"It names Jim Perry first, then Claude. The choice isn’t called Credits anymore."}
+    ] },
+    { "version": "12.1.0", "date": "December 26, 2026", "about": "See when a printer is down for maintenance.", "tests": [
+      {"id":"settings-under-printers","do":"In <b>Settings</b>, under Printers, mark a printer unavailable.","see":"It shows as unavailable, and <b>Available again</b> ends that.","who":"owner"},
+      {"id":"while-printer-is","do":"While a printer is unavailable, open <b>Add</b>.","see":"A notice says which printer, why, and when it should be back. You can still ask.","who":"client","needs":"phones"}
+    ] },
+    { "version": "12.2.0", "date": "December 26, 2026", "about": "A clear message shows until everything is finished.", "tests": [
+      {"id":"save-any-small","do":"Save any small change.","see":"It ends with a tick and what happened, in the same place as the Saving message."}
+    ] },
+    { "version": "12.3.0", "date": "December 27, 2026", "about": "Easier to keep track of what’s printing.", "tests": [
+      {"id":"app-after-print","do":"Open the app after a print should be done.","see":"It asks if the print is <b>Finished</b>, <b>Still printing</b> or <b>It failed</b>.","who":"owner"}
+    ] },
+    { "version": "12.4.0", "date": "December 27, 2026", "about": "The print queue now has an order.", "tests": [
+      {"id":"two-or-more","do":"With two or more prints waiting for one printer, open <b>Queue</b>, tap <b>Change order</b>, move one, and tap <b>Save order</b>.","see":"They show in the new order.","who":"owner"}
+    ] },
+    { "version": "12.5.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-speech-bubble","do":"Open Feedback: the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "12.6.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"more-vote-ideas","do":"Open <b>More</b>, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any."}
+    ] },
+    { "version": "12.6.1", "date": "December 31, 2026", "about": "Read aloud stays on your phone, and the largest words fit on small phones.", "tests": [
+      {"id":"pick-largest-text","do":"Pick the largest text in <b>Colors and text size</b>, and go through the screens.","see":"Words stay inside their buttons, and the menu at the bottom fits. Then set it back."}
+    ] },
+    { "version": "12.7.0", "date": "January 1, 2027", "about": "Your phone’s Back button works, and Feedback is on every screen.", "tests": [
+      {"id":"calendar-press-back","do":"Open <b>Calendar</b>, and press your phone’s Back button.","see":"It goes to the first screen."},
+      {"id":"first-screen-press","do":"On the first screen, press your phone’s Back button once, and wait.","see":"A short message says to press it again to leave. The app stays open."},
+      {"id":"start-adding-request","do":"Start adding a request, type a few letters, then press Back.","see":"It asks before what you typed is lost."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Names and details are covered. Nothing is sent until you tap <b>Send</b>."}
+    ] },
+    { "version": "12.8.0", "date": "January 1, 2027", "about": "Print something again, with changes if you like.", "tests": [
+      {"id":"print-again-finished","do":"Tap <b>Print it again</b> on a finished print. Then leave without sending it.","see":"<b>Add</b> opens with the same model, color, copies and note. Nothing is sent by itself."}
+    ] },
+    { "version": "12.9.0", "date": "January 1, 2027", "about": "The walkthrough is easier to follow.", "tests": [
+      {"id":"help-walkthrough","do":"In Help, open <b>Walkthrough</b>.","see":"It shows one card at a time. <b>Back</b> and <b>Next</b> stay put, and Feedback and read aloud are at the top."}
+    ] }
+  ]
+}
