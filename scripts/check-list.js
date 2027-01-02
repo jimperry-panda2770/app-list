@@ -5,10 +5,12 @@ const path = require('node:path'), vm = require('node:vm'), crypto = require('no
 const { allFiles, read, exists, report } = require('./project.js');
 
 // What the page downloads. The Refresh button has to ask for all of them again.
-const SHIPPED = ['index.html', 'apps.js', 'version.js', 'app.js', 'reading.js', 'styles.css', 'kit.js', 'kit.css', 'working.js', 'working.css', 'back.js', 'back.css', 'snapshot.js', 'what-to-test.html', 'testing.js', 'testing.css'];
+const SHIPPED = ['index.html', 'apps.js', 'version.js', 'app.js', 'reading.js', 'styles.css', 'kit.js', 'kit.css', 'working.js', 'working.css', 'back.js', 'back.css', 'snapshot.js', 'what-to-test.html', 'reader.js', 'testing.js', 'testing.css'];
 const PAGES = ['index.html', 'what-to-test.html'];
 const SHARED = ['kit.js', 'kit.css', 'working.js', 'working.css', 'back.js', 'back.css', 'snapshot.js']; // the same in every app, from PWA-Template
 const PRIVATE = ['chore-pay', 'print-list', 'presence-billing']; // family and work apps. This page is public, so not even their names
+// Jim asked for these two on What to test while his family tries them, on January 2, 2027. They may be named only there, and never on the list itself.
+const VISITING = ['chore-pay', 'print-list'], mayName = (f, p) => VISITING.includes(p) && ['testing.js', `steps/${p}.json`].includes(f);
 const GROUPS = ['Everyday help', 'Games', 'For young children'], FIELDS = ['slug', 'name', 'group', 'about', 'added', 'testing'];
 // Only feedback may leave this website. The two addresses are one Google script: it answers from the second one. data: is for the small picture in the feedback form.
 const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'";
@@ -22,7 +24,7 @@ function readList(root) { const box = {}; box.self = box; vm.createContext(box);
 const realDay = d => /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 
 // What is wrong with one list of tests. check-steps.js compares it with the app itself.
-const NEEDS = ['camera', 'phones', 'voice'], parts = v => v.split('.').map(Number), later = (a, b) => { const [x, y] = [parts(a), parts(b)], i = x.findIndex((n, k) => n !== y[k]); return i >= 0 && x[i] > y[i]; };
+const NEEDS = ['camera', 'phones', 'voice'], WHO = ['parent', 'child', 'owner', 'client'], parts = v => v.split('.').map(Number), later = (a, b) => { const [x, y] = [parts(a), parts(b)], i = x.findIndex((n, k) => n !== y[k]); return i >= 0 && x[i] > y[i]; };
 function stepProblems(root, f) {
   let data; try { data = JSON.parse(read(root, f)); } catch (error) { return [`it can’t be read: ${error.message}`]; }
   const out = [], versions = data.versions, words = t => typeof t === 'string' && t.trim().length > 4 && t.length <= 260 && !/[<>]/.test(t.replace(/<b>[^<>]+<\/b>/g, ''));
@@ -34,7 +36,7 @@ function stepProblems(root, f) {
     for (const o of v.old || []) noted(v, o, v.version);
     for (const t of v.tests || []) if (t.old) noted(v, t.old, `${v.version}/${t.id}`);
     const ids = (v.tests || []).map(t => t.id); if (new Set(ids).size !== ids.length || ids.some(id => !/^[a-z0-9-]+$/.test(id || ''))) out.push(`${v.version} has an id that is missing or used twice`);
-    for (const t of v.tests || []) { if (!words(t.do) || !words(t.see)) out.push(`${v.version}/${t.id} has words that are missing, too long, or more than bold`); if (t.needs !== undefined && !NEEDS.includes(t.needs)) out.push(`${v.version}/${t.id} needs something the page doesn’t know`); }
+    for (const t of v.tests || []) { if (!words(t.do) || !words(t.see)) out.push(`${v.version}/${t.id} has words that are missing, too long, or more than bold`); if (t.needs !== undefined && !NEEDS.includes(t.needs)) out.push(`${v.version}/${t.id} needs something the page doesn’t know`); if (t.who !== undefined && !WHO.includes(t.who)) out.push(`${v.version}/${t.id} is for someone the page doesn’t know`); }
   });
   return out;
 }
@@ -50,7 +52,7 @@ function checkList(root) {
     every(a => a.added === undefined || realDay(a.added), 'Every "added" is a real day, as year-month-day'); every(a => a.testing === undefined || a.testing === true, '"testing" is true or left out'); every(a => Object.keys(a).every(k => FIELDS.includes(k)), `No line has a part the page doesn’t know. Known: ${FIELDS.join(', ')}`);
     check(new Set(apps.map(a => a.slug)).size === apps.length && new Set(apps.map(a => String(a.name).toLowerCase())).size === apps.length, 'No app is listed twice');
   }
-  const lists = allFiles(root).filter(f => f.startsWith('steps/')), named = [...SHIPPED, ...lists].filter(f => exists(root, f) && PRIVATE.some(p => read(root, f).toLowerCase().includes(p) || read(root, f).toLowerCase().includes(p.replaceAll('-', ' ')))); check(!named.length, 'No private app is named on the page', named.join(', '));
+  const lists = allFiles(root).filter(f => f.startsWith('steps/')), named = [...SHIPPED, ...lists].filter(f => exists(root, f) && PRIVATE.some(p => !mayName(f, p) && (read(root, f).toLowerCase().includes(p) || read(root, f).toLowerCase().includes(p.replaceAll('-', ' '))))); check(!named.length, 'No private app is named where it shouldn’t be', named.join(', '));
 
   /* The page */
   const gone = SHIPPED.filter(f => !exists(root, f)); if (!check(!gone.length, 'Every file of the page is here', gone.join(', '))) return { passed, problems };
@@ -66,7 +68,7 @@ function checkList(root) {
   const again = /Promise\.all\(\[([^\]]*)\]\.map/.exec(read(root, 'app.js'))?.[1] ?? '', left = SHIPPED.filter(f => !again.includes(f === 'index.html' ? "'./'" : `'${f}'`)); check(!left.length, 'Refresh gets every file again', left.join(', '));
 
   /* The things to test: one file in steps/ for each app that isn't in testing */
-  const wanted = (Array.isArray(apps) ? apps : []).filter(a => !a.testing).map(a => a.slug), bare = wanted.filter(w => !lists.includes(`steps/${w}.json`)), extra = lists.filter(f => !wanted.includes(f.replace(/^steps\/|\.json$/g, '')));
+  const wanted = (Array.isArray(apps) ? apps : []).filter(a => !a.testing).map(a => a.slug).concat(VISITING.filter(p => read(root, 'testing.js').includes(`'${p}'`))), bare = wanted.filter(w => !lists.includes(`steps/${w}.json`)), extra = lists.filter(f => !wanted.includes(f.replace(/^steps\/|\.json$/g, '')));
   check(!extra.length, 'Every list of tests belongs to an app that isn’t in testing', extra.join(', ')); if (bare.length) passed.push(`Note: no tests yet for ${bare.join(', ')}. The page says so`); else passed.push('Every app that isn’t in testing has its tests');
   for (const f of lists) { const wrong = stepProblems(root, f); check(!wrong.length, `${f} is complete`, wrong.slice(0, 3).join('; ')); }
 

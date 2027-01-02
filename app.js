@@ -36,7 +36,7 @@ const again = document.querySelector('#refresh');
 async function refresh(asked) {
   if (again.disabled) return; again.disabled = true; if (asked) Working.show('Checking for new apps…');
   try {
-    const got = await Promise.all(['./', 'apps.js', 'version.js', 'app.js', 'working.js', 'working.css', 'back.js', 'back.css', 'kit.js', 'kit.css', 'snapshot.js', 'reading.js', 'styles.css', 'what-to-test.html', 'testing.js', 'testing.css'].map(f => fetch(f, { cache: 'reload', signal: AbortSignal.timeout(15000) }))); if (!got.every(r => r.ok)) throw 0;
+    const got = await Promise.all(['./', 'apps.js', 'version.js', 'app.js', 'working.js', 'working.css', 'back.js', 'back.css', 'kit.js', 'kit.css', 'snapshot.js', 'reading.js', 'styles.css', 'what-to-test.html', 'reader.js', 'testing.js', 'testing.css'].map(f => fetch(f, { cache: 'reload', signal: AbortSignal.timeout(15000) }))); if (!got.every(r => r.ok)) throw 0;
     await Promise.allSettled(APPS.map(a => fetch(`/${a.slug}/icon-192.png`, { cache: 'no-cache' })));
     if (asked) try { sessionStorage.setItem(ASKED, '1'); } catch { /* fine */ }
     location.reload(); return;
@@ -56,7 +56,7 @@ document.querySelector('#share').onclick = async e => {
 
 /* Feedback. The form is the shared kit's. It can say how the page looked, never what someone searched for. */
 APP.context = () => { const d = document.documentElement.dataset; return `Screen: App list. Light or dark: ${Kit.MODES[d.mode]}. Text: ${Kit.TEXTS[d.text]}.${d.contrast === 'high' ? ' High contrast.' : ''}`; };
-Kit.sendBox(); // anything that had no signal last time
+fixWaiting(); Kit.sendBox(); // anything that had no signal last time
 
 /* The phone's Back button: closes feedback, clears a search, closes the reading choices, then needs a second press to leave. */
 const ease = document.querySelector('#ease'), choices = document.querySelector('#reading'), depth = () => 1 + (find.value !== '') + !choices.hidden;

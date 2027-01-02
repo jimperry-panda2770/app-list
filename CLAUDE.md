@@ -17,19 +17,22 @@ Commit titles start with the next version: `v1.6.1: Add Example App`. Raise `ver
 
 ## The list: always
 1. **One app is one line in `apps.js`.** Its top says what each part means.
-2. **Public apps only.** The private family and work apps are never on this page, not even by name. `PRIVATE` in `scripts/check-list.js` stops them.
+2. **Public apps only.** The private family and work apps are never on the list, not even by name. `PRIVATE` in `scripts/check-list.js` stops them. The one exception is What to test, below.
 3. Every new public app is added, with the day it joined in `added`. One that is early in development gets `testing: true`. Take it off only when Jim says the app is ready.
 4. An app with `testing: true` belongs to the chat that is building it. Don't change its line for anything else.
 5. Descriptions say what the app does, in plain words, and are true of the version people have now.
 6. Icons, versions and dates come from each app by themselves. Never copy them here. The page looks for `version: '…'` and the first `date: '…'` in an app's `version.js`, so that file keeps this form in every app.
 
 ## What to test: always
-1. `what-to-test.html` lists small things to try in each app that isn't in testing, for every version, oldest first. The steps are in `steps/<app>.json`. **A new version of an app adds its own steps here**, and a new public app gets its own file. Apps marked TESTING keep their list inside the app.
+1. `what-to-test.html` lists small things to try in each app, for every version, oldest first. The steps are in `steps/<app>.json`. **A new version of an app adds its own steps here**, and a new public app gets its own file.
+   - **An app marked TESTING needs nothing here.** The page reads the app's own `checks.js`, as text, with `reader.js`. So that file keeps its form: plain words in lists. When the TESTING label comes off, give the app a file in `steps/` with the same versions and `id`s.
+   - **Chore Pay and Print List are here for now,** because Jim asked for it on January 2, 2027, so his family can test them. Nowhere else, and never Presence Billing. Their steps never say a name, an amount or anything from the family's records. `FAMILY` in `testing.js` says how to take them off. The page asks search engines to leave it out (`noindex`).
 2. A step says what to do and what should happen, in plain words that are true in the version people have now. Names of buttons go in `<b>`, just as the app writes them. When a new version changes something an older step is about, correct the old step so it fits the app now, and add `old` to it: `{ "by": "2.2.0", "what": "What changed." }`. It shows as **Superseded by version 2.2.0**. For something without a step of its own, put it in the version's own `old` list.
 3. **Never change a version or an `id` in these files.** People's marks are kept under them.
 4. Run `npm run check:steps` with the newest copy of the apps beside this folder. It finds missing versions and names that are gone. GitHub can't run it.
-5. Marks stay on the device, as `app-list.tests`. Only what someone sends leaves it: an issue, changed steps, a comment or results. It goes out under the app it is about. Family Chore Assignments and 3D Print Requests get a new random number each time, because they promise that.
-6. What a tester wrote is marked `data-private`, so the picture for feedback covers it. Keep that.
+5. Marks stay on the device, as `app-list.tests`. Only what someone sends leaves it: an issue, changed steps, a comment or results. It goes out under the app it is about, by the name that app uses for feedback. For two apps that isn't their address, and a wrong name gets stuck: `names` in `version.js`. An app with `lastingNumber: false` in its `version.js` gets a new random number each time, because it promises that.
+6. **The bar at the top stays there while the tests scroll**, as Jim laid it out: the app and its version, then tests done, Hide what I've tried and four buttons (Testing help, the app, share, other apps), then Before you start, which can be closed. Very large words on a small screen let it scroll away. Each test has its own read aloud button.
+7. What a tester wrote is marked `data-private`, so the picture for feedback covers it. Keep that.
 
 ## Testing: always
 1. Run `npm run checks` after every change, also for one line in the list. Run `npm test` before a pull request, and again after bringing in `main`.
@@ -66,6 +69,7 @@ Commit titles start with the next version: `v1.6.1: Add Example App`. Raise `ver
 | `app.js` | Draws the list, versions, search, Refresh, Share, Back, what feedback says |
 | `reading.js` | Text size, light or dark, contrast, read aloud, on both pages |
 | `what-to-test.html`, `testing.js`, `testing.css` | What to test |
+| `reader.js` | Reads the checklist of an app in testing, without running it |
 | `steps/` | The things to try, one file for each app |
 | `kit.js`, `kit.css`, `working.js`, `working.css`, `back.js`, `back.css`, `snapshot.js` | The shared kit. **Never edit it here** |
 | `scripts/check-list.js` | What the list, the pages and the steps have to be like |
