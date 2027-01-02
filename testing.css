@@ -10,7 +10,7 @@ main { padding-top: 1.4rem; } #list:focus, h2:focus { outline: none; }
 .all { list-style: none; display: grid; gap: .7rem; padding: 0; } .one { display: grid; gap: .45rem; padding: .8rem; border: 2px solid var(--rule); border-radius: 14px; overflow-wrap: anywhere; } .one.is-good { border-color: light-dark(#0f6b3f, #7fe0ac); } .one.is-issue { border-color: light-dark(#a11212, #ffb0a6); } .one.is-changed { border-color: light-dark(#8a3a00, #ffb77a); }
 .state { font-weight: 700; } .state svg { width: 1.2em; height: 1.2em; vertical-align: -.25em; margin-right: .3rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; } .four .btn { padding-inline: .5rem; text-align: center; } .four .btn:not([aria-pressed=true]) { background: var(--paper); color: var(--ink); border: 2px solid var(--soft); }
-.end { margin-top: 1rem; } .gone { display: none; }
+.end { margin-top: 1rem; } .waits { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .8rem; } .waits:empty { display: none; } .waits .btn { flex: 0 1 auto; }
 html[data-text=xxl] .four { grid-template-columns: minmax(0, 1fr); } html[data-text=xxl] .end .btn { width: 100%; }
 html[data-contrast=high] .tip { background: var(--paper); color: var(--ink); border: 2px solid var(--rule); } html[data-contrast=high] :is(.one, .pick button) { border-width: 3px; }
 .end .btn { flex: 0 1 auto; max-width: 100%; text-align: center; }
