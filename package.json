@@ -11,6 +11,7 @@
     "check:syntax": "node scripts/check-syntax.js",
     "lint": "eslint . --max-warnings 0",
     "check:list": "node scripts/check-list.js",
+    "check:steps": "node scripts/check-steps.js",
     "test:unit": "node --test \"tests/unit/*.test.js\"",
     "test:browser": "playwright test",
     "checks": "npm run check:syntax && npm run lint && npm run check:list && npm run test:unit",

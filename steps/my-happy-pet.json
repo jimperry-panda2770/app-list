@@ -1,0 +1,50 @@
+{
+  "app": "my-happy-pet",
+  "versions": [
+    { "version": "1.0.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"choose-cat-or","do":"Choose the cat or the dog, give it a made-up name, and tap <b>Let’s play!</b>.","see":"Your pet is in its room, with hearts at the top."},
+      {"id":"feed-give-water","do":"Feed it, give it water, brush it and play with it.","see":"It’s happy each time, and the hearts fill up."},
+      {"id":"press-button-didnt","do":"Press a button it didn’t ask for.","see":"Nothing goes wrong, and it’s never sad."},
+      {"id":"turn-airplane-mode","do":"Turn on airplane mode, and play.","see":"The game works without a signal. Turn airplane mode off again."}
+    ] },
+    { "version": "1.1.0", "date": "December 26, 2026", "about": "Six rooms to choose from, backups and star ratings.", "old": [{"by":"1.1.2","what":"Credits is now called About this app."},{"by":"1.4.0","what":"Feedback doesn’t need the math question anymore."}], "tests": [
+      {"id":"gear-pick-each","do":"Tap the gear, and pick each of the six rooms.","see":"The room changes, and <b>Fantastic</b> is one of them."},
+      {"id":"help-for-grown","do":"In Help, open <b>For grown-ups</b>.","see":"It asks a math question first."},
+      {"id":"grown-ups-part","do":"In the grown-ups part, open <b>Text size and backup</b>, and save a backup.","see":"A file is saved on your phone, or a message says how it ended."}
+    ] },
+    { "version": "1.1.1", "date": "December 26, 2026", "about": "A clearer read aloud button.", "tests": [
+      {"id":"grown-ups-part","do":"In the grown-ups part, open <b>Help and privacy</b>, and tap the letter A with sound waves.","see":"The screen is read aloud.","needs":"voice"}
+    ] },
+    { "version": "1.1.2", "date": "December 26, 2026", "about": "Our other apps are easier to find.", "tests": [
+      {"id":"help-for-grown","do":"Open Help, then <b>For grown-ups</b>, then <b>More of our apps</b>.","see":"The list of all our apps opens."},
+      {"id":"help-for-grown-2","do":"Open Help, then <b>For grown-ups</b>, then <b>About this app</b>.","see":"It names Jim Perry first, then Claude. The choice isn’t called Credits anymore."}
+    ] },
+    { "version": "1.1.3", "date": "December 26, 2026", "about": "A clear message shows while the app is working.", "tests": [
+      {"id":"grown-ups-part","do":"In the grown-ups part, open <b>What’s new</b>, then tap <b>Check for an update</b>.","see":"A message shows until it’s finished, then tells you what happened."}
+    ] },
+    { "version": "1.1.4", "date": "December 29, 2026", "about": "Smaller updates, and a warning if your phone can’t save.", "none": "Smaller updates and the warnings about saving. Our automatic tests check them, because they can’t be shown safely by hand.", "tests": [] },
+    { "version": "1.2.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-pause-speech","do":"Open Feedback: Pause, then the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "1.3.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"grown-ups-part","do":"Open the grown-ups part, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any."}
+    ] },
+    { "version": "1.4.0", "date": "December 30, 2026", "about": "Your phone’s Back button works, and Feedback is easy to reach.", "tests": [
+      {"id":"room-press-back","do":"In the room, press your phone’s Back button.","see":"The game pauses. From Pause, a second press within a few seconds leaves."},
+      {"id":"feedback-from-pause","do":"Open <b>Feedback</b> from Pause.","see":"It opens without a math question."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Your pet’s name is covered. Nothing is sent until you tap <b>Send</b>.","old":{"by":"1.4.2","what":"From Pause, the picture now shows your pet’s room instead of the Pause screen."}},
+      {"id":"rooms-sound-look","do":"In <b>Rooms and sound</b>, look at <b>Light or dark</b>.","see":"The choices are System, Light and Dark. They change the menus, not the room."}
+    ] },
+    { "version": "1.4.1", "date": "December 31, 2026", "about": "Presents no longer cover buttons, and damaged pets are repaired.", "tests": [
+      {"id":"play-until-pet","do":"Play until your pet brings a present, with the phone upright and on its side.","see":"The present doesn’t cover the food buttons. A tap opens it."}
+    ] },
+    { "version": "1.4.2", "date": "December 31, 2026", "about": "From Pause, the picture in Feedback shows your game.", "tests": [
+      {"id":"pause-pets-room","do":"Pause in your pet’s room, open <b>Feedback</b>, and tick the box for the picture.","see":"The picture shows the room, not Pause, and the name is covered."}
+    ] },
+    { "version": "1.5.0", "date": "January 1, 2027", "about": "Short messages no longer cover buttons, and How to play has a read aloud button.", "tests": [
+      {"id":"pause-press-back","do":"On Pause, press your phone’s Back button once.","see":"The message is at the top, and covers no button."},
+      {"id":"help-show-me","do":"In Help, tap <b>Show me how to play</b>, and tap the letter A on a step. Try it with the sound off too.","see":"The voice says the step again."},
+      {"id":"look-at-message","do":"Look at a message about your pet.","see":"It shows the letter A with sound waves, not a speaker. A tap says it again."}
+    ] }
+  ]
+}

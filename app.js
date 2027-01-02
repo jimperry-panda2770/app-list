@@ -36,7 +36,7 @@ const again = document.querySelector('#refresh');
 async function refresh(asked) {
   if (again.disabled) return; again.disabled = true; if (asked) Working.show('Checking for new apps…');
   try {
-    const got = await Promise.all(['./', 'apps.js', 'version.js', 'app.js', 'working.js', 'working.css', 'back.js', 'back.css', 'kit.js', 'kit.css', 'snapshot.js', 'reading.js', 'styles.css'].map(f => fetch(f, { cache: 'reload', signal: AbortSignal.timeout(15000) }))); if (!got.every(r => r.ok)) throw 0;
+    const got = await Promise.all(['./', 'apps.js', 'version.js', 'app.js', 'working.js', 'working.css', 'back.js', 'back.css', 'kit.js', 'kit.css', 'snapshot.js', 'reading.js', 'styles.css', 'what-to-test.html', 'testing.js', 'testing.css'].map(f => fetch(f, { cache: 'reload', signal: AbortSignal.timeout(15000) }))); if (!got.every(r => r.ok)) throw 0;
     await Promise.allSettled(APPS.map(a => fetch(`/${a.slug}/icon-192.png`, { cache: 'no-cache' })));
     if (asked) try { sessionStorage.setItem(ASKED, '1'); } catch { /* fine */ }
     location.reload(); return;

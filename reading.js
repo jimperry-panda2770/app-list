@@ -19,9 +19,11 @@
     say.onclick = () => {
       if (word.textContent === 'Stop reading') return stop();
       const parts = [], add = (e, text) => { const shut = e.closest('details:not([open])'); if (e.offsetHeight && (!shut || e.tagName === 'SUMMARY')) parts.push([e, text || plain(e)]); };
-      if (!$('#find').value.trim()) { add($('h1')); add($('header p')); }
+      const other = $('#find') ? null : [...$('main').querySelectorAll('h2, h3, summary, #list p, footer p, footer li')]; // the page with things to test has no search
+      if (other || !$('#find').value.trim()) { add($('h1')); add($('header p')); }
+      if (other) other.forEach(e => add(e)); else {
       $('#list').querySelectorAll('h2, summary, details > p, li').forEach(e => add(e, e.tagName === 'LI' ? `${plain(e.querySelector('h3')).replace(/ New$/, ', new this week').replace(/ TESTING\b/, ', in testing')}. ${plain(e.querySelector('h3 + p'))}` : ''));
-      add($('#none')); if (!$('#find').value.trim()) $('main').querySelectorAll('.how h2, .how summary, .how li, footer h2, footer p, footer li').forEach(e => add(e));
+      add($('#none')); if (!$('#find').value.trim()) $('main').querySelectorAll('.how h2, .how summary, .how li, footer h2, footer p, footer li').forEach(e => add(e)); }
       voice.cancel(); const mine = ++run; let i = 0; word.textContent = 'Stop reading';
       const next = () => {
         if (mine !== run) return; if (i >= parts.length) return stop();
@@ -29,6 +31,6 @@
         mark(e); e.scrollIntoView({ block: 'nearest' }); voice.speak(u);
       }; next();
     };
-    $('#find').addEventListener('input', () => { if (word.textContent === 'Stop reading') stop(); }); addEventListener('pagehide', stop);
+    ($('#find') || $('#list')).addEventListener($('#find') ? 'input' : 'moved', () => { if (word.textContent === 'Stop reading') stop(); }); addEventListener('pagehide', stop);
   });
 }

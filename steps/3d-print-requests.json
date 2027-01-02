@@ -1,0 +1,60 @@
+{
+  "app": "3d-print-requests",
+  "versions": [
+    { "version": "1.0.0", "date": "December 26, 2026", "about": "The first version.", "old": [{"by":"1.10.0","what":"With a PIN, the lists locked as soon as you left the app. Now they lock after 4 minutes."}], "tests": [
+      {"id":"set-up-app","do":"Set up the app as someone with a printer, with a made-up printer.","see":"It asks only for a nickname, and your printer shows under <b>Printers</b>."},
+      {"id":"add-request-enter","do":"Tap <b>Add a request</b> and enter a made-up print.","see":"It waits for your yes in <b>Review</b>."},
+      {"id":"approve-pick-printer","do":"Approve it, then pick a printer.","see":"It’s in that printer’s list.","old":{"by":"1.4.0","what":"Waiting prints now have numbers. Number 1 is next."}},
+      {"id":"start-mark-printed","do":"Start it, then tap <b>Mark printed</b>.","see":"It asks how many came out well. Failed copies go back to wait for a printer."},
+      {"id":"printer-under-set","do":"Open a printer under <b>Set up</b> and tap <b>Mark unavailable</b>.","see":"It shows as unavailable, and you can change or end that."},
+      {"id":"share-my-request","do":"Tap <b>Share my request form</b>, and open the link on another phone.","see":"A short form opens, and sends the request as an ordinary message.","needs":"phones"}
+    ] },
+    { "version": "1.1.0", "date": "December 26, 2026", "about": "Link people’s phones to your app.", "tests": [
+      {"id":"under-set-up","do":"Under <b>Set up</b>, turn on <b>Linked phones</b>. Add a person and send the link to a second phone.","see":"A request from that phone comes straight to <b>Review</b>, and it can follow along.","needs":"phones"}
+    ] },
+    { "version": "1.2.0", "date": "December 26, 2026", "about": "A clear message shows while the app is working.", "tests": [
+      {"id":"under-set-up","do":"Under <b>Set up</b>, open <b>Backup</b>, and save one with a password.","see":"A message covers the screen until it’s finished. A locked file is saved on your phone."}
+    ] },
+    { "version": "1.3.0", "date": "December 27, 2026", "about": "The app asks if a print is done, in case you forgot to mark it.", "tests": [
+      {"id":"start-print-set","do":"Start a print and set its time to one minute. Close the app, and open it a few minutes later.","see":"It asks if the print is <b>Finished</b>, <b>Still printing</b> or <b>It failed</b>."}
+    ] },
+    { "version": "1.4.0", "date": "December 27, 2026", "about": "Each printer’s list is numbered, so you can set what prints first.", "tests": [
+      {"id":"put-three-prints","do":"Put three prints in one printer’s list, and tap a number.","see":"You can pick its place. Number 1 is next."}
+    ] },
+    { "version": "1.5.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-speech-bubble","do":"Open Feedback: the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "1.6.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"more-vote-ideas","do":"Open <b>More</b>, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any."}
+    ] },
+    { "version": "1.6.1", "date": "December 31, 2026", "about": "Damaged lists stay safe, and large words fit.", "none": "Damaged lists. Our automatic tests check them, because they can’t be shown safely by hand.", "tests": [
+      {"id":"more-appearance-pick","do":"Open <b>More</b>, then <b>Appearance</b>, and pick the largest text.","see":"All the words on the buttons show. Then set it back."}
+    ] },
+    { "version": "1.7.0", "date": "December 31, 2026", "about": "Your phone’s Back button works, and Feedback is on every screen.", "tests": [
+      {"id":"more-appearance-press","do":"Open <b>More</b>, then <b>Appearance</b>, and press your phone’s Back button.","see":"It closes, and the app stays open."},
+      {"id":"first-screen-press","do":"On the first screen, press your phone’s Back button once, and wait.","see":"A short message says to press it again to leave. The app stays open."},
+      {"id":"start-adding-request","do":"Start adding a request, type a few letters, then press Back.","see":"It asks before what you typed is lost."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Nicknames, prints and links are covered. Nothing is sent until you tap <b>Send</b>."}
+    ] },
+    { "version": "1.8.0", "date": "December 31, 2026", "about": "Print something again in one tap, and ask for a color that isn’t on the list.", "tests": [
+      {"id":"under-finished-print","do":"Under <b>Finished</b>, tap <b>Print it again</b> on a print.","see":"A new request fills in with the same model, color, copies and note."},
+      {"id":"when-you-ask","do":"When you ask for a print, choose <b>Another color</b> and type one.","see":"It’s marked in <b>Review</b>, and <b>Add to my colors</b> puts it on your list."}
+    ] },
+    { "version": "1.9.0", "date": "January 1, 2027", "about": "A picture guide shows how to queue a print in Bambu Handy.", "tests": [
+      {"id":"help-print-guide","do":"In Help, open <b>Print guide</b>.","see":"It shows each screen of Bambu Handy as a drawing, with numbers on what to tap.","old":{"by":"1.9.2","what":"It was called Print Manager guide. Now it is Print guide."}}
+    ] },
+    { "version": "1.9.1", "date": "January 1, 2027", "about": "The Print Manager guide has more room for each step.", "tests": [
+      {"id":"print-guide-sections","do":"In the <b>Print guide</b>, tap a section’s name.","see":"You can jump to another section. The small list button shows all of it on one page."}
+    ] },
+    { "version": "1.9.2", "date": "January 1, 2027", "about": "The print guide’s title and buttons fit on one line.", "tests": [
+      {"id":"look-at-top","do":"Look at the top of the <b>Print guide</b>.","see":"The title and its buttons are on one line."}
+    ] },
+    { "version": "1.9.3", "date": "January 1, 2027", "about": "A clearer walkthrough, and easier buttons in the print guide.", "tests": [
+      {"id":"more-walkthrough","do":"Open <b>More</b>, then <b>Walkthrough</b>.","see":"It has one step on each screen. <b>Back</b> and <b>Next</b> stay in the same place, and an X closes it."}
+    ] },
+    { "version": "1.10.0", "date": "January 1, 2027", "about": "With a PIN, the app waits 4 minutes before it locks, and keeps your place.", "tests": [
+      {"id":"under-set-up","do":"Under <b>Set up</b>, turn on a <b>PIN</b>. Start adding a request, leave the app for five minutes, and come back.","see":"It asks for your PIN, and then your half-typed form is still there."},
+      {"id":"lock","do":"Tap <b>Lock</b>.","see":"It locks at once."}
+    ] }
+  ]
+}

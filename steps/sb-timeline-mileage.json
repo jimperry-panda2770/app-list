@@ -1,0 +1,53 @@
+{
+  "app": "sb-timeline-mileage",
+  "versions": [
+    { "version": "17.0.0", "date": "December 23, 2026", "about": "Help on every screen and a setup wizard.", "tests": [
+      {"id":"more-help","do":"Open <b>More</b>, then <b>Help</b>.","see":"There’s help for each screen.","old":{"by":"18.0.0","what":"Help moved to the new More menu, and got a search box."}},
+      {"id":"help-run-setup","do":"In Help, tap <b>Run setup again</b>.","see":"The setup goes one question at a time, and you can choose <b>Finish later</b>."},
+      {"id":"go-through-steps","do":"Go through the steps for getting your Timeline file, and import it.","see":"Your places and trips show, and nothing counts until you approve it. The file stays on your phone."}
+    ] },
+    { "version": "18.0.0", "date": "December 26, 2026", "about": "Shorter screens, six themes, search and star ratings.", "old": [{"by":"18.0.1","what":"The read aloud button was a speaker. Now it is a letter A with sound waves."},{"by":"18.0.2","what":"Credits is now called About this app."}], "tests": [
+      {"id":"more-settings","do":"Open <b>More</b>, then <b>Settings</b>.","see":"It’s a short list, and each setting opens on its own screen."},
+      {"id":"places-or-reports","do":"Open <b>Places</b> or <b>Reports</b> and type in the search box.","see":"The list follows along as you type."},
+      {"id":"colors-text-try","do":"In <b>Settings</b>, open <b>Colors and text</b> and try the themes.","see":"The colors change at once, and <b>Fantastic</b> is one of them."},
+      {"id":"help-type-word","do":"In Help, type a word, such as backup, in the search box.","see":"It finds the instructions about it, and the version is at the top."}
+    ] },
+    { "version": "18.0.1", "date": "December 26, 2026", "about": "A clearer read aloud button.", "tests": [
+      {"id":"letter-sound-waves","do":"Tap the letter A with sound waves on Home.","see":"The screen is read aloud. The button looks like a letter A, not a speaker.","needs":"voice"}
+    ] },
+    { "version": "18.0.2", "date": "December 26, 2026", "about": "Our other apps are easier to find.", "tests": [
+      {"id":"more-more-our","do":"Open <b>More</b>, then <b>More of our apps</b>.","see":"The list of all our apps opens."},
+      {"id":"more-about-this","do":"Open <b>More</b>, then <b>About this app</b>.","see":"It names Jim Perry first, then Claude. The choice isn’t called Credits anymore."}
+    ] },
+    { "version": "18.1.0", "date": "December 26, 2026", "about": "A clear message shows while the app is saving, and when it’s done.", "tests": [
+      {"id":"change-setting-such","do":"Change a setting, such as the text size. Then approve or exclude a trip.","see":"The app says when it’s finished."},
+      {"id":"settings-download-backup","do":"In <b>Settings</b>, open <b>Backup and restore</b>, and download a backup.","see":"A message shows until it’s done, and a file is saved on your phone."}
+    ] },
+    { "version": "18.1.1", "date": "December 29, 2026", "about": "Clearer about what feedback sends.", "tests": [
+      {"id":"feedback-read-small","do":"Open <b>Feedback</b> and read the small words near <b>Send</b>.","see":"They say that a random number for your phone goes along, and never your name or email."}
+    ] },
+    { "version": "18.2.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-speech-bubble","do":"Open Feedback: the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "18.3.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"more-vote-ideas","do":"Open <b>More</b>, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any."}
+    ] },
+    { "version": "18.3.1", "date": "December 31, 2026", "about": "Reports work on a phone with the preview open.", "tests": [
+      {"id":"phone-reports-preview","do":"On a phone, open <b>Reports</b>, then <b>Preview the rows</b>.","see":"The table scrolls by itself. The page stays in place, and the menu at the bottom works. You need approved trips."},
+      {"id":"pick-largest-text","do":"In <b>Settings</b>, open <b>Colors and text</b> and pick the largest text.","see":"Feedback and Colors and text don’t slide sideways. Then set it back."}
+    ] },
+    { "version": "18.4.0", "date": "January 1, 2027", "about": "Your phone’s Back button works, and Feedback is on every screen.", "tests": [
+      {"id":"more-settings-any","do":"Open <b>More</b>, then <b>Settings</b>, then any setting, and press your phone’s Back button.","see":"It goes back to Settings."},
+      {"id":"home-press-back","do":"On Home, press your phone’s Back button once, and wait.","see":"A short message says to press it again to leave. The app stays open."},
+      {"id":"change-something-form","do":"Change something in a form without saving, then press Back.","see":"It asks before it’s lost."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Places, customers, dates, miles and money are covered. Nothing is sent until you tap <b>Send</b>."}
+    ] },
+    { "version": "18.5.0", "date": "January 1, 2027", "about": "Type a month to find its trips.", "tests": [
+      {"id":"trips-type-month","do":"On <b>Trips</b>, type a month, such as December, in the search.","see":"Only the trips of that month show. If nothing matches, the app says so."}
+    ] },
+    { "version": "18.5.1", "date": "January 1, 2027", "about": "A clearer walkthrough.", "tests": [
+      {"id":"more-walkthrough","do":"Open <b>More</b>, then <b>Walkthrough</b>.","see":"It has one step on each screen. <b>Back</b> and <b>Next</b> stay in the same place, and an X closes it."},
+      {"id":"letter-step","do":"Tap the letter A on a step.","see":"You hear that step.","needs":"voice"}
+    ] }
+  ]
+}

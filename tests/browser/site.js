@@ -9,6 +9,11 @@ const LIST = [
   { slug: 'rock-hop', added: '2027-01-02', testing: true, name: 'Rock Hop', group: 'Games', about: 'Hop over made-up rocks.' }, { slug: 'old-game', added: '2026-12-01', name: 'Old Game', group: 'Games', about: 'A made-up game from before.' }
 ];
 const VERSIONS = { 'soup-maker': ['3.2.1', 'January 5, 2027'], 'new-lamp': ['1.0.0', 'January 4, 2027'], 'rock-hop': ['0.2.0', 'January 3, 2027'], 'old-game': ['2.0.0', 'December 2, 2026'] };
+// Two pretend apps have things to test. The third version of Soup Maker isn't in its steps, and Old Game's file is missing on purpose.
+const STEPS = {
+  'soup-maker': [{ version: '1.0.0', date: 'January 1, 2026', about: 'The first soup.', tests: [{ id: 'stir-the-soup', do: 'Tap <b>Stir</b>.', see: 'The soup turns.', old: { by: '3.2.1', what: 'It was called Mix.' } }, { id: 'taste-it', do: 'Taste it.', see: 'It is warm.', needs: 'phones' }] }, { version: '1.1.0', date: 'May 1, 2026', about: '', none: 'The warning about spilled soup.', old: [{ by: '3.2.1', what: 'The spoon is gone.' }], tests: [] }, { version: '3.2.1', date: 'January 5, 2027', about: 'Salt.', tests: [{ id: 'add-salt', do: 'Add salt.', see: 'It tastes better.' }] }],
+  'new-lamp': [{ version: '1.0.0', date: 'January 4, 2027', about: 'Light.', tests: [{ id: 'switch-it-on', do: 'Switch it on.', see: 'It shines.' }] }], 'old-game': [{ version: '1.0.0', date: 'May 1, 2026', about: 'Old.', tests: [{ id: 'play-it', do: 'Play it.', see: 'It plays.' }] }]
+};
 const versionFile = ([v, d]) => `self.APP = {\n  id: 'x',\n  version: '${v}',\n  notes: [\n    { version: '${v}', date: '${d}', items: [] }\n  ]\n};`;
 
 const test = base.test.extend({
@@ -19,6 +24,9 @@ const test = base.test.extend({
     await context.route(url => url.origin !== new URL(top).origin && /^https?:/.test(url.href), route => { outside.push(route.request().url()); return route.abort(); }); // nothing in a test may reach the internet
     const site = {
       url: server.url, top, outside, asked, answers: {}, // answers: what a pretend app gives back, instead of its version
+      steps(all) { for (const [slug, versions] of Object.entries(all)) fs.writeFileSync(path.join(root, 'steps', `${slug}.json`), JSON.stringify({ app: slug, versions })); },
+      // The page with things to test, with pretend apps. ask: what comes after the address, such as ?app=soup-maker
+      async tests(page, { ask = '', apps = LIST, ...rest } = {}) { site.steps(STEPS); await site.open(page, apps, rest); await page.goto(`${server.url}what-to-test.html${ask}`); await expect(page.locator('#list h2').first()).not.toHaveText(/Getting/); await page.waitForLoadState('networkidle'); },
       list(apps) { fs.writeFileSync(path.join(root, 'apps.js'), `self.APPS = ${JSON.stringify(apps)};`); },
       async open(page, apps = LIST, { at = NOON, more = {} } = {}) {
         if (apps) site.list(apps); await page.context().route(url => url.href.startsWith(top) && !url.href.startsWith(server.url), route => { const [, slug, file] = new URL(route.request().url()).pathname.split('/'); asked.push(`${slug}/${file}`); const own = site.answers[slug]; if (file === 'icon-192.png') return route.fulfill({ path: path.join(ROOT, 'icon.png') }); if (own === 'offline') return route.abort(); return route.fulfill({ contentType: 'text/javascript', body: own ?? versionFile(VERSIONS[slug] ?? ['1.0.0', 'January 1, 2026']) }); });
@@ -29,4 +37,4 @@ const test = base.test.extend({
   }
 });
 const app = (page, name) => page.locator('#list li', { has: page.getByRole('heading', { name, exact: false }) });
-module.exports = { test, expect, LIST, app, versionFile };
+module.exports = { test, expect, LIST, STEPS, app, versionFile };

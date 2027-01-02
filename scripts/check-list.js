@@ -5,7 +5,8 @@ const path = require('node:path'), vm = require('node:vm'), crypto = require('no
 const { allFiles, read, exists, report } = require('./project.js');
 
 // What the page downloads. The Refresh button has to ask for all of them again.
-const SHIPPED = ['index.html', 'apps.js', 'version.js', 'app.js', 'reading.js', 'styles.css', 'kit.js', 'kit.css', 'working.js', 'working.css', 'back.js', 'back.css', 'snapshot.js'];
+const SHIPPED = ['index.html', 'apps.js', 'version.js', 'app.js', 'reading.js', 'styles.css', 'kit.js', 'kit.css', 'working.js', 'working.css', 'back.js', 'back.css', 'snapshot.js', 'what-to-test.html', 'testing.js', 'testing.css'];
+const PAGES = ['index.html', 'what-to-test.html'];
 const SHARED = ['kit.js', 'kit.css', 'working.js', 'working.css', 'back.js', 'back.css', 'snapshot.js']; // the same in every app, from PWA-Template
 const PRIVATE = ['chore-pay', 'print-list', 'presence-billing']; // family and work apps. This page is public, so not even their names
 const GROUPS = ['Everyday help', 'Games', 'For young children'], FIELDS = ['slug', 'name', 'group', 'about', 'added', 'testing'];
@@ -20,6 +21,24 @@ const SECRETS = [
 function readList(root) { const box = {}; box.self = box; vm.createContext(box); vm.runInContext(read(root, 'apps.js'), box, { filename: 'apps.js' }); return JSON.parse(JSON.stringify(box.APPS ?? null)); }
 const realDay = d => /^\d{4}-\d\d-\d\d$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 
+// What is wrong with one list of tests. check-steps.js compares it with the app itself.
+const NEEDS = ['camera', 'phones', 'voice'], parts = v => v.split('.').map(Number), later = (a, b) => { const [x, y] = [parts(a), parts(b)], i = x.findIndex((n, k) => n !== y[k]); return i >= 0 && x[i] > y[i]; };
+function stepProblems(root, f) {
+  let data; try { data = JSON.parse(read(root, f)); } catch (error) { return [`it can’t be read: ${error.message}`]; }
+  const out = [], versions = data.versions, words = t => typeof t === 'string' && t.trim().length > 4 && t.length <= 260 && !/[<>]/.test(t.replace(/<b>[^<>]+<\/b>/g, ''));
+  if (`steps/${data.app}.json` !== f) out.push('"app" isn’t the name of the file'); if (!Array.isArray(versions) || !versions.length) return [...out, 'it has no versions'];
+  const all = versions.map(v => v.version), noted = (v, o, where) => { if (!words(o?.what) || !all.includes(o.by) || !later(o.by, v.version)) out.push(`${where} says it was superseded, but not by a later version and how`); };
+  versions.forEach((v, i) => {
+    if (!/^\d+\.\d+\.\d+$/.test(v.version || '')) { out.push('a version has no number'); return; }
+    if (i && !later(v.version, versions[i - 1].version)) out.push(`${v.version} isn’t after ${versions[i - 1].version}`); if (!Array.isArray(v.tests) || (!v.tests.length && !v.none)) out.push(`${v.version} has no tests, and doesn’t say why`);
+    for (const o of v.old || []) noted(v, o, v.version);
+    for (const t of v.tests || []) if (t.old) noted(v, t.old, `${v.version}/${t.id}`);
+    const ids = (v.tests || []).map(t => t.id); if (new Set(ids).size !== ids.length || ids.some(id => !/^[a-z0-9-]+$/.test(id || ''))) out.push(`${v.version} has an id that is missing or used twice`);
+    for (const t of v.tests || []) { if (!words(t.do) || !words(t.see)) out.push(`${v.version}/${t.id} has words that are missing, too long, or more than bold`); if (t.needs !== undefined && !NEEDS.includes(t.needs)) out.push(`${v.version}/${t.id} needs something the page doesn’t know`); }
+  });
+  return out;
+}
+
 function checkList(root) {
   const passed = [], problems = [], check = (good, text, why) => { if (good) passed.push(text); else problems.push(why ? `${text}: ${why}` : text); return !!good; };
 
@@ -31,17 +50,25 @@ function checkList(root) {
     every(a => a.added === undefined || realDay(a.added), 'Every "added" is a real day, as year-month-day'); every(a => a.testing === undefined || a.testing === true, '"testing" is true or left out'); every(a => Object.keys(a).every(k => FIELDS.includes(k)), `No line has a part the page doesn’t know. Known: ${FIELDS.join(', ')}`);
     check(new Set(apps.map(a => a.slug)).size === apps.length && new Set(apps.map(a => String(a.name).toLowerCase())).size === apps.length, 'No app is listed twice');
   }
-  const named = SHIPPED.filter(f => exists(root, f) && PRIVATE.some(p => read(root, f).toLowerCase().includes(p) || read(root, f).toLowerCase().includes(p.replaceAll('-', ' ')))); check(!named.length, 'No private app is named on the page', named.join(', '));
+  const lists = allFiles(root).filter(f => f.startsWith('steps/')), named = [...SHIPPED, ...lists].filter(f => exists(root, f) && PRIVATE.some(p => read(root, f).toLowerCase().includes(p) || read(root, f).toLowerCase().includes(p.replaceAll('-', ' ')))); check(!named.length, 'No private app is named on the page', named.join(', '));
 
   /* The page */
   const gone = SHIPPED.filter(f => !exists(root, f)); if (!check(!gone.length, 'Every file of the page is here', gone.join(', '))) return { passed, problems };
-  const html = read(root, 'index.html'), code = SHIPPED.filter(f => f.endsWith('.js')), meta = n => new RegExp(`<meta\\s+(?:name|property|http-equiv)="${n}"\\s+content="([^"]*)"`).exec(html)?.[1];
-  check(meta('Content-Security-Policy') === POLICY, 'The security policy is the strict one', 'only this website’s own files are allowed');
-  check(!/<script(?![^>]*\ssrc=)[^>]*>\s*\S/i.test(html) && !/<style\b/i.test(html) && !/\s(on\w+|style)\s*=\s*["']/i.test(html), 'The page has no code or styles written inside it');
-  check(/<html lang="en">/.test(html), 'The page says its language'); check(/width=device-width/.test(meta('viewport') || '') && !/user-scalable\s*=\s*(no|0)|maximum-scale/.test(meta('viewport') || ''), 'The page fits a phone, and people can zoom in');
-  for (const n of ['description', 'theme-color', 'og:title', 'og:image']) check(meta(n), `The page has ${n}`);
-  const used = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m => m[1]).filter(a => !/^https:/.test(a)), lost = used.filter(a => a.startsWith('/') || !exists(root, a)); check(!lost.length, 'Every file the page asks for exists, with an address that works in a folder', lost.join(', '));
+  const code = SHIPPED.filter(f => f.endsWith('.js'));
+  for (const page of PAGES) {
+    const html = read(root, page), meta = n => new RegExp(`<meta\\s+(?:name|property|http-equiv)="${n}"\\s+content="([^"]*)"`).exec(html)?.[1];
+    check(meta('Content-Security-Policy') === POLICY, `${page}: The security policy is the strict one`, 'only this website’s own files are allowed');
+    check(!/<script(?![^>]*\ssrc=)[^>]*>\s*\S/i.test(html) && !/<style\b/i.test(html) && !/\s(on\w+|style)\s*=\s*["']/i.test(html), `${page}: The page has no code or styles written inside it`);
+    check(/<html lang="en">/.test(html), `${page}: The page says its language`); check(/width=device-width/.test(meta('viewport') || '') && !/user-scalable\s*=\s*(no|0)|maximum-scale/.test(meta('viewport') || ''), `${page}: The page fits a phone, and people can zoom in`);
+    for (const n of ['description', 'theme-color', 'og:title', 'og:image']) check(meta(n), `${page} has ${n}`);
+    const used = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)].map(m => m[1]).filter(a => !/^https:/.test(a)), lost = used.filter(a => a.startsWith('/') || (a !== './' && !exists(root, a))); check(!lost.length, `${page}: Every file the page asks for exists, with an address that works in a folder`, lost.join(', '));
+  }
   const again = /Promise\.all\(\[([^\]]*)\]\.map/.exec(read(root, 'app.js'))?.[1] ?? '', left = SHIPPED.filter(f => !again.includes(f === 'index.html' ? "'./'" : `'${f}'`)); check(!left.length, 'Refresh gets every file again', left.join(', '));
+
+  /* The things to test: one file in steps/ for each app that isn't in testing */
+  const wanted = (Array.isArray(apps) ? apps : []).filter(a => !a.testing).map(a => a.slug), bare = wanted.filter(w => !lists.includes(`steps/${w}.json`)), extra = lists.filter(f => !wanted.includes(f.replace(/^steps\/|\.json$/g, '')));
+  check(!extra.length, 'Every list of tests belongs to an app that isn’t in testing', extra.join(', ')); if (bare.length) passed.push(`Note: no tests yet for ${bare.join(', ')}. The page says so`); else passed.push('Every app that isn’t in testing has its tests');
+  for (const f of lists) { const wrong = stepProblems(root, f); check(!wrong.length, `${f} is complete`, wrong.slice(0, 3).join('; ')); }
 
   /* Safety */
   const look = (pattern, text) => { const hits = code.filter(f => pattern.test(read(root, f))); check(!hits.length, text, hits.join(', ')); };

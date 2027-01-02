@@ -1,0 +1,66 @@
+{
+  "app": "huzzah-sudoku",
+  "versions": [
+    { "version": "1.0.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"start-easy-puzzle","do":"Start an <b>Easy</b> puzzle. Tap a square, then a number.","see":"The number goes in the square."},
+      {"id":"notes-off-so","do":"Tap <b>Notes off</b> so it turns on, then tap a few numbers.","see":"Small notes show in the square."},
+      {"id":"hint-undo","do":"Tap <b>Hint</b>, then <b>Undo</b>.","see":"The hint fills in or explains a square, and Undo takes it back."},
+      {"id":"turn-sound-music","do":"Turn on sound with the music note, and finish a puzzle.","see":"You hear trumpets and a cheering crowd."},
+      {"id":"turn-airplane-mode","do":"Turn on airplane mode, and start a new puzzle.","see":"The game works without a signal. Turn airplane mode off again."}
+    ] },
+    { "version": "1.1.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"choose-mini","do":"Choose <b>Mini</b>.","see":"It’s a 6 by 6 puzzle with only the numbers 1 to 6."},
+      {"id":"go-back-easy","do":"Go back to <b>Easy</b>.","see":"Your Easy puzzle is just as you left it."}
+    ] },
+    { "version": "1.2.0", "date": "December 25, 2026", "about": "", "tests": [
+      {"id":"pause-screen-set","do":"On the pause screen, open <b>Set up on your phone</b>.","see":"It shows steps for Android, iPhone and iPad, and a computer."}
+    ] },
+    { "version": "1.3.0", "date": "December 25, 2026", "about": "", "none": "Moving in from the old Claude version. It was only for people who played it there.", "tests": [] },
+    { "version": "1.4.0", "date": "December 26, 2026", "about": "A Fantastic theme, sharing, backups and star ratings.", "old": [{"by":"1.5.2","what":"Credits is now called About this app."}], "tests": [
+      {"id":"pause-screen-colors","do":"On the pause screen, open <b>Colors and text</b> and pick <b>Fantastic</b>.","see":"The colors change at once."},
+      {"id":"pause-screen-settings","do":"On the pause screen, open <b>Settings</b>, then <b>Save a backup</b>.","see":"A file is saved on your phone, or a message says how it ended."},
+      {"id":"settings-turn-say","do":"In <b>Settings</b>, turn on <b>Say squares and numbers</b>, and tap a few squares.","see":"You hear the square and its number.","needs":"voice"},
+      {"id":"help-type-word","do":"In Help, type a word, such as notes, in the search box.","see":"It finds the answers about it."}
+    ] },
+    { "version": "1.5.0", "date": "December 26, 2026", "about": "Play with friends, if you like, with a room code.", "tests": [
+      {"id":"pause-screen-play","do":"On the pause screen, open <b>Play with friends</b> and start a room. Join it with its code on a second phone.","see":"Both phones show the same puzzle, and each person picks a level.","needs":"phones"},
+      {"id":"leave-room","do":"Leave the room.","see":"Your own puzzle is just as you left it.","needs":"phones"}
+    ] },
+    { "version": "1.5.1", "date": "December 26, 2026", "about": "A clearer read aloud button.", "tests": [
+      {"id":"letter-sound-waves","do":"Tap the letter A with sound waves on the pause screen.","see":"The screen is read aloud. The button looks like a letter A, not a speaker.","needs":"voice"}
+    ] },
+    { "version": "1.5.2", "date": "December 26, 2026", "about": "Our other apps are easier to find.", "tests": [
+      {"id":"pause-screen-more","do":"Open the pause screen, then <b>More of our apps</b>.","see":"The list of all our apps opens."},
+      {"id":"pause-screen-about","do":"Open the pause screen, then <b>About this app</b>.","see":"It names Jim Perry first, then Claude. The choice isn’t called Credits anymore."}
+    ] },
+    { "version": "1.6.0", "date": "December 26, 2026", "about": "A clear message shows while a room connects.", "tests": [
+      {"id":"start-room-watch","do":"Start a room, and watch the screen while it connects.","see":"A message covers the screen until it’s finished, then tells you what happened."}
+    ] },
+    { "version": "1.6.1", "date": "December 29, 2026", "about": "A warning if your phone can’t save.", "none": "The warnings about saving. Our automatic tests check them, because they can’t be shown safely by hand.", "tests": [] },
+    { "version": "1.7.0", "date": "December 29, 2026", "about": "Feedback has a plain Comment choice.", "tests": [
+      {"id":"feedback-speech-bubble","do":"Open Feedback: the speech bubble. Look at the kinds.","see":"There are four: Idea, Problem, Question and Comment. You don’t have to send anything."}
+    ] },
+    { "version": "1.8.0", "date": "December 30, 2026", "about": "Vote on what comes next.", "tests": [
+      {"id":"pause-screen-vote","do":"Open the pause screen, then <b>Vote on ideas</b>.","see":"Each idea has a thumbs up and a thumbs down, and it says how many thumbs up you have. What’s planned and what’s already here show too, when there is any.","old":{"by":"1.8.1","what":"The screen now looks the same as in our other apps. Votes were kept."}}
+    ] },
+    { "version": "1.8.1", "date": "December 30, 2026", "about": "Vote on ideas now matches our other apps.", "tests": [
+      {"id":"vote-ideas-again","do":"Open <b>Vote on ideas</b> again.","see":"Thumbs you gave before are still there."}
+    ] },
+    { "version": "1.8.2", "date": "December 30, 2026", "about": "Sharing the game sends its link again.", "tests": [
+      {"id":"pause-screen-share","do":"On the pause screen, tap <b>Share</b>, then <b>Send the link</b>, and send it to yourself.","see":"The message has the link to the game in it."}
+    ] },
+    { "version": "1.9.0", "date": "December 30, 2026", "about": "Your phone’s Back button works, and Feedback can include a picture.", "tests": [
+      {"id":"while-you-play","do":"While you play, press your phone’s Back button.","see":"The game pauses. From the pause screen, a second press within a few seconds leaves."},
+      {"id":"feedback-from-any","do":"Open Feedback from any screen. Tick the box for the picture, and tap the small picture.","see":"All of it shows, so you can check it. Names and room codes are covered. Nothing is sent until you tap <b>Send</b>.","old":{"by":"1.9.1","what":"From Pause, the picture now shows your puzzle instead of the pause screen."}},
+      {"id":"colors-text-look","do":"In <b>Colors and text</b>, look at <b>Light, dark and contrast</b>.","see":"The choices are <b>System</b>, <b>Light</b> and <b>Dark</b>."}
+    ] },
+    { "version": "1.9.1", "date": "December 31, 2026", "about": "From Pause, the picture in Feedback shows your game.", "tests": [
+      {"id":"pause-middle-puzzle","do":"Pause in the middle of a puzzle, open <b>Feedback</b>, and tick the box for the picture.","see":"The picture shows your puzzle, not the pause screen."}
+    ] },
+    { "version": "1.10.0", "date": "January 1, 2027", "about": "How to play is clearer, and short messages no longer cover buttons.", "tests": [
+      {"id":"help-show-me","do":"In Help, tap <b>Show me around</b>. Go through all six steps.","see":"The pictures move, <b>Back</b> and <b>Next</b> stay in the same place, and an X closes it."},
+      {"id":"last-step-sound","do":"On the last step, tap the sound button.","see":"Sound turns on. The music note at the top does the same."},
+      {"id":"pause-screen-press","do":"On the pause screen, press your phone’s Back button once.","see":"The message is at the top, and covers no button."}
+    ] }
+  ]
+}
